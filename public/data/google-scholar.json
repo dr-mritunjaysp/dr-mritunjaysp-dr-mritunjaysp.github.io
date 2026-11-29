@@ -1,11 +1,11 @@
 {
-  "total_citations": 751,
+  "total_citations": 754,
   "h_index": 16,
   "i10_index": 17,
   "papers": [
     {
       "title": "Metaverse for education: Developments, challenges, and future direction",
-      "citations": 91,
+      "citations": 92,
       "year": "2025",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:kNdYIx-mwKoC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=6379278039350305310"
@@ -26,7 +26,7 @@
     },
     {
       "title": "A review on emergency vehicle management for intelligent transportation systems",
-      "citations": 67,
+      "citations": 69,
       "year": "2024",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:_FxGoFyzp5QC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13729872689521760260"
@@ -159,6 +159,6 @@
     }
   ],
   "profile_url": "https://scholar.google.com/citations?user=MdGRPEIAAAAJ&hl=en",
-  "fetched_at": "2026-11-23T21:23:49.386Z",
+  "fetched_at": "2026-11-29T00:38:25.063Z",
   "source": "google-scholar"
 }
