@@ -1,10 +1,10 @@
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const normalizedBasePath = basePath.replace(/\/+$/, "");
-const githubPagesProjectUrl = "https://dr-mritunjaysp.github.io/dr-mritunjaysp-dr-mritunjaysp.github.io";
+const githubRawPublicUrl = "https://raw.githubusercontent.com/dr-mritunjaysp/dr-mritunjaysp-dr-mritunjaysp.github.io/main/public";
 
 export function sitePublicPath(path: string): string {
-  if (!basePath && /^\/downloads\/.*\.(exe|dll|bat)$/i.test(path)) {
-    return `${githubPagesProjectUrl}${path}`;
+  if (/^\/downloads\/.*\.(exe|dll|bat)$/i.test(path)) {
+    return `${githubRawPublicUrl}${path}`;
   }
 
   if (!basePath || !path.startsWith("/") || path.startsWith("//")) {
