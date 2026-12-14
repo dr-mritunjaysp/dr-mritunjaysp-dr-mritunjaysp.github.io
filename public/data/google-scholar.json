@@ -12,7 +12,7 @@
     },
     {
       "title": "Quantum computing applications for Internet of Things",
-      "citations": 91,
+      "citations": 90,
       "year": "2024",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:zYLM7Y9cAGgC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=9686432201873605822"
@@ -68,7 +68,7 @@
     },
     {
       "title": "Explorative implementation of quantum key distribution algorithms for secure consumer electronics networks",
-      "citations": 40,
+      "citations": 41,
       "year": "2024",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:W7OEmFMy1HYC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=12744333347528424792"
@@ -159,6 +159,6 @@
     }
   ],
   "profile_url": "https://scholar.google.com/citations?user=MdGRPEIAAAAJ&hl=en",
-  "fetched_at": "2026-12-11T20:52:15.954Z",
+  "fetched_at": "2026-12-14T07:52:46.747Z",
   "source": "google-scholar"
 }
