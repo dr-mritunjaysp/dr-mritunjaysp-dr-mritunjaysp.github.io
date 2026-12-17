@@ -123,6 +123,13 @@
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11280568287610996165"
     },
     {
+      "title": "Blockchain-based framework for global IMEI blacklist management and mobile device theft prevention",
+      "citations": 2,
+      "year": "2027",
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:M3ejUd6NZC8C",
+      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11113142097322899762"
+    },
+    {
       "title": "Enhancing quantum-resistant data privacy in vehicular cloud networks using NIST-qualified FALCON algorithm",
       "citations": 2,
       "year": "2026",
@@ -135,13 +142,6 @@
       "year": "2025",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:4DMP91E08xMC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13135934395601803640"
-    },
-    {
-      "title": "Blockchain-based framework for global imei blacklist management and mobile device theft prevention",
-      "citations": 2,
-      "year": "2025",
-      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:M3ejUd6NZC8C",
-      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11113142097322899762"
     },
     {
       "title": "Enhancing vehicle lifecycle management through blockchain-driven predictive maintenance and federated learning",
@@ -159,6 +159,6 @@
     }
   ],
   "profile_url": "https://scholar.google.com/citations?user=MdGRPEIAAAAJ&hl=en",
-  "fetched_at": "2026-12-14T07:52:46.747Z",
+  "fetched_at": "2026-12-17T09:48:59.601Z",
   "source": "google-scholar"
 }
