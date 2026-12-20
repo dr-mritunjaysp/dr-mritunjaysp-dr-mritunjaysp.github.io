@@ -1,5 +1,5 @@
 {
-  "total_citations": 761,
+  "total_citations": 763,
   "h_index": 16,
   "i10_index": 17,
   "papers": [
@@ -19,7 +19,7 @@
     },
     {
       "title": "QIoTChain: quantum IoT‐blockchain fusion for advanced data protection in Industry 4.0",
-      "citations": 71,
+      "citations": 73,
       "year": "2024",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:qjMakFHDy7sC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=15831870856063533727"
@@ -159,6 +159,6 @@
     }
   ],
   "profile_url": "https://scholar.google.com/citations?user=MdGRPEIAAAAJ&hl=en",
-  "fetched_at": "2026-12-17T21:12:50.706Z",
+  "fetched_at": "2026-12-20T06:18:59.145Z",
   "source": "google-scholar"
 }
