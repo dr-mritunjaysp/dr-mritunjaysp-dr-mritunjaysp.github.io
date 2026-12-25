@@ -1,11 +1,11 @@
 {
-  "total_citations": 767,
+  "total_citations": 770,
   "h_index": 16,
   "i10_index": 17,
   "papers": [
     {
       "title": "Metaverse for education: Developments, challenges, and future direction",
-      "citations": 93,
+      "citations": 94,
       "year": "2025",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:kNdYIx-mwKoC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=6379278039350305310"
@@ -46,18 +46,18 @@
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=7172045923725479815"
     },
     {
+      "title": "Enhancing security using quantum blockchain in consumer IoT networks",
+      "citations": 47,
+      "year": "2024",
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:UebtZRa9Y70C",
+      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=16854804718286061991"
+    },
+    {
       "title": "DemocracyGuard: Blockchain‐based secure voting framework for digital democracy",
       "citations": 46,
       "year": "2025",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:ufrVoPGSRksC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=12403159287003757603"
-    },
-    {
-      "title": "Enhancing security using quantum blockchain in consumer IoT networks",
-      "citations": 46,
-      "year": "2024",
-      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:UebtZRa9Y70C",
-      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=16854804718286061991"
     },
     {
       "title": "A comprehensive survey on data converters for IoT applications: Scope, issues, and future directions",
@@ -82,7 +82,7 @@
     },
     {
       "title": "Blockchain-enabled vehicle lifecycle management with predictive maintenance using federated learning",
-      "citations": 23,
+      "citations": 24,
       "year": "2024",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:LkGwnXOMwfcC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=10900713872302634975"
@@ -159,6 +159,6 @@
     }
   ],
   "profile_url": "https://scholar.google.com/citations?user=MdGRPEIAAAAJ&hl=en",
-  "fetched_at": "2026-12-23T09:58:10.613Z",
+  "fetched_at": "2026-12-25T17:44:52.631Z",
   "source": "google-scholar"
 }
