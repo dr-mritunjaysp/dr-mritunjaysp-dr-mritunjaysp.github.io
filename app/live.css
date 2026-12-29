@@ -1081,6 +1081,21 @@
   background-size: 100% calc(100% - var(--scene) - var(--sky) + 2px);
 }
 
+/* Phones and tablets: a larger Krishna, because the page is narrow. */
+@media (max-width: 1024px) {
+  .site-footer.has-krishna {
+    --scene: clamp(370px, 260px + 36vw, 540px);
+  }
+}
+
+/* A phone held sideways: the whole scene fits on the screen. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .site-footer.has-krishna {
+    --scene: clamp(200px, 66vh, 300px);
+    --sky: 64px;
+  }
+}
+
 .krishna-scene {
   position: relative;
   overflow: hidden;
