@@ -154,6 +154,12 @@ export function parseGoogleScholarProfileHtml(
     i10_index: metrics[4],
     papers,
     citations_per_year: parseCitationsPerYear(html),
+    since: {
+      year: Number(html.match(/>\s*Since (\d{4})\s*</)?.[1]) || null,
+      total_citations: metrics[1],
+      h_index: metrics[3],
+      i10_index: metrics[5],
+    },
     profile_url: GOOGLE_SCHOLAR_PROFILE_URL,
     fetched_at: fetchedAt,
     source: "google-scholar",
@@ -176,6 +182,8 @@ function comparableSnapshot(snapshot) {
     h_index: snapshot?.h_index,
     i10_index: snapshot?.i10_index,
     papers: snapshot?.papers,
+    citations_per_year: snapshot?.citations_per_year,
+    since: snapshot?.since,
     profile_url: snapshot?.profile_url,
   });
 }
@@ -238,6 +246,9 @@ export function buildFirebaseScholarUpdate(snapshot) {
         total_citations: snapshot.total_citations,
         h_index: snapshot.h_index,
         i10_index: snapshot.i10_index,
+        papers: snapshot.papers,
+        citations_per_year: snapshot.citations_per_year,
+        since: snapshot.since,
         profile_url: snapshot.profile_url,
         fetched_at: snapshot.fetched_at,
         source: snapshot.source,
@@ -265,9 +276,17 @@ async function main() {
     ? path.resolve(process.argv[outputArgumentIndex + 1])
     : DEFAULT_OUTPUT;
   const inputArgumentIndex = process.argv.indexOf("--input");
-  const snapshot = inputArgumentIndex >= 0
-    ? JSON.parse(await readFile(path.resolve(process.argv[inputArgumentIndex + 1]), "utf8"))
-    : await fetchGoogleScholarSnapshot();
+  let snapshot;
+  try {
+    snapshot = inputArgumentIndex >= 0
+      ? JSON.parse(await readFile(path.resolve(process.argv[inputArgumentIndex + 1]), "utf8"))
+      : await fetchGoogleScholarSnapshot();
+  } catch (error) {
+    // Google Scholar often refuses cloud servers. The last good reading stays, and the next hour tries again.
+    if (!/HTTP (403|429)|incomplete or blocked/.test(error.message)) throw error;
+    console.log(`::warning::${error.message}. The previous reading was kept.`);
+    return;
+  }
 
   if (process.argv.includes("--stdout")) {
     process.stdout.write(`${JSON.stringify(snapshot, null, 2)}\n`);

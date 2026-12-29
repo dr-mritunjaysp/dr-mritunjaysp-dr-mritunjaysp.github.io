@@ -1,15 +1,9 @@
-import {
-  CACHED_SCHOLAR_SNAPSHOT,
-  papersToCitationMap,
-  normalizeScholarTitle,
-  type ScholarSnapshot,
-} from "./scholar-data";
-import { sitePublicPath } from "./site-public-path";
+import type { ScholarSnapshot } from "./scholar-data";
 
 /**
  * Firebase visitor counter — mirrors the reference site (portfolio-6a1b9)
  * Tracks combined views + clicks against Firebase Realtime Database.
- * Also exposes Scholar metrics subscription.
+ * Also reads the newest Google Scholar numbers.
  */
 
 // ─── Firebase SDK (imported at module level so they can be tree-shaken) ─────
@@ -18,7 +12,6 @@ let firebaseInitialized = false;
 let db: ReturnType<typeof import("firebase/database").getDatabase> | null = null;
 let viewsRef: ReturnType<typeof import("firebase/database").ref> | null = null;
 let clicksRef: ReturnType<typeof import("firebase/database").ref> | null = null;
-let scholarRef: ReturnType<typeof import("firebase/database").ref> | null = null;
 
 const firebaseConfig = {
   apiKey: "AIzaSyDaV2ARQU9EwLKo3mN02VoIiwm4w7jksOo",
@@ -78,7 +71,6 @@ async function initFirebase() {
     db = getDatabase(app);
     viewsRef = ref(db, "visitor-counter/site-total-views");
     clicksRef = ref(db, "visitor-counter/site-total-clicks");
-    scholarRef = ref(db, "visitor-counter/scholar-metrics/current");
   } catch (e) {
     console.warn("Firebase init failed:", e);
   }
@@ -90,71 +82,92 @@ export interface VisitorCounterCallbacks {
   onTotal: (total: number) => void;
 }
 
-export interface ScholarMetrics {
-  total_citations?: number;
-  h_index?: number;
-  i10_index?: number;
-}
-
-const SCHOLAR_REFRESH_INTERVAL_MS = 60 * 60 * 1000;
-const SCHOLAR_RETRY_INTERVAL_MS = 5 * 60 * 1000;
+/** The updater reads Google Scholar about once an hour; open pages look for its result more often. */
+const SCHOLAR_CHECK_INTERVAL_MS = 10 * 60 * 1000;
 const SCHOLAR_SNAPSHOT_URL =
   "https://raw.githubusercontent.com/dr-mritunjaysp/" +
   "dr-mritunjaysp-dr-mritunjaysp.github.io/main/public/data/google-scholar.json";
+const SCHOLAR_CURRENT_URL =
+  "https://portfolio-6a1b9-default-rtdb.firebaseio.com/visitor-counter/scholar-metrics/current.json";
 
-let scholarApiRequest: Promise<ScholarSnapshot | null> | null = null;
-let scholarApiSnapshot: ScholarSnapshot | null = null;
-let scholarApiAttemptedAt = 0;
+const isCount = (value: unknown) => Number.isInteger(value) && Number(value) >= 0;
 
-function fetchScholarApi(): Promise<ScholarSnapshot | null> {
-  if (scholarApiRequest) return scholarApiRequest;
+/** Returns the usable parts of a record, or null when its totals are not numbers. */
+function cleanSnapshot(value: unknown): Partial<ScholarSnapshot> | null {
+  if (!value || typeof value !== "object") return null;
+  const { total_citations, h_index, i10_index, fetched_at, papers, citations_per_year, since, history } =
+    value as Partial<ScholarSnapshot>;
+  const at = Date.parse(String(fetched_at));
+  if (![total_citations, h_index, i10_index].every(isCount) || !(at <= Date.now() + 10 * 60 * 1000)) return null;
+  return {
+    total_citations,
+    h_index,
+    i10_index,
+    fetched_at,
+    ...(Array.isArray(papers) && papers.length >= 10 && papers.every((paper) => typeof paper?.title === "string" && isCount(paper.citations))
+      ? { papers }
+      : {}),
+    ...(Array.isArray(citations_per_year) && citations_per_year.length && citations_per_year.every((bar) => isCount(bar?.year) && isCount(bar?.citations))
+      ? { citations_per_year }
+      : {}),
+    ...(since && [since.year, since.total_citations, since.h_index, since.i10_index].every(isCount) ? { since } : {}),
+    ...(Array.isArray(history) && history.length && history.every((reading) => isCount(reading?.citations) && !Number.isNaN(Date.parse(reading.date)))
+      ? { history }
+      : {}),
+  };
+}
 
-  const now = Date.now();
-  const refreshAfter = scholarApiSnapshot
-    ? SCHOLAR_REFRESH_INTERVAL_MS
-    : SCHOLAR_RETRY_INTERVAL_MS;
-  if (now - scholarApiAttemptedAt < refreshAfter) {
-    return Promise.resolve(scholarApiSnapshot);
+async function readJson(url: string): Promise<unknown> {
+  try {
+    const response = await fetch(url, { cache: "no-store", headers: { Accept: "application/json" } });
+    return response.ok ? await response.json() : null;
+  } catch {
+    return null;
   }
-  scholarApiAttemptedAt = now;
+}
 
-  const hourVersion = Math.floor(now / SCHOLAR_REFRESH_INTERVAL_MS);
-  const candidates = [
-    `${SCHOLAR_SNAPSHOT_URL}?v=${hourVersion}`,
-    sitePublicPath(`/data/google-scholar.json?v=${hourVersion}`),
-    sitePublicPath("/api/scholar"),
-  ];
+/**
+ * Puts the newest reading over the older ones, so a number may also go down when Google Scholar corrects it.
+ * The Firebase record can be written by anyone, so it counts only when it is close to the file kept on GitHub.
+ */
+export function mergeSnapshots(base: ScholarSnapshot, saved: unknown, current: unknown): ScholarSnapshot {
+  const time = (snapshot: Partial<ScholarSnapshot>) => Date.parse(snapshot.fetched_at ?? "") || 0;
+  let result = base;
+  const file = cleanSnapshot(saved);
+  if (file && time(file) >= time(result)) result = { ...result, ...file };
+  const live = cleanSnapshot(current);
+  if (live && time(live) > time(result)) {
+    const ratio = (live.total_citations ?? 0) / result.total_citations;
+    if (ratio > 0.9 && ratio < 1.25) result = { ...result, ...live };
+  }
+  return result;
+}
 
-  scholarApiRequest = (async () => {
-    for (const candidate of candidates) {
-      try {
-        const response = await fetch(candidate, {
-          cache: "no-store",
-          headers: { Accept: "application/json" },
-        });
-        if (!response.ok) continue;
-        const value = (await response.json()) as Partial<ScholarSnapshot>;
-        if (
-          !Number.isFinite(value.total_citations) ||
-          !Number.isFinite(value.h_index) ||
-          !Number.isFinite(value.i10_index) ||
-          !Array.isArray(value.papers) ||
-          value.papers.length === 0
-        ) {
-          continue;
-        }
-        scholarApiSnapshot = value as ScholarSnapshot;
-        return scholarApiSnapshot;
-      } catch {
-        // Try the bundled snapshot and server API before retaining stale data.
-      }
-    }
-    return scholarApiSnapshot;
-  })().finally(() => {
-    scholarApiRequest = null;
-  });
-
-  return scholarApiRequest;
+/** Calls back with the newest numbers now, every ten minutes and when the reader returns to the page. */
+export function subscribeScholarSnapshot(base: ScholarSnapshot, cb: (snapshot: ScholarSnapshot) => void): () => void {
+  let latest = base;
+  let checkedAt = 0;
+  let destroyed = false;
+  const check = async () => {
+    if (document.visibilityState !== "visible" || Date.now() - checkedAt < 60_000) return;
+    checkedAt = Date.now();
+    const minute = Math.floor(checkedAt / 60_000);
+    const [saved, current] = await Promise.all([
+      readJson(`${SCHOLAR_SNAPSHOT_URL}?v=${minute}`),
+      readJson(SCHOLAR_CURRENT_URL),
+    ]);
+    if (destroyed) return;
+    const next = mergeSnapshots(latest, saved, current);
+    if (next !== latest) cb((latest = next));
+  };
+  void check();
+  const timer = window.setInterval(check, SCHOLAR_CHECK_INTERVAL_MS);
+  document.addEventListener("visibilitychange", check);
+  return () => {
+    destroyed = true;
+    window.clearInterval(timer);
+    document.removeEventListener("visibilitychange", check);
+  };
 }
 
 let latestViews = 14280;
@@ -332,228 +345,4 @@ export function subscribeVisitorCounter(cb: VisitorCounterCallbacks): () => void
     document.removeEventListener("visibilitychange", onVisibility);
     window.removeEventListener("online", onOnline);
   };
-}
-
-export function subscribeScholarMetrics(cb: (m: ScholarMetrics) => void): () => void {
-  if (typeof window === "undefined") return () => {};
-
-  let unsub: (() => void) | undefined;
-  let destroyed = false;
-  let bestMetrics: Required<ScholarMetrics> = {
-    total_citations: CACHED_SCHOLAR_SNAPSHOT.total_citations,
-    h_index: CACHED_SCHOLAR_SNAPSHOT.h_index,
-    i10_index: CACHED_SCHOLAR_SNAPSHOT.i10_index,
-  };
-
-  const extractMetrics = (value: unknown, useVerifiedFloor = true) => {
-    if (!value || typeof value !== "object") return;
-    const record = value as Record<string, unknown>;
-    const src = record.author_metrics && typeof record.author_metrics === "object"
-      ? record.author_metrics as Record<string, unknown>
-      : record;
-    const total_citations = Math.max(
-      useVerifiedFloor ? CACHED_SCHOLAR_SNAPSHOT.total_citations : 0,
-      parseCounterValue(src.total_citations ?? src.citations ?? src.citation_count),
-    );
-    const h_index = Math.max(
-      useVerifiedFloor ? CACHED_SCHOLAR_SNAPSHOT.h_index : 0,
-      parseCounterValue(src.h_index ?? src.hindex),
-    );
-    const i10_index = Math.max(
-      useVerifiedFloor ? CACHED_SCHOLAR_SNAPSHOT.i10_index : 0,
-      parseCounterValue(src.i10_index ?? src.i10index),
-    );
-    bestMetrics = {
-      total_citations: Math.max(bestMetrics.total_citations, total_citations),
-      h_index: Math.max(bestMetrics.h_index, h_index),
-      i10_index: Math.max(bestMetrics.i10_index, i10_index),
-    };
-    cb(bestMetrics);
-  };
-
-  cb(bestMetrics);
-
-  const refreshScholar = () => {
-    void fetchScholarApi().then((snapshot) => {
-      if (!destroyed && snapshot) extractMetrics(snapshot, false);
-    });
-  };
-  refreshScholar();
-  const refreshTimer = window.setInterval(refreshScholar, SCHOLAR_REFRESH_INTERVAL_MS);
-
-  // Immediate REST fetch for instantaneous live rendering
-  fetch("https://portfolio-6a1b9-default-rtdb.firebaseio.com/visitor-counter/scholar-metrics/current.json")
-    .then((res) => res.json())
-    .then((d) => {
-      if (!destroyed) extractMetrics(d);
-    })
-    .catch(() => {});
-
-  initFirebase().then(async () => {
-    if (destroyed || !scholarRef) return;
-    try {
-      const { onValue } = await import("firebase/database");
-      unsub = onValue(
-        scholarRef,
-        (snap) => {
-          if (!snap.exists()) return;
-          extractMetrics(snap.val());
-        },
-        () => {}
-      );
-    } catch {}
-  });
-
-  return () => {
-    destroyed = true;
-    window.clearInterval(refreshTimer);
-    unsub?.();
-  };
-}
-
-const DEFAULT_PUBLICATION_CITATIONS = papersToCitationMap(
-  CACHED_SCHOLAR_SNAPSHOT.papers,
-);
-
-function mergeCitationMaps(
-  base: Record<string, number>,
-  updates: Record<string, number>,
-): Record<string, number> {
-  const merged = { ...base };
-  const baseTitles = Object.keys(base);
-
-  Object.entries(updates).forEach(([title, count]) => {
-    const safeCount = parseCounterValue(count);
-    merged[title] = Math.max(merged[title] ?? 0, safeCount);
-    const normalized = normalizeScholarTitle(title);
-    baseTitles.forEach((baseTitle) => {
-      if (normalizeScholarTitle(baseTitle) === normalized) {
-        merged[baseTitle] = Math.max(merged[baseTitle] ?? 0, safeCount);
-      }
-    });
-  });
-
-  return merged;
-}
-
-function sanitizeFirebaseKey(key: string): string {
-  return key.replace(/[.#$\[\]\/]/g, "_");
-}
-
-export function subscribePublicationCitations(cb: (m: Record<string, number>) => void): () => void {
-  if (typeof window === "undefined") return () => {};
-
-  let unsub: (() => void) | undefined;
-  let destroyed = false;
-  let bestCitationMap = { ...DEFAULT_PUBLICATION_CITATIONS };
-
-  const publishCitationMap = (updates: Record<string, number>) => {
-    bestCitationMap = mergeCitationMaps(bestCitationMap, updates);
-    cb(bestCitationMap);
-  };
-
-  const handlePubData = (value: unknown) => {
-    if (!value || typeof value !== "object") return;
-    const record = value as Record<string, unknown>;
-    const map: Record<string, number> = {};
-    const items = record.publications || record.articles || record;
-    if (Array.isArray(items)) {
-      items.forEach((item) => {
-        if (!item || typeof item !== "object") return;
-        const publication = item as Record<string, unknown>;
-        if (
-          typeof publication.title === "string" &&
-          (publication.citations !== undefined || publication.num_citations !== undefined)
-        ) {
-          map[publication.title] = parseCounterValue(
-            publication.citations ?? publication.num_citations,
-          );
-        }
-      });
-    } else if (typeof items === "object") {
-      Object.entries(items).forEach(([key, val]) => {
-        if (typeof val === "number") {
-          map[key] = val;
-          Object.keys(DEFAULT_PUBLICATION_CITATIONS).forEach((origTitle) => {
-            if (sanitizeFirebaseKey(origTitle) === key) {
-              map[origTitle] = val;
-            }
-          });
-        } else if (val && typeof val === "object" && "citations" in val) {
-          const parsed = parseCounterValue((val as Record<string, unknown>).citations);
-          map[key] = parsed;
-          Object.keys(DEFAULT_PUBLICATION_CITATIONS).forEach((origTitle) => {
-            if (sanitizeFirebaseKey(origTitle) === key) {
-              map[origTitle] = parsed;
-            }
-          });
-        }
-      });
-    }
-    if (Object.keys(map).length > 0) {
-      publishCitationMap(map);
-    }
-  };
-
-  // Immediate initial callback with defaults
-  cb(bestCitationMap);
-
-  const refreshScholar = () => {
-    void fetchScholarApi().then((snapshot) => {
-      if (!destroyed && snapshot) {
-        publishCitationMap(papersToCitationMap(snapshot.papers));
-      }
-    });
-  };
-  refreshScholar();
-  const refreshTimer = window.setInterval(refreshScholar, SCHOLAR_REFRESH_INTERVAL_MS);
-
-  // Fetch from Firebase RTDB
-  fetch("https://portfolio-6a1b9-default-rtdb.firebaseio.com/visitor-counter/publication-citations.json")
-    .then((res) => res.json())
-    .then((d) => {
-      if (!destroyed && d) handlePubData(d);
-    })
-    .catch(() => {});
-
-  initFirebase().then(async () => {
-    if (destroyed || !db) return;
-    try {
-      const { ref, onValue } = await import("firebase/database");
-      const pubRef = ref(db, "visitor-counter/publication-citations");
-
-      unsub = onValue(
-        pubRef,
-        (snap) => {
-          try {
-            if (!snap.exists()) return;
-            handlePubData(snap.val());
-          } catch (e) {
-            console.warn("Error processing publication citations:", e);
-          }
-        },
-        () => {}
-      );
-    } catch {}
-  });
-
-  return () => {
-    destroyed = true;
-    window.clearInterval(refreshTimer);
-    unsub?.();
-  };
-}
-
-export async function updatePublicationCitation(title: string, count: number): Promise<void> {
-  if (typeof window === "undefined") return;
-  try {
-    await initFirebase();
-    if (!db) return;
-    const { ref, update } = await import("firebase/database");
-    const pubRef = ref(db, "visitor-counter/publication-citations");
-    const safeKey = sanitizeFirebaseKey(title);
-    await update(pubRef, { [safeKey]: count });
-  } catch (e) {
-    console.warn("Failed to update publication citation:", e);
-  }
 }

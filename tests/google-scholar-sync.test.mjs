@@ -71,10 +71,11 @@ test("runs the Scholar updater hourly and serves the shared live snapshot", asyn
   assert.match(workflow, /cron:\s*"17 \* \* \* \*"/);
   assert.match(workflow, /node scripts\/update-google-scholar\.mjs --firebase/);
   assert.match(firebaseClient, /raw\.githubusercontent\.com/);
-  assert.match(firebaseClient, /SCHOLAR_REFRESH_INTERVAL_MS = 60 \* 60 \* 1000/);
-  assert.equal(snapshot.total_citations, 640);
-  assert.equal(snapshot.h_index, 14);
-  assert.equal(snapshot.i10_index, 17);
+  assert.match(firebaseClient, /SCHOLAR_CHECK_INTERVAL_MS = 10 \* 60 \* 1000/);
+  // The updater changes these numbers, so only the first verified reading is a floor.
+  assert.ok(snapshot.total_citations >= 640);
+  assert.ok(snapshot.h_index >= 14);
+  assert.ok(snapshot.i10_index >= 17);
   assert.ok(snapshot.papers.length >= 21);
 });
 

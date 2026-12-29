@@ -192,7 +192,7 @@ function ScholarBars({ items, tip }: { items: { year: number; value: number }[];
 }
 
 /** Counts the papers under the year that Google Scholar gives each one. */
-export function PapersPerYear({ papers }: { papers: { year: string }[] }) {
+export function PapersPerYear({ papers }: { papers: { year?: string }[] }) {
   const years = papers.map((paper) => Number(paper.year)).filter(Boolean);
   const first = Math.min(...years);
   const items = Array.from({ length: Math.max(...years) - first + 1 }, (_, index) => ({

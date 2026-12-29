@@ -62,15 +62,19 @@ function startCopy(): () => void {
   return () => document.removeEventListener("click", copy);
 }
 
-function countUp(element: HTMLElement) {
+const counting = new WeakMap<HTMLElement, number>();
+
+function countUp(element: HTMLElement, from = 0) {
   const start = performance.now();
   const duration = 2200;
-  element.textContent = "0";
+  counting.set(element, start);
+  element.textContent = from.toLocaleString("en-US");
   const frame = (now: number) => {
     // Read the target each frame, because the live count can change meanwhile.
+    if (counting.get(element) !== start) return;
     const target = Number(element.dataset.count);
     const progress = Math.min(1, Math.max(0, (now - start) / duration));
-    const value = Math.round(target * (1 - (1 - progress) ** 3));
+    const value = Math.round(from + (target - from) * (1 - (1 - progress) ** 3));
     element.textContent = value.toLocaleString("en-US");
     if (progress < 1 && element.isConnected) requestAnimationFrame(frame);
   };
@@ -232,9 +236,31 @@ export function startMotion(root: ParentNode): () => void {
     { threshold: 0.05 },
   );
 
+  // The numbers under the name count up again each time they come back into view.
+  const again = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const element = entry.target as HTMLElement;
+      if (entry.isIntersecting) countUp(element);
+      else counting.delete(element);
+    }
+  });
+  // A new Google Scholar reading runs on from the old number.
+  const changes = new MutationObserver((records) => {
+    for (const { target, oldValue } of records) {
+      const element = target as HTMLElement;
+      if (oldValue !== null && oldValue !== element.dataset.count) countUp(element, Number(oldValue));
+    }
+  });
+  changes.observe(root instanceof Document ? root.documentElement : root, {
+    subtree: true,
+    attributeFilter: ["data-count"],
+    attributeOldValue: true,
+  });
+  root.querySelectorAll(".home-metrics [data-count]").forEach((element) => again.observe(element));
+
   root
     .querySelectorAll("[data-count],[data-bar],[data-tilt],[data-rise],[data-draw],[data-pop]")
-    .forEach((element) => observer.observe(element));
+    .forEach((element) => element.closest(".home-metrics") || observer.observe(element));
   root.querySelectorAll(REVEAL_SELECTOR).forEach((element) => {
     // Anything already on screen has been seen, so it does not fade in again.
     if (element.getBoundingClientRect().top > window.innerHeight) {
@@ -244,6 +270,8 @@ export function startMotion(root: ParentNode): () => void {
 
   return () => {
     observer.disconnect();
+    again.disconnect();
+    changes.disconnect();
     stopTooltips();
   };
 }

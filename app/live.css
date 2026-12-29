@@ -6,18 +6,28 @@
   initial-value: 0deg;
 }
 
-/* ---------- Header: glass whose colours keep moving ---------- */
-:root:root .nav-pill::before {
-  background: linear-gradient(105deg, #ffffffd9, #cfe6ffd9, #e3d9ffd9, #cdf5efd9, #ffe6f1d9, #cfe6ffd9, #ffffffd9) 0 0 / 420% 100%;
-  animation: glass-flow 22s ease-in-out infinite alternate;
+/* ---------- Header: a bright gradient that never stops moving ---------- */
+:root:root .site-header .nav-pill {
+  --glass-line: rgba(220, 235, 255, 0.28);
+  --glass-text: #ffffff;
+  --glass-soft: #e6eeff;
+  --glass-accent: #a9f5ff;
 }
 
-:root:root [data-over-sea="true"] .nav-pill::before {
-  background: linear-gradient(105deg, #0b4f8ccc, #3a35a3cc, #6a2f9fcc, #0a6f8fcc, #0c5a9acc, #4a35a8cc, #0b4f8ccc) 0 0 / 420% 100%;
+/* The first and last colours match and the pattern repeats, so the loop has no visible join. */
+:root:root .site-header .nav-pill::before {
+  background: linear-gradient(100deg, #0b5cb8f2, #4636c9f2, #8a2bbdf2, #bf2c83f2, #7a34c4f2, #0a6d96f2, #077a72f2, #0b5cb8f2) 0 0 / 260vw 100% repeat-x;
+  animation: header-flow 16s linear infinite;
 }
 
 :root[data-theme="dark"]:root .site-header .nav-pill::before {
-  background: linear-gradient(105deg, #0a1f42d9, #2b1c63d9, #4c1a63d9, #06434fd9, #0b2c5ed9, #35206bd9, #0a1f42d9) 0 0 / 420% 100%;
+  background-image: linear-gradient(100deg, #0a3a78f2, #33268ff2, #651d8cf2, #8c1f60f2, #56248df2, #084f6df2, #055850f2, #0a3a78f2);
+}
+
+@keyframes header-flow {
+  to {
+    background-position-x: -260vw;
+  }
 }
 
 @keyframes glass-flow {
@@ -34,6 +44,80 @@
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: -0.01em;
+}
+
+/* ---------- Four numbers under the name ---------- */
+.home-metrics {
+  position: relative;
+}
+
+/* A light runs along the line above the numbers. */
+.home-metrics::before {
+  position: absolute;
+  top: -2px;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #7dffe0, #ffffff, #b68cff, transparent) 0 0 / 32% 100% no-repeat;
+  content: "";
+  filter: drop-shadow(0 0 7px #7dd8ff);
+  animation: metric-line 5.2s linear infinite;
+}
+
+@keyframes metric-line {
+  from {
+    background-position-x: -50%;
+  }
+  to {
+    background-position-x: 150%;
+  }
+}
+
+/* Each number lights up as the light passes over it. */
+.home-metrics dd .animated-count {
+  display: inline-block;
+  background: linear-gradient(100deg, #ffffff 38%, #7dffe0 46%, #8fb8ff 52%, #e0a8ff 58%, #ffffff 66%) 100% 0 / 320% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: metric-glow 5.2s linear infinite;
+  animation-delay: var(--pass, 0s);
+}
+
+.home-metrics div:nth-child(2) { --pass: 0.7s; }
+.home-metrics div:nth-child(3) { --pass: 1.4s; }
+.home-metrics div:nth-child(4) { --pass: 2.1s; }
+
+@keyframes metric-glow {
+  0% {
+    background-position-x: 100%;
+  }
+  45%,
+  100% {
+    background-position-x: 0;
+  }
+}
+
+.home-metrics div {
+  transition: transform 0.3s;
+}
+
+.home-metrics div:hover {
+  transform: translateY(-4px);
+}
+
+.home-metrics dt small {
+  display: block;
+  margin-top: 2px;
+  color: #a9f5ff;
+  font-size: 0.95rem;
+}
+
+.metrics-read {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--sea-muted);
+  font-size: 0.98rem;
 }
 
 .nav-home-text {
@@ -1260,6 +1344,16 @@
   .sea-credit::before,
   :root:root .nav-pill::before,
   :root[data-theme="dark"]:root body::before,
+  .home-metrics::before {
+    display: none;
+  }
+
+  .home-metrics dd .animated-count {
+    animation: none;
+    background-position-x: 100%;
+  }
+
+  :root:root .site-header .nav-pill::before,
   :root:root :is(.firebase-live-dot, .new-badge, .news-row.is-new, .home-button.is-main, .sort-options button) {
     animation: none !important;
   }

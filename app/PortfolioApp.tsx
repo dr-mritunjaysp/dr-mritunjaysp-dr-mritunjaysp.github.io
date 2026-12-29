@@ -66,8 +66,8 @@ import { startMotion } from "./motion";
 import scholarSnapshot from "../public/data/google-scholar.json";
 import { CoursePdfViewer } from "./CoursePdfViewer";
 
-import { subscribeVisitorCounter, subscribeScholarMetrics, subscribePublicationCitations } from "./firebase";
-import type { ScholarMetrics } from "./firebase";
+import { subscribeVisitorCounter, subscribeScholarSnapshot } from "./firebase";
+import type { ScholarPaperMetric, ScholarSnapshot } from "./scholar-data";
 import {
   getScholarPaperUrl,
   normalizeScholarTitle,
@@ -965,7 +965,7 @@ function ResearcherIds() {
   );
 }
 
-/** The counts below it come from Firebase, which the Scholar updater refreshes. */
+/** The counts below it refresh from the newest Google Scholar reading. */
 function LiveNote() {
   return (
     <p className="live-note">
@@ -1122,32 +1122,34 @@ function AnimatedCount({
   );
 }
 
-/** Latest saved Google Scholar numbers, replaced by live ones when they are higher. */
-function useScholarMetrics() {
-  const [metrics, setMetrics] = useState({
-    total_citations: scholarSnapshot.total_citations,
-    h_index: scholarSnapshot.h_index,
-    i10_index: scholarSnapshot.i10_index,
-  });
+let newestScholar: ScholarSnapshot = scholarSnapshot;
 
+/** The newest Google Scholar reading. It starts from the one saved in the site and refreshes while a page is open. */
+function useScholar(): ScholarSnapshot {
+  const [snapshot, setSnapshot] = useState<ScholarSnapshot>(newestScholar);
   useEffect(
     () =>
-      subscribeScholarMetrics((live: ScholarMetrics) => {
-        setMetrics((prev) => ({
-          total_citations: Math.max(prev.total_citations, live.total_citations ?? 0),
-          h_index: Math.max(prev.h_index, live.h_index ?? 0),
-          i10_index: Math.max(prev.i10_index, live.i10_index ?? 0),
-        }));
+      subscribeScholarSnapshot(newestScholar, (next) => {
+        newestScholar = next;
+        setSnapshot(next);
       }),
     [],
   );
-
-  return metrics;
+  return snapshot;
 }
+
+const READ_AT = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "Asia/Kolkata",
+});
 
 function SiteFooter({ krishna }: { krishna: boolean }) {
   const [visitorTotal, setVisitorTotal] = useState<number>(14850);
-  const scholar = useScholarMetrics();
+  const scholar = useScholar();
 
   useEffect(
     () => subscribeVisitorCounter({ onTotal: (total) => setVisitorTotal(total) }),
@@ -1255,38 +1257,29 @@ function SiteFooter({ krishna }: { krishna: boolean }) {
   );
 }
 
-const savedCitations = new Map(
-  scholarSnapshot.papers.map((paper) => [normalizeScholarTitle(paper.title), paper.citations]),
-);
-
-function getCitationCount(title: string, liveMap: Record<string, number>, fallback: number): number {
-  const norm = normalizeScholarTitle(title);
-  const saved = savedCitations.get(norm) ?? 0;
-  if (liveMap[title] !== undefined) return Math.max(liveMap[title], saved);
-  for (const [key, val] of Object.entries(liveMap)) {
-    if (normalizeScholarTitle(key) === norm) return Math.max(val, saved);
-  }
-  return Math.max(fallback, saved);
+function getCitationCount(title: string, papers: ScholarPaperMetric[], fallback: number): number {
+  const wanted = normalizeScholarTitle(title);
+  const counts = papers
+    .filter((paper) => normalizeScholarTitle(paper.title) === wanted)
+    .map((paper) => paper.citations);
+  return counts.length ? Math.max(...counts) : fallback;
 }
 
-function chartPapers(liveMap: Record<string, number>) {
+function chartPapers(scholarPapers: ScholarPaperMetric[]) {
   return publications.map((publication) => ({
     title: publication.title,
     authors: publication.authors,
     year: publication.year,
-    citations: getCitationCount(publication.title, liveMap, publication.citations),
+    citations: getCitationCount(publication.title, scholarPapers, publication.citations),
     quartile: getQuartileRank(publication.tags),
   }));
 }
 
-/** Saved readings, plus today's count when the live number has moved on. */
-function citationReadings(liveTotal: number) {
-  const saved = scholarSnapshot.history;
-  const today = new Date().toISOString().slice(0, 10);
-  const last = saved[saved.length - 1];
-  return liveTotal > last.citations && today > last.date
-    ? [...saved, { date: today, citations: liveTotal }]
-    : saved;
+/** One reading per day, ending with the newest. */
+function citationReadings({ history, total_citations, fetched_at }: ScholarSnapshot) {
+  const saved = history ?? scholarSnapshot.history;
+  const today = fetched_at.slice(0, 10);
+  return [...saved.filter((reading) => reading.date < today), { date: today, citations: total_citations }];
 }
 
 const selectedPublications = [...publications]
@@ -1294,17 +1287,10 @@ const selectedPublications = [...publications]
   .slice(0, 6);
 
 function HomePage() {
-  const metrics = useScholarMetrics();
   const [opened, setOpened] = useState<number | null>(null);
-  const [liveCitationsMap, setLiveCitationsMap] = useState<Record<string, number>>({});
+  const scholar = useScholar();
 
-  useEffect(() => {
-    return subscribePublicationCitations((map) => {
-      setLiveCitationsMap(map);
-    });
-  }, []);
-
-  const papers = chartPapers(liveCitationsMap);
+  const papers = chartPapers(scholar.papers);
   return (
     <>
       <section className="home-hero">
@@ -1380,19 +1366,30 @@ function HomePage() {
           </div>
         <dl className="home-metrics" aria-label="Google Scholar metrics">
           {[
-            ["Citations", metrics.total_citations],
-            ["h-index", metrics.h_index],
-            ["i10-index", metrics.i10_index],
-            ["Publications", publications.length],
-          ].map(([label, value]) => (
+            { label: "Citations", value: scholar.total_citations, since: scholar.since?.total_citations },
+            { label: "h-index", value: scholar.h_index, since: scholar.since?.h_index },
+            { label: "i10-index", value: scholar.i10_index, since: scholar.since?.i10_index },
+            { label: "Publications", value: scholar.papers.length },
+          ].map(({ label, value, since }) => (
             <div key={label}>
-              <dt>{label}</dt>
+              <dt>
+                {label}
+                <small>
+                  {label === "Publications"
+                    ? `${publications.filter(isFirstAuthor).length} as first author`
+                    : since !== undefined && `${since.toLocaleString("en-US")} since ${scholar.since?.year}`}
+                </small>
+              </dt>
               <dd>
-                <AnimatedCount value={Number(value)} />
+                <AnimatedCount value={value} />
               </dd>
             </div>
           ))}
         </dl>
+        <p className="metrics-read">
+          <span className="firebase-live-dot" aria-hidden="true" />
+          Read from Google Scholar on {READ_AT.format(new Date(scholar.fetched_at))} IST
+        </p>
         </div>
       </section>
 
@@ -1495,7 +1492,7 @@ function HomePage() {
               index={index}
               open={opened === index}
               onToggle={() => setOpened(opened === index ? null : index)}
-              liveCitation={getCitationCount(publication.title, liveCitationsMap, publication.citations)}
+              liveCitation={getCitationCount(publication.title, scholar.papers, publication.citations)}
             />
           ))}
         </div>
@@ -1507,15 +1504,15 @@ function HomePage() {
       <section className="home-section night-band" id="research-graphs">
         <SectionTitle>Research in Numbers</SectionTitle>
         <div className="chart-grid-layout">
-          <CitationGrowth readings={citationReadings(metrics.total_citations)} />
-          <CitationsPerYear years={scholarSnapshot.citations_per_year} total={metrics.total_citations} />
-          <PapersPerYear papers={scholarSnapshot.papers} />
+          <CitationGrowth readings={citationReadings(scholar)} />
+          <CitationsPerYear years={scholar.citations_per_year ?? scholarSnapshot.citations_per_year} total={scholar.total_citations} />
+          <PapersPerYear papers={scholar.papers} />
           <CoauthorNetwork papers={papers} />
         </div>
         <h2 className="night-heading">Most Cited Papers</h2>
         <div className="chart-grid-layout">
           <MostCitedChart papers={papers} linkFor={getScholarPaperUrl} />
-          <CitationShare papers={papers} total={metrics.total_citations} />
+          <CitationShare papers={papers} total={scholar.total_citations} />
           <CitationRate papers={papers} />
           <PaperTimeline papers={papers} />
         </div>
@@ -1624,13 +1621,7 @@ function PublicationsPage() {
   const [query, setQuery] = useState("");
   const [year, setYear] = useState("all");
   const [sortBy, setSortBy] = useState("year-desc");
-  const [liveCitationsMap, setLiveCitationsMap] = useState<Record<string, number>>({});
-
-  useEffect(() => {
-    return subscribePublicationCitations((map) => {
-      setLiveCitationsMap(map);
-    });
-  }, []);
+  const scholar = useScholar();
 
   const filteredAndSorted = useMemo(() => {
     let list = publications.filter((publication) => {
@@ -1653,14 +1644,14 @@ function PublicationsPage() {
       list = [...list].sort((a, b) => Number(isFirstAuthor(b)) - Number(isFirstAuthor(a)) || b.year - a.year);
     } else if (sortBy === "citations-desc") {
       list = [...list].sort((a, b) => {
-        const citA = getCitationCount(a.title, liveCitationsMap, a.citations);
-        const citB = getCitationCount(b.title, liveCitationsMap, b.citations);
+        const citA = getCitationCount(a.title, scholar.papers, a.citations);
+        const citB = getCitationCount(b.title, scholar.papers, b.citations);
         return citB - citA;
       });
     }
 
     return list;
-  }, [query, year, sortBy, liveCitationsMap]);
+  }, [query, year, sortBy, scholar.papers]);
 
   // Year, quartile and first author give the list headings; the other orders run straight through.
   const groupOf: ((publication: Publication) => string) | null = sortBy.startsWith("year")
@@ -1749,7 +1740,7 @@ function PublicationsPage() {
                   index={filteredAndSorted.indexOf(publication)}
                   open={opened === originalIndex}
                   onToggle={() => setOpened(opened === originalIndex ? null : originalIndex)}
-                  liveCitation={getCitationCount(publication.title, liveCitationsMap, publication.citations)}
+                  liveCitation={getCitationCount(publication.title, scholar.papers, publication.citations)}
                 />
               );
             })}
@@ -1761,8 +1752,8 @@ function PublicationsPage() {
       )}
       <div className="night-band publication-charts">
       <div className="chart-grid-layout">
-        <HIndexChart papers={scholarSnapshot.papers} hIndex={scholarSnapshot.h_index} />
-        <QuartileChart papers={chartPapers(liveCitationsMap)} />
+        <HIndexChart papers={scholar.papers} hIndex={scholar.h_index} />
+        <QuartileChart papers={chartPapers(scholar.papers)} />
       </div>
       </div>
     </section>
@@ -2087,13 +2078,7 @@ function DataStructuresCoursePage() {
 
 function CvPage() {
   const [openedPub, setOpenedPub] = useState<number | null>(null);
-  const [liveCitationsMap, setLiveCitationsMap] = useState<Record<string, number>>({});
-
-  useEffect(() => {
-    return subscribePublicationCitations((map) => {
-      setLiveCitationsMap(map);
-    });
-  }, []);
+  const scholar = useScholar();
 
   return (
     <section className="page-section cv-page">
@@ -2157,7 +2142,7 @@ function CvPage() {
               index={index}
               open={openedPub === index}
               onToggle={() => setOpenedPub(openedPub === index ? null : index)}
-              liveCitation={getCitationCount(publication.title, liveCitationsMap, publication.citations)}
+              liveCitation={getCitationCount(publication.title, scholar.papers, publication.citations)}
             />
           ))}
         </div>

@@ -17,7 +17,11 @@ export interface ScholarSnapshot {
   papers: ScholarPaperMetric[];
   profile_url: string;
   fetched_at: string;
-  source: "google-scholar" | "cached";
+  source: string;
+  citations_per_year?: { year: number; citations: number }[];
+  /** The "Since 2021" column beside the totals. */
+  since?: { year: number; total_citations: number; h_index: number; i10_index: number };
+  history?: { date: string; citations: number; h_index?: number }[];
 }
 
 const scholarPaper = (
@@ -212,30 +216,6 @@ export function normalizeScholarTitle(title: string): string {
     .toLowerCase()
     .replace(/\(\s*ioe\s*\)/g, "")
     .replace(/[^a-z0-9]/g, "");
-}
-
-export function papersToCitationMap(
-  papers: ScholarPaperMetric[],
-): Record<string, number> {
-  const result: Record<string, number> = {};
-  const bestByNormalizedTitle = new Map<string, number>();
-
-  for (const paper of papers) {
-    const normalized = normalizeScholarTitle(paper.title);
-    const best = Math.max(
-      0,
-      paper.citations,
-      bestByNormalizedTitle.get(normalized) ?? 0,
-    );
-    bestByNormalizedTitle.set(normalized, best);
-  }
-
-  for (const paper of papers) {
-    result[paper.title] = bestByNormalizedTitle.get(
-      normalizeScholarTitle(paper.title),
-    ) ?? paper.citations;
-  }
-  return result;
 }
 
 export function findScholarPaper(
