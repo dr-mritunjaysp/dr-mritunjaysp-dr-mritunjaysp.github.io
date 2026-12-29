@@ -95,6 +95,19 @@ export function parseCitationsPerYear(html) {
   }));
 }
 
+/** Google Scholar lists some papers twice; only the entry with more citations is kept. */
+function withoutRepeats(papers) {
+  const bestByTitle = new Map();
+  for (const paper of papers) {
+    const normalized = normalizeTitle(paper.title);
+    const previous = bestByTitle.get(normalized);
+    if (!previous || paper.citations > previous.citations) {
+      bestByTitle.set(normalized, paper);
+    }
+  }
+  return Array.from(bestByTitle.values());
+}
+
 function parsePapers(html) {
   const papers = [];
 
@@ -127,15 +140,7 @@ function parsePapers(html) {
     });
   }
 
-  const bestByTitle = new Map();
-  for (const paper of papers) {
-    const normalized = normalizeTitle(paper.title);
-    const previous = bestByTitle.get(normalized);
-    if (!previous || paper.citations > previous.citations) {
-      bestByTitle.set(normalized, paper);
-    }
-  }
-  return Array.from(bestByTitle.values());
+  return withoutRepeats(papers);
 }
 
 export function parseGoogleScholarProfileHtml(
@@ -184,13 +189,13 @@ export function parseSerpApiProfile(data, fetchedAt = new Date().toISOString()) 
   // The three rows are citations, h-index and i10-index; each holds "all" and "since_<year>".
   const rows = (data?.cited_by?.table ?? []).map((row) => Object.values(row)[0] ?? {});
   const recent = Object.keys(rows[0] ?? {}).find((name) => name !== "all") ?? "";
-  const papers = (data?.articles ?? []).map((article) => ({
+  const papers = withoutRepeats((data?.articles ?? []).map((article) => ({
     title: article.title,
     citations: article.cited_by?.value ?? 0,
     year: String(article.year ?? ""),
     scholar_url: article.link ?? "",
     cited_by_url: article.cited_by?.link ?? "",
-  }));
+  })));
   if (rows.length < 3 || papers.length < 10) {
     throw new Error("SerpApi profile response was incomplete or blocked");
   }

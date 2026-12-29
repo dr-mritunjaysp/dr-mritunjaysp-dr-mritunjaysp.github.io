@@ -137,6 +137,8 @@ test("reads the same numbers through SerpApi", () => {
   assert.deepEqual(snapshot.since, { year: 2021, total_citations: 769, h_index: 15, i10_index: 14 });
   assert.deepEqual(snapshot.citations_per_year, serpApiProfile.cited_by.graph);
   assert.equal(snapshot.papers[9].citations, 0);
+  const repeated = { ...serpApiProfile, articles: [...serpApiProfile.articles, { title: "PAPER 0:", cited_by: { value: 2 } }] };
+  assert.deepEqual(parseSerpApiProfile(repeated).papers, snapshot.papers);
   assert.throws(() => parseSerpApiProfile({ error: "none" }), /incomplete/);
 });
 
