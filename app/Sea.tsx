@@ -70,8 +70,10 @@ export function SeaFooter({ children, krishna = false }: { children: ReactNode; 
             ))}
           </ul>
         </details>
-        <a className="back-to-top" href="#top">
-          Back to top <span aria-hidden="true">↑</span>
+        <a className="back-to-top" href="#top" aria-label="Back to top" title="Back to top">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" />
+          </svg>
         </a>
       </div>
     </footer>

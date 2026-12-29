@@ -1262,26 +1262,31 @@
 }
 
 :root:root .back-to-top {
-  display: inline-flex;
-  min-height: 38px;
-  align-items: center;
-  gap: 8px;
-  padding: 0 16px;
-  border: 1px solid rgba(200, 225, 255, 0.35);
-  border-radius: 999px;
-  background: rgba(200, 225, 255, 0.1);
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  place-items: center;
+  border: 1.5px solid rgba(200, 235, 255, 0.55);
+  border-radius: 50%;
+  background: linear-gradient(140deg, rgba(125, 255, 224, 0.28), rgba(182, 140, 255, 0.34));
   color: #ffffff;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.25s, transform 0.25s;
+  transition: box-shadow 0.25s, transform 0.25s;
 }
 
-:root:root .back-to-top:hover {
-  background: rgba(200, 225, 255, 0.24);
-  transform: translateY(-2px);
+:root:root .back-to-top:is(:hover, :focus-visible) {
+  box-shadow: 0 0 20px rgba(125, 216, 255, 0.75);
+  transform: translateY(-3px);
 }
 
-.back-to-top span {
+.back-to-top svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
   animation: arrow-up 1.8s ease-in-out infinite;
 }
 
@@ -1532,7 +1537,7 @@
   gap: 10px;
 }
 
-.footer-columns nav svg {
+.footer-columns li svg {
   width: 1em;
   height: 1em;
   flex: none;
