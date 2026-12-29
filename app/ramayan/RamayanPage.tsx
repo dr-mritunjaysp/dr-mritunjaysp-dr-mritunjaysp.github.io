@@ -3,11 +3,11 @@
 import { Captions, CaptionsOff, Gauge, Maximize, Minimize, Pause, Play, RotateCcw, RotateCw, Search, SkipBack, SkipForward, Volume2, VolumeX } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { SeaHeading } from "../Sea";
+import { History } from "./History";
 import { sitePublicPath } from "../site-public-path";
 import { startScene, type SceneHandle } from "./scene";
 import { kands, partAt, sceneMotion, type SceneName } from "./story";
 
-const ARCHIVE = "https://archive.org/details/EPI63";
 const media = (file: string) => sitePublicPath(`/media/ramayan/${file}`);
 
 /** One episode: number, file on archive.org, singers, seconds; then kand, first and last doha and first line where they were matched. */
@@ -469,8 +469,8 @@ export function RamayanPage() {
                 <li key={item.n} style={{ "--step": step } as CSSProperties}>
                   <button type="button" onClick={() => go(position)} aria-label={`Play episode ${item.n}, ${titleOf(item)}`}>
                     <Dots />
-                    <span className="rm-line">
-                      <span className="rm-song rm-shine" lang={item.v ? "hi" : undefined}>{titleOf(item)}</span>
+                    <span className="rm-line rm-shine">
+                      <span className="rm-song" lang={item.v ? "hi" : undefined}>{titleOf(item)}</span>
                       <span className="rm-about">
                         {item.k && <b lang="hi">{kands[item.k - 1].hi}</b>}
                         {about && <span lang="hi">{about.hi}</span>}
@@ -489,6 +489,8 @@ export function RamayanPage() {
           </ol>
         </div>
       )}
+
+      <History episodes={episodes} onPlay={go} media={media} />
 
       {episodes.length > 0 && (
         <div className="rm-all">
@@ -529,13 +531,6 @@ export function RamayanPage() {
           {!shown.length && <p className="rm-none">No episode matches. Try a singer’s name or another kand.</p>}
         </div>
       )}
-
-      <p className="rm-credit">
-        Audio is streamed from{" "}
-        <a href={ARCHIVE} target="_blank" rel="noopener noreferrer">“Ramcharitmanas complete by All India Radio”</a> on the
-        Internet Archive; this website keeps no copy. Rights in the recordings belong to their owners. Verses are by Goswami Tulsidas. A
-        computer timed them to the singing and wrote down the spoken story, so a line may come early or late and a spoken word may be misspelt. The pictures were made with AI for this page.
-      </p>
     </section>
   );
 }
