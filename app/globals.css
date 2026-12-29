@@ -3262,7 +3262,6 @@ img {
     padding: 14px 12px;
     border: 1.5px solid color-mix(in srgb, var(--accent) 35%, var(--line)) !important;
     border-radius: 20px !important;
-    background: var(--surface-strong) !important;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -3295,19 +3294,8 @@ img {
     border-radius: 12px;
     font-size: 0.95rem;
     font-weight: 700;
-    color: var(--text) !important;
-    background: color-mix(in srgb, var(--surface) 95%, var(--text) 5%) !important;
-    border: 1px solid color-mix(in srgb, var(--text) 12%, transparent) !important;
+    border: 1px solid transparent;
     transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-  }
-
-  .nav-links > a:hover,
-  .nav-links > a.active,
-  .more-wrap > button:hover,
-  .more-wrap > button.active {
-    background: color-mix(in srgb, var(--accent) 16%, var(--surface-strong)) !important;
-    border-color: color-mix(in srgb, var(--accent) 45%, transparent) !important;
-    color: var(--accent) !important;
   }
 
   .nav-links > a::after,
