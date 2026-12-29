@@ -1525,3 +1525,15 @@
     min-width: 36px;
   }
 }
+
+.recognition-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-columns nav svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}

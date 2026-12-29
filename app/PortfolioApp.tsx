@@ -492,6 +492,8 @@ const publications: Publication[] = [
 
 const TOP_SCHOLAR_VERIFY_URL =
   "https://scholarlyindex.com/verify?code=SI2026-R-533633AE-90D20B8D";
+const SCHOLARLYINDEX_ID = "SI-533633aebdeebe6f";
+const SCHOLARLYINDEX_PROFILE_URL = `https://scholarlyindex.com/scholar/${SCHOLARLYINDEX_ID}`;
 
 const news = [
   {
@@ -939,6 +941,7 @@ const researcherIds = [
   { name: "OpenAlex", id: "A5017615021", href: "https://openalex.org/A5017615021", mark: "OA", color: "#4b5563" },
   { name: "Frontiers Loop", id: "2725038", href: "https://loop.frontiersin.org/people/2725038/overview", mark: "Lo", color: "#8b3fc7" },
   { name: "ResearchGate", id: "Mritunjay-Shall-Peelam-2", href: "https://www.researchgate.net/profile/Mritunjay-Shall-Peelam-2", mark: <SiResearchgate />, color: "#00a08a" },
+  { name: "ScholarlyIndex", id: SCHOLARLYINDEX_ID, href: SCHOLARLYINDEX_PROFILE_URL, mark: "SI", color: "#b7791f" },
 ];
 
 /** motion.ts copies the ID when a data-copy button is pressed. */
@@ -1166,6 +1169,11 @@ function SiteFooter({ krishna }: { krishna: boolean }) {
       label: "ORCID",
       href: "https://orcid.org/0000-0002-8022-3815",
       icon: SiOrcid,
+    },
+    {
+      label: "ScholarlyIndex",
+      href: SCHOLARLYINDEX_PROFILE_URL,
+      icon: Award,
     },
     {
       label: "WhatsApp",
@@ -1465,6 +1473,7 @@ function HomePage() {
             Computer Science and Information Technology, ScholarlyIndex 2026
             Official Edition. Issued on December 28, 2026.
           </p>
+          <div className="recognition-links">
           <a
             className="home-button"
             href={TOP_SCHOLAR_VERIFY_URL}
@@ -1473,6 +1482,10 @@ function HomePage() {
           >
             <ShieldCheck size={17} aria-hidden="true" /> Verify this certificate
           </a>
+          <a className="home-button" href={SCHOLARLYINDEX_PROFILE_URL} target="_blank" rel="noreferrer">
+            <Award size={17} aria-hidden="true" /> ScholarlyIndex profile
+          </a>
+          </div>
           <p className="recognition-note">
             The certificate uses ScholarlyIndex data up to December 31, 2025, so
             its figures differ from the Google Scholar numbers above.
@@ -2638,6 +2651,12 @@ function ProfilesPage() {
       note: "Persistent researcher identity · 0000-0002-8022-3815",
       href: "https://orcid.org/0000-0002-8022-3815",
       icon: SiOrcid,
+    },
+    {
+      name: "ScholarlyIndex",
+      note: "World ranking, subject areas and research record",
+      href: SCHOLARLYINDEX_PROFILE_URL,
+      icon: Award,
     },
     {
       name: "LinkedIn",
