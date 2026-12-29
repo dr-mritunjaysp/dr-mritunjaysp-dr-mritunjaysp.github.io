@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: google-scholar-citations
@@ -17,6 +18,8 @@ jobs:
   refresh-scholar:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -26,11 +29,38 @@ jobs:
         with:
           node-version: "22"
 
+      # The free SerpApi plan allows 250 readings a month, so it is asked at most once in each 3-hour slot.
+      - name: Find the current 3-hour slot
+        id: slot
+        run: |
+          echo "number=$(( $(date +%s) / 10800 ))" >> "$GITHUB_OUTPUT"
+          date -u > .scholar-slot
+
+      - name: See if this slot was already read
+        id: done
+        uses: actions/cache/restore@v4
+        with:
+          path: .scholar-slot
+          key: scholar-slot-${{ steps.slot.outputs.number }}
+          lookup-only: true
+
+      # Without the SERPAPI_KEY secret this reads the public Google Scholar page, which often refuses.
       - name: Read Google Scholar profile
+        id: scholar
+        if: env.SERPAPI_KEY == '' || steps.done.outputs.cache-hit != 'true'
         run: node scripts/update-google-scholar.mjs --firebase
+
+      - name: Remember that this slot was read
+        if: env.SERPAPI_KEY != '' && steps.scholar.outputs.read == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .scholar-slot
+          key: scholar-slot-${{ steps.slot.outputs.number }}
 
       - name: Publish citation changes
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet -- public/data/google-scholar.json; then
             echo "Google Scholar citation data is unchanged."
@@ -41,3 +71,6 @@ jobs:
           git add public/data/google-scholar.json
           git commit -m "Update Google Scholar citations"
           git push
+          # A push made by this job does not start other workflows, so the website is rebuilt from here.
+          gh workflow run deploy-firebase.yml --ref main
+          gh workflow run deploy-pages.yml --ref main

@@ -8,6 +8,8 @@ import {
   parseGoogleScholarProfileHtml,
   writeSnapshotIfChanged,
   parseCitationsPerYear,
+  parseSerpApiProfile,
+  fetchSerpApiSnapshot,
 } from "../scripts/update-google-scholar.mjs";
 
 const profileHtml = `
@@ -110,4 +112,45 @@ test("reads citations per year as Google Scholar draws them, with empty years as
     { year: 2025, citations: 0 },
     { year: 2026, citations: 395 },
   ]);
+});
+
+const serpApiProfile = {
+  articles: Array.from({ length: 10 }, (_, index) => ({
+    title: `Paper ${index}`,
+    link: `https://scholar.google.com/citations?citation_for_view=MdGRPEIAAAAJ:id${index}`,
+    year: "2026",
+    cited_by: index === 9 ? { value: null } : { value: 81 - index, link: `https://scholar.google.com/scholar?cites=${index}` },
+  })),
+  cited_by: {
+    table: [
+      { citations: { all: 772, since_2021: 769 } },
+      { h_index: { all: 16, since_2021: 15 } },
+      { i10_index: { all: 17, since_2021: 14 } },
+    ],
+    graph: [{ year: 2025, citations: 292 }, { year: 2026, citations: 395 }],
+  },
+};
+
+test("reads the same numbers through SerpApi", () => {
+  const snapshot = parseSerpApiProfile(serpApiProfile);
+  assert.deepEqual([snapshot.total_citations, snapshot.h_index, snapshot.i10_index], [772, 16, 17]);
+  assert.deepEqual(snapshot.since, { year: 2021, total_citations: 769, h_index: 15, i10_index: 14 });
+  assert.deepEqual(snapshot.citations_per_year, serpApiProfile.cited_by.graph);
+  assert.equal(snapshot.papers[9].citations, 0);
+  assert.throws(() => parseSerpApiProfile({ error: "none" }), /incomplete/);
+});
+
+test("never shows the SerpApi key in an error", async () => {
+  await assert.rejects(
+    fetchSerpApiSnapshot("private-key", async () => ({ ok: false, status: 401 })),
+    (error) => /HTTP 401/.test(error.message) && !error.message.includes("private-key"),
+  );
+});
+
+test("saves an unchanged reading once a week so that the schedule stays on", async () => {
+  const output = path.join(await mkdtemp(path.join(os.tmpdir(), "scholar-sync-")), "google-scholar.json");
+  const first = parseGoogleScholarProfileHtml(profileHtml, "2026-09-12T00:00:00.000Z");
+  assert.equal(await writeSnapshotIfChanged(first, output), true);
+  assert.equal(await writeSnapshotIfChanged({ ...first, fetched_at: "2026-09-18T00:00:00.000Z" }, output), false);
+  assert.equal(await writeSnapshotIfChanged({ ...first, fetched_at: "2026-09-19T01:00:00.000Z" }, output), true);
 });

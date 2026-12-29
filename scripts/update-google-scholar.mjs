@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -148,7 +148,7 @@ export function parseGoogleScholarProfileHtml(
     throw new Error("Google Scholar profile response was incomplete or blocked");
   }
 
-  const snapshot = {
+  return checkedSnapshot({
     total_citations: metrics[0],
     h_index: metrics[2],
     i10_index: metrics[4],
@@ -163,10 +163,13 @@ export function parseGoogleScholarProfileHtml(
     profile_url: GOOGLE_SCHOLAR_PROFILE_URL,
     fetched_at: fetchedAt,
     source: "google-scholar",
-  };
+  });
+}
 
+function checkedSnapshot(snapshot) {
   if (
-    snapshot.total_citations < Math.max(...papers.map((paper) => paper.citations)) ||
+    ![snapshot.total_citations, snapshot.h_index, snapshot.i10_index].every(Number.isInteger) ||
+    snapshot.total_citations < Math.max(...snapshot.papers.map((paper) => paper.citations)) ||
     snapshot.h_index <= 0 ||
     snapshot.i10_index <= 0
   ) {
@@ -174,6 +177,55 @@ export function parseGoogleScholarProfileHtml(
   }
 
   return snapshot;
+}
+
+/** Turns SerpApi's reading of the same Google Scholar profile into the snapshot the site uses. */
+export function parseSerpApiProfile(data, fetchedAt = new Date().toISOString()) {
+  // The three rows are citations, h-index and i10-index; each holds "all" and "since_<year>".
+  const rows = (data?.cited_by?.table ?? []).map((row) => Object.values(row)[0] ?? {});
+  const recent = Object.keys(rows[0] ?? {}).find((name) => name !== "all") ?? "";
+  const papers = (data?.articles ?? []).map((article) => ({
+    title: article.title,
+    citations: article.cited_by?.value ?? 0,
+    year: String(article.year ?? ""),
+    scholar_url: article.link ?? "",
+    cited_by_url: article.cited_by?.link ?? "",
+  }));
+  if (rows.length < 3 || papers.length < 10) {
+    throw new Error("SerpApi profile response was incomplete or blocked");
+  }
+  return checkedSnapshot({
+    total_citations: rows[0].all,
+    h_index: rows[1].all,
+    i10_index: rows[2].all,
+    papers,
+    citations_per_year: (data.cited_by.graph ?? []).map(({ year, citations }) => ({ year: Number(year), citations })),
+    since: {
+      year: Number(recent.match(/\d{4}/)?.[0]) || null,
+      total_citations: rows[0][recent],
+      h_index: rows[1][recent],
+      i10_index: rows[2][recent],
+    },
+    profile_url: GOOGLE_SCHOLAR_PROFILE_URL,
+    fetched_at: fetchedAt,
+    source: "google-scholar",
+  });
+}
+
+export async function fetchSerpApiSnapshot(key, fetchImpl = fetch) {
+  const query = new URLSearchParams({
+    engine: "google_scholar_author",
+    author_id: GOOGLE_SCHOLAR_USER_ID,
+    hl: "en",
+    num: "100",
+    api_key: key,
+  });
+  const response = await fetchImpl(`https://serpapi.com/search.json?${query}`, {
+    signal: AbortSignal.timeout(60_000),
+  });
+  // The address holds the key, so an error names only the status.
+  if (!response.ok) throw new Error(`SerpApi returned HTTP ${response.status}`);
+  return parseSerpApiProfile(await response.json());
 }
 
 function comparableSnapshot(snapshot) {
@@ -213,7 +265,9 @@ export async function writeSnapshotIfChanged(snapshot, outputPath = DEFAULT_OUTP
     // The first successful refresh creates the snapshot.
   }
 
-  if (previous && comparableSnapshot(previous) === comparableSnapshot(snapshot)) {
+  // An unchanged reading is still saved once a week: GitHub stops the schedule of a repository left untouched for 60 days.
+  const recent = Date.parse(snapshot.fetched_at) - Date.parse(previous?.fetched_at) < 7 * 24 * 60 * 60 * 1000;
+  if (previous && recent && comparableSnapshot(previous) === comparableSnapshot(snapshot)) {
     return false;
   }
 
@@ -280,7 +334,9 @@ async function main() {
   try {
     snapshot = inputArgumentIndex >= 0
       ? JSON.parse(await readFile(path.resolve(process.argv[inputArgumentIndex + 1]), "utf8"))
-      : await fetchGoogleScholarSnapshot();
+      : process.env.SERPAPI_KEY
+        ? await fetchSerpApiSnapshot(process.env.SERPAPI_KEY)
+        : await fetchGoogleScholarSnapshot();
   } catch (error) {
     // Google Scholar often refuses cloud servers. The last good reading stays, and the next hour tries again.
     if (!/HTTP (403|429)|incomplete or blocked/.test(error.message)) throw error;
@@ -302,6 +358,7 @@ async function main() {
       ? `Updated Google Scholar snapshot: ${snapshot.total_citations} citations, h-index ${snapshot.h_index}, i10-index ${snapshot.i10_index}, ${snapshot.papers.length} papers.`
       : `Google Scholar snapshot is unchanged at ${snapshot.total_citations} citations.`,
   );
+  if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, "read=true\n");
   if (process.argv.includes("--firebase")) {
     console.log("Published the Scholar profile and individual paper counts to Firebase.");
   }
