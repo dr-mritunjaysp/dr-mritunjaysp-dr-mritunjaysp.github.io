@@ -46,7 +46,7 @@ import {
 } from "react-icons/si";
 import { FaLinkedinIn, FaEnvelope, FaFileLines } from "react-icons/fa6";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { SeaFooter } from "./SeaFooter";
+import { SeaCanvas, SeaFooter } from "./Sea";
 import { startMotion } from "./motion";
 import scholarSnapshot from "../public/data/google-scholar.json";
 import { CoursePdfViewer } from "./CoursePdfViewer";
@@ -612,6 +612,10 @@ const cvSections = {
   ],
 };
 
+/** Page openings with the night-sea background, where the glass header turns clear. */
+const SEA_HEADINGS =
+  ".home-hero, .page-intro, .teaching-hero, .cv-hero, .header-bar, .daily-mantra-hero, .coming-soon";
+
 function Header({
   section,
   theme,
@@ -626,6 +630,7 @@ function Header({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [overSea, setOverSea] = useState(section === "home");
 
   useEffect(() => {
     const updateProgress = () => {
@@ -636,6 +641,8 @@ function Header({
           ? Math.min(100, (window.scrollY / scrollable) * 100)
           : 0,
       );
+      const opening = document.querySelector(SEA_HEADINGS);
+      setOverSea(!!opening && opening.getBoundingClientRect().bottom > 48);
     };
 
     const handleClickOutside = (e: MouseEvent) => {
@@ -653,10 +660,10 @@ function Header({
       window.removeEventListener("resize", updateProgress);
       document.removeEventListener("click", handleClickOutside);
     };
-  }, []);
+  }, [section]);
 
   return (
-    <header className="site-header">
+    <header className="site-header" data-over-sea={overSea}>
       <div
         className={`mobile-nav-backdrop ${mobileOpen ? "is-open" : ""}`}
         onClick={() => setMobileOpen(false)}
@@ -1168,83 +1175,136 @@ function HomePage() {
   return (
     <>
       <section className="home-hero">
-        <div className="home-portrait">
-          <img
-            src={sitePublicPath("/media/profile.png")}
-            alt="Dr. Mritunjay Shall Peelam"
-            width={240}
-            height={240}
-          />
-        </div>
-        <div className="home-hero-text">
-          <h1>Dr. Mritunjay Shall Peelam</h1>
-          <p className="home-role">
-            Assistant Professor (Selection Grade) & Research Faculty at{" "}
-            <a href="https://www.upes.ac.in/">UPES Dehradun, Uttarakhand</a>
-          </p>
-          <ul className="home-credentials">
-            <li>
-              <a href="#recognition">World Top 1% Scholar, ScholarlyIndex 2026</a>
-            </li>
-            <li>Senior Member, IEEE</li>
-            <li>
-              Ph.D. from <a href="https://www.bits-pilani.ac.in/">BITS Pilani, Pilani Campus</a>
-            </li>
-            <li>
-              M.Tech. from <a href="https://www.ipu.ac.in/">USICT, New Delhi</a>
-            </li>
-          </ul>
-          <p className="home-intro">
-            I work on blockchain, IoT, Edge AI, federated learning, and multimodal
-            machine learning, with a focus on secure and intelligent
-            transportation systems.
-          </p>
-          <div className="home-actions">
-            <a
-              className="home-button is-main"
-              href={sitePublicPath("/documents/Dr-Mritunjay-resume.pdf")}
-              download="Dr-Mritunjay-Shall-Peelam-Resume.pdf"
-            >
-              <Download size={17} aria-hidden="true" /> Download CV
-            </a>
-            <a
-              className="home-button"
-              href="https://scholar.google.com/citations?user=MdGRPEIAAAAJ"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <SiGooglescholar aria-hidden="true" /> Google Scholar
-            </a>
-            <a
-              className="home-button"
-              href="https://www.linkedin.com/in/mritunjay-shall-peelam"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <FaLinkedinIn aria-hidden="true" /> LinkedIn
-            </a>
-            <a className="home-button" href="mailto:mritunjay.peelam@ddn.upes.ac.in">
-              <Mail size={17} aria-hidden="true" /> Email
-            </a>
+        <SeaCanvas kind="hero" />
+        <div className="home-hero-inner">
+          <div className="home-hero-text">
+            <h1>Dr. Mritunjay Shall Peelam</h1>
+            <p className="home-role">
+              Assistant Professor (Selection Grade) & Research Faculty at{" "}
+              <a href="https://www.upes.ac.in/">UPES Dehradun, Uttarakhand</a>
+            </p>
+            <ul className="home-credentials">
+              <li>
+                <a href="#recognition">World Top 1% Scholar, ScholarlyIndex 2026</a>
+              </li>
+              <li>Senior Member, IEEE</li>
+              <li>
+                Ph.D. from <a href="https://www.bits-pilani.ac.in/">BITS Pilani, Pilani Campus</a>
+              </li>
+              <li>
+                M.Tech. from <a href="https://www.ipu.ac.in/">USICT, New Delhi</a>
+              </li>
+            </ul>
+            <p className="home-intro">
+              I work on blockchain, IoT, Edge AI, federated learning, and multimodal
+              machine learning, with a focus on secure and intelligent
+              transportation systems.
+            </p>
+            <div className="home-actions">
+              <a
+                className="home-button is-main"
+                href={sitePublicPath("/documents/Dr-Mritunjay-resume.pdf")}
+                download="Dr-Mritunjay-Shall-Peelam-Resume.pdf"
+              >
+                <Download size={17} aria-hidden="true" /> Download CV
+              </a>
+              <a
+                className="home-button"
+                href="https://scholar.google.com/citations?user=MdGRPEIAAAAJ"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <SiGooglescholar aria-hidden="true" /> Google Scholar
+              </a>
+              <a
+                className="home-button"
+                href="https://www.linkedin.com/in/mritunjay-shall-peelam"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <FaLinkedinIn aria-hidden="true" /> LinkedIn
+              </a>
+              <a className="home-button" href="mailto:mritunjay.peelam@ddn.upes.ac.in">
+                <Mail size={17} aria-hidden="true" /> Email
+              </a>
+            </div>
           </div>
+          <div className="home-portrait">
+            <img
+              src={sitePublicPath("/media/profile.png")}
+              alt="Dr. Mritunjay Shall Peelam"
+              width={240}
+              height={240}
+            />
+          </div>
+        <dl className="home-metrics" aria-label="Google Scholar metrics">
+          {[
+            ["Citations", metrics.total_citations],
+            ["h-index", metrics.h_index],
+            ["i10-index", metrics.i10_index],
+            ["Publications", publications.length],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>
+                <AnimatedCount value={Number(value)} />
+              </dd>
+            </div>
+          ))}
+        </dl>
         </div>
       </section>
 
-      <dl className="home-metrics" aria-label="Google Scholar metrics">
-        {[
-          ["Citations", metrics.total_citations],
-          ["h-index", metrics.h_index],
-          ["i10-index", metrics.i10_index],
-          ["Publications", publications.length],
-        ].map(([label, value]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>
-              <AnimatedCount value={Number(value)} />
-            </dd>
+      <div className="home-section home-pair">
+        <section className="home-about">
+          <h2>About</h2>
+          <div className="copy">
+            <p>
+              I am currently an Assistant Professor (Selection Grade) and Research
+              Faculty at <a href="https://www.upes.ac.in/">UPES Dehradun, Uttarakhand</a>.
+              I am recognised as a World Top 1% Scholar in Computer Science and
+              Information Technology by{" "}
+              <a href={TOP_SCHOLAR_VERIFY_URL}>ScholarlyIndex (2026 Official Edition)</a>.
+              Previously, I worked as an Assistant Professor at Pranveer Singh
+              Institute of Technology (PSIT), Kanpur, and as a Programming Language
+              Trainer at Tejas Engineers Academy, New Delhi, where I trained
+              students in core computer science subjects.
+            </p>
+            <p>
+              I completed my Ph.D. from{" "}
+              <a href="https://www.bits-pilani.ac.in/">BITS Pilani</a>. My research
+              focuses on blockchain-based solutions for intelligent transportation
+              systems, integrating Blockchain, Internet of Things (IoT), Edge AI,
+              Federated Learning, and Multimodal Machine Learning. I am particularly
+              interested in secure, scalable, and intelligent systems for
+              transportation and smart environments.
+            </p>
+            <p>
+              I have published research articles in IEEE Internet of Things Journal,
+              IEEE Transactions on Intelligent Transportation Systems, IEEE
+              Transactions on Consumer Electronics, IEEE Access, Wiley, and Elsevier,
+              and presented work at international venues including IEEE GLOBECOM.
+            </p>
           </div>
-        ))}
-      </dl>
+        </section>
+        <section className="home-news">
+          <SectionTitle>News</SectionTitle>
+          <div className="news-table">
+            {news.map((item) => (
+              <div className="news-row" key={`${item.date}-${item.text}`}>
+                <time>{item.date}</time>
+                <p>
+                  {item.badge && <span className="new-badge">{item.badge}</span>}
+                  {item.text}
+                </p>
+              </div>
+            ))}
+          </div>
+          <Link className="text-link" href="/news">
+            View all news <ChevronRight size={16} />
+          </Link>
+        </section>
+      </div>
 
       <section className="home-section home-recognition" id="recognition">
         <a
@@ -1282,38 +1342,6 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="home-section home-about">
-        <h2>About</h2>
-        <div className="copy">
-          <p>
-            I am currently an Assistant Professor (Selection Grade) and Research
-            Faculty at <a href="https://www.upes.ac.in/">UPES Dehradun, Uttarakhand</a>.
-            I am recognised as a World Top 1% Scholar in Computer Science and
-            Information Technology by{" "}
-            <a href={TOP_SCHOLAR_VERIFY_URL}>ScholarlyIndex (2026 Official Edition)</a>.
-            Previously, I worked as an Assistant Professor at Pranveer Singh
-            Institute of Technology (PSIT), Kanpur, and as a Programming Language
-            Trainer at Tejas Engineers Academy, New Delhi, where I trained
-            students in core computer science subjects.
-          </p>
-          <p>
-            I completed my Ph.D. from{" "}
-            <a href="https://www.bits-pilani.ac.in/">BITS Pilani</a>. My research
-            focuses on blockchain-based solutions for intelligent transportation
-            systems, integrating Blockchain, Internet of Things (IoT), Edge AI,
-            Federated Learning, and Multimodal Machine Learning. I am particularly
-            interested in secure, scalable, and intelligent systems for
-            transportation and smart environments.
-          </p>
-          <p>
-            I have published research articles in IEEE Internet of Things Journal,
-            IEEE Transactions on Intelligent Transportation Systems, IEEE
-            Transactions on Consumer Electronics, IEEE Access, Wiley, and Elsevier,
-            and presented work at international venues including IEEE GLOBECOM.
-          </p>
-        </div>
-      </section>
-
       <section className="home-section">
         <SectionTitle>Most Cited Papers</SectionTitle>
         <ol className="cited-list">
@@ -1334,25 +1362,7 @@ function HomePage() {
       </section>
 
       <section className="home-section">
-        <SectionTitle eyebrow="Highlights">News</SectionTitle>
-        <div className="news-table">
-          {news.map((item) => (
-            <div className="news-row" key={`${item.date}-${item.text}`}>
-              <time>{item.date}</time>
-              <p>
-                {item.badge && <span className="new-badge">{item.badge}</span>}
-                {item.text}
-              </p>
-            </div>
-          ))}
-        </div>
-        <Link className="text-link" href="/news">
-          View all news <ChevronRight size={16} />
-        </Link>
-      </section>
-
-      <section className="home-section">
-        <SectionTitle eyebrow="Recent activity">Latest Updates</SectionTitle>
+        <SectionTitle>Latest Updates</SectionTitle>
         <div className="updates-grid">
           <Link href="/award-fdp" className="update-card">
             <div className="update-card-header">
@@ -1412,7 +1422,7 @@ function HomePage() {
       </section>
 
       <section className="home-section">
-        <SectionTitle eyebrow="Recent work">Selected Publications</SectionTitle>
+        <SectionTitle>Selected Publications</SectionTitle>
         <div className="publication-list">
           {selectedPublications.map((publication, index) => (
             <PublicationCard
