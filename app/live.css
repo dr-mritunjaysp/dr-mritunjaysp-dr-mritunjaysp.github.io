@@ -1827,3 +1827,26 @@
     animation: none;
   }
 }
+
+/* ---------- CV: the photo stands in the same globe of light as on Home ---------- */
+:root:root .cv-hero {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px 36px;
+}
+
+.cv-hero .home-portrait {
+  --photo: clamp(136px, 14vw, 180px);
+  width: var(--photo);
+  margin: calc(var(--photo) * 0.44) calc(var(--photo) * 0.5);
+}
+
+@media (max-width: 699px) {
+  :root:root .cv-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cv-hero .home-portrait {
+    --photo: 136px;
+    margin: 52px auto 64px;
+  }
+}

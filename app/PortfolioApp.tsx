@@ -1368,19 +1368,7 @@ function HomePage() {
               </a>
             </div>
           </div>
-          <div className="home-portrait" data-portrait="">
-            <div className="home-globe">
-              <SeaCanvas kind="globe" />
-            </div>
-            <div className="home-portrait-photo">
-              <img
-                src={sitePublicPath("/media/profile.png")}
-                alt="Dr. Mritunjay Shall Peelam"
-                width={240}
-                height={240}
-              />
-            </div>
-          </div>
+          <Portrait />
         <dl className="home-metrics" aria-label="Google Scholar metrics">
           {[
             { label: "Citations", value: scholar.total_citations, since: scholar.since?.total_citations },
@@ -2102,6 +2090,25 @@ function DataStructuresCoursePage() {
   );
 }
 
+/** The photo inside the turning globe of light, on Home and on the CV page. */
+function Portrait() {
+  return (
+    <div className="home-portrait" data-portrait="">
+      <div className="home-globe">
+        <SeaCanvas kind="globe" />
+      </div>
+      <div className="home-portrait-photo">
+        <img
+          src={sitePublicPath("/media/profile.png")}
+          alt="Dr. Mritunjay Shall Peelam"
+          width={240}
+          height={240}
+        />
+      </div>
+    </div>
+  );
+}
+
 function CvPage() {
   const [openedPub, setOpenedPub] = useState<number | null>(null);
   const scholar = useScholar();
@@ -2110,9 +2117,7 @@ function CvPage() {
     <section className="page-section cv-page">
       <div className="cv-hero">
         <SeaBanner />
-        <div className="cv-avatar-ring">
-          <img src={sitePublicPath("/media/profile-color.jpg")} alt="Dr. Mritunjay Shall Peelam" />
-        </div>
+        <Portrait />
         <div>
           <p className="eyebrow">Academic curriculum vitae</p>
           <h1>Dr. Mritunjay Shall Peelam</h1>

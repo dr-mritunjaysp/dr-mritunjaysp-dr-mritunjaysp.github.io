@@ -374,12 +374,6 @@ html {
   color: var(--muted);
 }
 
-:root:root .cv-avatar-ring {
-  background: var(--accent);
-  box-shadow: none;
-  animation: none;
-}
-
 :root:root .cv-hero > div > strong,
 :root:root .cv-hero > div > strong.cv-membership {
   background: none;
