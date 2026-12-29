@@ -4,9 +4,10 @@
  * is drawn twice, first as a soft light around it and then as itself.
  */
 import { startGlobe, startNetwork } from "./orbit";
+import { startStem } from "./lotus-stem";
 import { startWaves } from "./sea-waves";
 
-export type SeaKind = "hero" | "footer" | "waves" | "globe" | "network";
+export type SeaKind = "hero" | "footer" | "waves" | "globe" | "network" | "stem";
 
 type Move = "fish" | "jelly" | "plant" | "ray" | "still";
 
@@ -196,6 +197,7 @@ export function startSea(
   if (kind === "waves") return startWaves(canvas);
   if (kind === "globe") return startGlobe(canvas);
   if (kind === "network") return startNetwork(canvas);
+  if (kind === "stem") return startStem(canvas);
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "low-power" });
   // Without WebGL 2 the plain sea colour behind the canvas stays.
   if (!gl) {

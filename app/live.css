@@ -1095,6 +1095,23 @@
   z-index: 2;
 }
 
+/* The green stem that carries the lotus up from the sea bed. The footer text stays in front of it. */
+.lotus-stem {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--scene) - 170px);
+  bottom: 0;
+  left: 50%;
+  width: min(100%, 680px);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.has-krishna :is(.footer-columns, .sea-credit) {
+  position: relative;
+  z-index: 3;
+}
+
 .krishna-rays {
   position: absolute;
   top: 38%;
@@ -1116,9 +1133,9 @@
 
 .krishna-float {
   position: absolute;
-  bottom: calc(var(--waves) * 0.36);
+  bottom: calc(var(--waves) * 0.36 + 42px);
   left: 50%;
-  height: calc(var(--scene) - var(--waves) * 0.36 - 26px);
+  height: calc(var(--scene) - var(--waves) * 0.36 - 64px);
   aspect-ratio: 640 / 863;
   transform: translateX(-50%);
   animation: krishna-float 6.5s ease-in-out infinite;
