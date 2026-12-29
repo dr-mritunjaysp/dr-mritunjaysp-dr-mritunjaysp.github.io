@@ -34,10 +34,12 @@ test("server-renders the finished academic portfolio", async () => {
   assert.match(html, /Senior Member, IEEE/);
   assert.match(html, /Elevated to the grade of Senior Member, IEEE/);
   assert.match(html, /Aug 23, 2026/);
-  assert.match(html, /Last updated: August 23, 2026/);
+  assert.match(html, /World Top 1% Scholar/);
+  assert.match(html, /ScholarlyIndex \(2026 Official Edition\)/);
+  assert.match(html, /Last updated: December 29, 2026/);
   assert.match(html, /Publications/);
   assert.match(html, /Teaching/);
-  assert.equal((html.match(/class="publication-card compact"/g) ?? []).length, 21);
+  assert.equal((html.match(/class="publication-card compact"/g) ?? []).length, 6);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
 
   // Home page has no desktop header brand, but has mobile centered brand

@@ -13,12 +13,15 @@ import {
   Copy,
   Download,
   ExternalLink,
+  Eye,
   FileText,
   GraduationCap,
+  Home,
   Layers,
   Mail,
   Medal,
   Menu,
+  Moon,
   Pause,
   Play,
   RotateCcw,
@@ -26,6 +29,7 @@ import {
   ShieldCheck,
   Sparkles,
   StepForward,
+  Sun,
   Trophy,
   UsersRound,
   Volume2,
@@ -43,6 +47,8 @@ import {
 import { FaLinkedinIn, FaEnvelope, FaFileLines } from "react-icons/fa6";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LottieIcon } from "./LottieIcon";
+import { startMotion } from "./motion";
+import scholarSnapshot from "../public/data/google-scholar.json";
 import { CoursePdfViewer } from "./CoursePdfViewer";
 
 import { subscribeVisitorCounter, subscribeScholarMetrics, subscribePublicationCitations } from "./firebase";
@@ -398,11 +404,18 @@ const publications: Publication[] = [
   },
 ];
 
+const TOP_SCHOLAR_VERIFY_URL =
+  "https://scholarlyindex.com/verify?code=SI2026-R-533633AE-90D20B8D";
+
 const news = [
+  {
+    date: "Dec 28, 2026",
+    text: "Recognized as a World Top 1% Scholar in Computer Science and Information Technology by ScholarlyIndex (2026 Official Edition).",
+    badge: "New",
+  },
   {
     date: "Aug 23, 2026",
     text: "Elevated to the grade of Senior Member, IEEE.",
-    badge: "New",
   },
   {
     date: "May 17, 2026",
@@ -667,10 +680,7 @@ function Header({
             aria-label="Home"
             onClick={() => setMobileOpen(false)}
           >
-            <LottieIcon
-              path="/lottie/home-button.json"
-              className="home-lottie-icon"
-            />
+            <Home size={19} aria-hidden="true" />
           </Link>
           {primaryNav.map((item) => (
             <Link
@@ -739,20 +749,14 @@ function Header({
         <div className="nav-actions">
           <button onClick={onSearch} aria-label="Search" className="search-button">
             <span>Search</span>
-            <LottieIcon
-              path="/lottie/search-icon.json"
-              className="search-lottie-icon"
-            />
+            <Search size={18} aria-hidden="true" />
           </button>
           <button
             onClick={onTheme}
             aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
             className="theme-button"
           >
-            <LottieIcon
-              path="/lottie/theme-toggle.json"
-              className="theme-toggle-lottie"
-            />
+            {theme === "light" ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
           </button>
           <button
             className="mobile-button"
@@ -965,94 +969,52 @@ function PublicationCard({
   );
 }
 
+/** Shows the real number at once; motion.ts counts it up when it scrolls into view. */
 function AnimatedCount({
   value,
-  fallback = "…",
   className = "",
 }: {
   value: number;
-  fallback?: string;
   className?: string;
 }) {
-  const [displayValue, setDisplayValue] = useState<number>(0);
-  const [tickColor, setTickColor] = useState<string | null>(null);
-  const [isTicking, setIsTicking] = useState<boolean>(false);
-
-  useEffect(() => {
-    if (value <= 0) return;
-
-    const targetVal = value;
-    const tickColors = ["#48dbfb", "#1dd1a1", "#feca57", "#ff6b6b", "#a855f7", "#22c55e"];
-    let colorIdx = 0;
-    const duration = 2400;
-    const frameDelay = 20;
-    const maxFrames = Math.floor(duration / frameDelay);
-    const step = Math.max(1, Math.ceil(targetVal / maxFrames));
-    let cur = 0;
-
-    setIsTicking(true);
-
-    const timer = setInterval(() => {
-      cur += step;
-      if (cur >= targetVal) {
-        cur = targetVal;
-        clearInterval(timer);
-        setDisplayValue(targetVal);
-        setTickColor(null);
-        setIsTicking(false);
-      } else {
-        const nextColor = tickColors[colorIdx % tickColors.length];
-        colorIdx++;
-        setTickColor(nextColor);
-        setDisplayValue(cur);
-      }
-    }, frameDelay);
-
-    return () => clearInterval(timer);
-  }, [value]);
-
   return (
-    <span
-      className={`animated-count ${isTicking ? "is-ticking" : ""} ${className}`}
-      style={
-        tickColor
-          ? ({
-              color: tickColor,
-              WebkitTextFillColor: tickColor,
-              textShadow: `0 0 8px ${tickColor}`,
-            } as React.CSSProperties)
-          : undefined
-      }
-    >
-      {displayValue > 0 ? displayValue.toLocaleString() : fallback}
+    <span className={`animated-count ${className}`} data-count={value}>
+      {value.toLocaleString("en-US")}
     </span>
   );
 }
 
-function SocialStrip() {
-  const [visitorTotal, setVisitorTotal] = useState<number>(14850);
-  const [scholar, setScholar] = useState<ScholarMetrics>({
-    total_citations: 640,
-    h_index: 14,
-    i10_index: 17,
+/** Latest saved Google Scholar numbers, replaced by live ones when they are higher. */
+function useScholarMetrics() {
+  const [metrics, setMetrics] = useState({
+    total_citations: scholarSnapshot.total_citations,
+    h_index: scholarSnapshot.h_index,
+    i10_index: scholarSnapshot.i10_index,
   });
 
-  useEffect(() => {
-    const unsubCounter = subscribeVisitorCounter({
-      onTotal: (total) => setVisitorTotal(total),
-    });
-    const unsubScholar = subscribeScholarMetrics((m) => {
-      setScholar((prev) => ({
-        total_citations: m.total_citations ?? prev.total_citations,
-        h_index: m.h_index ?? prev.h_index,
-        i10_index: m.i10_index ?? prev.i10_index,
-      }));
-    });
-    return () => {
-      unsubCounter();
-      unsubScholar();
-    };
-  }, []);
+  useEffect(
+    () =>
+      subscribeScholarMetrics((live: ScholarMetrics) => {
+        setMetrics((prev) => ({
+          total_citations: Math.max(prev.total_citations, live.total_citations ?? 0),
+          h_index: Math.max(prev.h_index, live.h_index ?? 0),
+          i10_index: Math.max(prev.i10_index, live.i10_index ?? 0),
+        }));
+      }),
+    [],
+  );
+
+  return metrics;
+}
+
+function SocialStrip() {
+  const [visitorTotal, setVisitorTotal] = useState<number>(14850);
+  const scholar = useScholarMetrics();
+
+  useEffect(
+    () => subscribeVisitorCounter({ onTotal: (total) => setVisitorTotal(total) }),
+    [],
+  );
 
   const socials = [
     {
@@ -1101,42 +1063,6 @@ function SocialStrip() {
 
   return (
     <section className="social-panel" aria-label="Contact and research profiles">
-      {/* SVG Gradient definitions for brand-tailored gradient icons */}
-      <svg width="0" height="0" style={{ position: "absolute", width: 0, height: 0, overflow: "hidden" }} aria-hidden="true">
-        <defs>
-          <linearGradient id="grad-cv" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#f59e0b" />
-            <stop offset="100%" stopColor="#ef4444" />
-          </linearGradient>
-          <linearGradient id="grad-email" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#00d2ff" />
-            <stop offset="100%" stopColor="#3a7bd5" />
-          </linearGradient>
-          <linearGradient id="grad-scholar" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#4285f4" />
-            <stop offset="33%" stopColor="#ea4335" />
-            <stop offset="66%" stopColor="#f4b400" />
-            <stop offset="100%" stopColor="#34a853" />
-          </linearGradient>
-          <linearGradient id="grad-orcid" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#a6ce39" />
-            <stop offset="100%" stopColor="#10b981" />
-          </linearGradient>
-          <linearGradient id="grad-whatsapp" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#25d366" />
-            <stop offset="100%" stopColor="#128c7e" />
-          </linearGradient>
-          <linearGradient id="grad-linkedin" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#0a66c2" />
-            <stop offset="100%" stopColor="#0077b5" />
-          </linearGradient>
-          <linearGradient id="grad-youtube" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#ff0000" />
-            <stop offset="100%" stopColor="#ff4d6d" />
-          </linearGradient>
-        </defs>
-      </svg>
-
       <div className="social site-social-strip">
         <div className="social-icons contact-icons">
           {socials.map(({ id, label, href, icon: Icon }) => (
@@ -1156,11 +1082,10 @@ function SocialStrip() {
         <div className="visitor-counter">
           <span className="visitor-counter-item">
             <span className="visitor-counter-eye" aria-hidden="true">
-              <img src={sitePublicPath("/media/view.gif")} alt="" width={34} height={34} />
+              <Eye size={18} />
             </span>
             <AnimatedCount
               value={visitorTotal}
-              fallback="14,850"
               className="visitor-counter-value"
             />
           </span>
@@ -1169,8 +1094,7 @@ function SocialStrip() {
             <span className="visitor-counter-metric">
               Citations :{" "}
               <AnimatedCount
-                value={scholar.total_citations ?? 640}
-                fallback="640"
+                value={scholar.total_citations}
                 className="visitor-counter-metric-value"
               />
             </span>
@@ -1178,8 +1102,7 @@ function SocialStrip() {
             <span className="visitor-counter-metric">
               H-index :{" "}
               <AnimatedCount
-                value={scholar.h_index ?? 14}
-                fallback="14"
+                value={scholar.h_index}
                 className="visitor-counter-metric-value"
               />
             </span>
@@ -1187,8 +1110,7 @@ function SocialStrip() {
             <span className="visitor-counter-metric">
               i10-index :{" "}
               <AnimatedCount
-                value={scholar.i10_index ?? 17}
-                fallback="17"
+                value={scholar.i10_index}
                 className="visitor-counter-metric-value"
               />
             </span>
@@ -1206,16 +1128,26 @@ function SocialStrip() {
   );
 }
 
+const savedCitations = new Map(
+  scholarSnapshot.papers.map((paper) => [normalizeScholarTitle(paper.title), paper.citations]),
+);
+
 function getCitationCount(title: string, liveMap: Record<string, number>, fallback: number): number {
-  if (liveMap[title] !== undefined) return liveMap[title];
   const norm = normalizeScholarTitle(title);
+  const saved = savedCitations.get(norm) ?? 0;
+  if (liveMap[title] !== undefined) return Math.max(liveMap[title], saved);
   for (const [key, val] of Object.entries(liveMap)) {
-    if (normalizeScholarTitle(key) === norm) return val;
+    if (normalizeScholarTitle(key) === norm) return Math.max(val, saved);
   }
-  return fallback;
+  return Math.max(fallback, saved);
 }
 
+const selectedPublications = [...publications]
+  .sort((a, b) => b.year - a.year)
+  .slice(0, 6);
+
 function HomePage() {
+  const metrics = useScholarMetrics();
   const [opened, setOpened] = useState<number | null>(null);
   const [liveCitationsMap, setLiveCitationsMap] = useState<Record<string, number>>({});
 
@@ -1225,113 +1157,181 @@ function HomePage() {
     });
   }, []);
 
+  const mostCited = publications
+    .map((publication) => ({
+      publication,
+      citations: getCitationCount(publication.title, liveCitationsMap, publication.citations),
+    }))
+    .sort((a, b) => b.citations - a.citations)
+    .slice(0, 6);
+
   return (
     <>
-      <section className="hero">
-        <div className="portrait-ring">
+      <section className="home-hero">
+        <div className="home-portrait">
           <img
             src={sitePublicPath("/media/profile.png")}
             alt="Dr. Mritunjay Shall Peelam"
-            width={190}
-            height={190}
+            width={240}
+            height={240}
           />
         </div>
-        <h1>
-          <span className="font-weight-bold">
-            Dr. Mritunjay Shall Peelam
-          </span>
-        </h1>
-        <div className="credentials">
-          <p>
-            <LottieIcon
-              path="/lottie/tiktok-bullet-loader.json"
-              className="about-bullet-lottie"
-            />
-            <span>
-              <strong>Assistant Professor (Selection Grade) & Research Faculty</strong> at{" "}
-              <a href="https://www.upes.ac.in/">UPES Dehradun, Uttarakhand</a>
-            </span>
+        <div className="home-hero-text">
+          <h1>Dr. Mritunjay Shall Peelam</h1>
+          <p className="home-role">
+            Assistant Professor (Selection Grade) & Research Faculty at{" "}
+            <a href="https://www.upes.ac.in/">UPES Dehradun, Uttarakhand</a>
           </p>
-          <p>
-            <LottieIcon
-              path="/lottie/tiktok-bullet-loader.json"
-              className="about-bullet-lottie"
-            />
-            <span>
-              <strong>Senior Member, IEEE</strong>
-            </span>
+          <ul className="home-credentials">
+            <li>
+              <a href="#recognition">World Top 1% Scholar, ScholarlyIndex 2026</a>
+            </li>
+            <li>Senior Member, IEEE</li>
+            <li>
+              Ph.D. from <a href="https://www.bits-pilani.ac.in/">BITS Pilani, Pilani Campus</a>
+            </li>
+            <li>
+              M.Tech. from <a href="https://www.ipu.ac.in/">USICT, New Delhi</a>
+            </li>
+          </ul>
+          <p className="home-intro">
+            I work on blockchain, IoT, Edge AI, federated learning, and multimodal
+            machine learning, with a focus on secure and intelligent
+            transportation systems.
           </p>
+          <div className="home-actions">
+            <a
+              className="home-button is-main"
+              href={sitePublicPath("/documents/Dr-Mritunjay-resume.pdf")}
+              download="Dr-Mritunjay-Shall-Peelam-Resume.pdf"
+            >
+              <Download size={17} aria-hidden="true" /> Download CV
+            </a>
+            <a
+              className="home-button"
+              href="https://scholar.google.com/citations?user=MdGRPEIAAAAJ"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <SiGooglescholar aria-hidden="true" /> Google Scholar
+            </a>
+            <a
+              className="home-button"
+              href="https://www.linkedin.com/in/mritunjay-shall-peelam"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <FaLinkedinIn aria-hidden="true" /> LinkedIn
+            </a>
+            <a className="home-button" href="mailto:mritunjay.peelam@ddn.upes.ac.in">
+              <Mail size={17} aria-hidden="true" /> Email
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <dl className="home-metrics" aria-label="Google Scholar metrics">
+        {[
+          ["Citations", metrics.total_citations],
+          ["h-index", metrics.h_index],
+          ["i10-index", metrics.i10_index],
+          ["Publications", publications.length],
+        ].map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>
+              <AnimatedCount value={Number(value)} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <section className="home-section home-recognition" id="recognition">
+        <a
+          className="certificate"
+          href={TOP_SCHOLAR_VERIFY_URL}
+          target="_blank"
+          rel="noreferrer"
+          data-tilt=""
+        >
+          <img
+            src={sitePublicPath("/media/scholarlyindex-top-1-certificate.webp")}
+            alt="ScholarlyIndex certificate: Mritunjay Shall Peelam, World Top 1% Scholar, Computer Science and Information Technology, 2026 Official Edition"
+            width={1834}
+            height={1269}
+          />
+        </a>
+        <div className="recognition-text">
+          <h2>World Top 1% Scholar</h2>
           <p>
-            <LottieIcon
-              path="/lottie/tiktok-bullet-loader.json"
-              className="about-bullet-lottie"
-            />
-            <span>
-              <strong>Ph.D.</strong> from{" "}
-              <a href="https://www.bits-pilani.ac.in/">
-                BITS Pilani, Pilani Campus
-              </a>
-            </span>
+            Computer Science and Information Technology, ScholarlyIndex 2026
+            Official Edition. Issued on December 28, 2026.
           </p>
-          <p>
-            <LottieIcon
-              path="/lottie/tiktok-bullet-loader.json"
-              className="about-bullet-lottie"
-            />
-            <span>
-              <strong>M.Tech.</strong> from{" "}
-              <a href="https://www.ipu.ac.in/">USICT, New Delhi, India</a>
-            </span>
-          </p>
-          <p>
-            <LottieIcon
-              path="/lottie/tiktok-bullet-loader.json"
-              className="about-bullet-lottie"
-            />
-            <span>
-              <strong>Research Areas:</strong> Blockchain, IoT, Edge AI,
-              Multimodal ML
-            </span>
+          <a
+            className="home-button"
+            href={TOP_SCHOLAR_VERIFY_URL}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <ShieldCheck size={17} aria-hidden="true" /> Verify this certificate
+          </a>
+          <p className="recognition-note">
+            The certificate uses ScholarlyIndex data up to December 31, 2025, so
+            its figures differ from the Google Scholar numbers above.
           </p>
         </div>
       </section>
 
-      <article className="bio copy">
-        <p>
-          I am currently an Assistant Professor (Selection Grade) and Research Faculty at{" "}
-          <a href="https://www.upes.ac.in/">UPES Dehradun, Uttarakhand</a>.
-          Previously, I worked as an Assistant Professor at Pranveer Singh
-          Institute of Technology (PSIT), Kanpur, and as a Programming Language
-          Trainer at Tejas Engineers Academy, New Delhi, where I trained
-          students in core computer science subjects.
-        </p>
-        <p>
-          I completed my Ph.D. from{" "}
-          <a href="https://www.bits-pilani.ac.in/">BITS Pilani</a>. My research focuses on
-          blockchain-based solutions for intelligent transportation systems,
-          integrating Blockchain, Internet of Things (IoT), Edge AI, Federated
-          Learning, and Multimodal Machine Learning.
-        </p>
-        <p>
-          I have published research articles in IEEE Internet of Things
-          Journal, IEEE Transactions on Intelligent Transportation Systems,
-          IEEE Transactions on Consumer Electronics, IEEE Access, Wiley, and
-          Elsevier, and presented work at international venues including IEEE
-          GLOBECOM.
-        </p>
-        <p>
-          I consider myself a researcher focused on solving real-world
-          problems using advanced technologies. I am particularly interested
-          in developing secure, scalable, and intelligent systems, especially
-          in domains such as transportation and smart environments.
-        </p>
-        <p>
-          As part of my research, I am primarily interested in Blockchain,
-          IoT, Edge AI, Federated Learning, and Multimodal Machine Learning. I
-          also work on topics related to intelligent systems, distributed
-          computing, and emerging technologies.
-        </p>
-      </article>
+      <section className="home-section home-about">
+        <h2>About</h2>
+        <div className="copy">
+          <p>
+            I am currently an Assistant Professor (Selection Grade) and Research
+            Faculty at <a href="https://www.upes.ac.in/">UPES Dehradun, Uttarakhand</a>.
+            I am recognised as a World Top 1% Scholar in Computer Science and
+            Information Technology by{" "}
+            <a href={TOP_SCHOLAR_VERIFY_URL}>ScholarlyIndex (2026 Official Edition)</a>.
+            Previously, I worked as an Assistant Professor at Pranveer Singh
+            Institute of Technology (PSIT), Kanpur, and as a Programming Language
+            Trainer at Tejas Engineers Academy, New Delhi, where I trained
+            students in core computer science subjects.
+          </p>
+          <p>
+            I completed my Ph.D. from{" "}
+            <a href="https://www.bits-pilani.ac.in/">BITS Pilani</a>. My research
+            focuses on blockchain-based solutions for intelligent transportation
+            systems, integrating Blockchain, Internet of Things (IoT), Edge AI,
+            Federated Learning, and Multimodal Machine Learning. I am particularly
+            interested in secure, scalable, and intelligent systems for
+            transportation and smart environments.
+          </p>
+          <p>
+            I have published research articles in IEEE Internet of Things Journal,
+            IEEE Transactions on Intelligent Transportation Systems, IEEE
+            Transactions on Consumer Electronics, IEEE Access, Wiley, and Elsevier,
+            and presented work at international venues including IEEE GLOBECOM.
+          </p>
+        </div>
+      </section>
+
+      <section className="home-section">
+        <SectionTitle>Most Cited Papers</SectionTitle>
+        <ol className="cited-list">
+          {mostCited.map(({ publication, citations }) => (
+            <li key={publication.title}>
+              <a href={getScholarPaperUrl(publication.title)} target="_blank" rel="noreferrer">
+                {publication.title}
+              </a>
+              <strong>{citations}</strong>
+              <span
+                className="cited-bar"
+                data-bar=""
+                style={{ width: `${(100 * citations) / mostCited[0].citations}%` }}
+              />
+            </li>
+          ))}
+        </ol>
+      </section>
 
       <section className="home-section">
         <SectionTitle eyebrow="Highlights">News</SectionTitle>
@@ -1354,6 +1354,15 @@ function HomePage() {
       <section className="home-section">
         <SectionTitle eyebrow="Recent activity">Latest Updates</SectionTitle>
         <div className="updates-grid">
+          <Link href="/award-fdp" className="update-card">
+            <div className="update-card-header">
+              <span className="update-category-tag tag-award">Recognition</span>
+              <time className="update-date">Dec 28, 2026</time>
+            </div>
+            <strong>World Top 1% Scholar</strong>
+            <p className="update-description">Recognized by ScholarlyIndex (2026 Official Edition) in Computer Science and Information Technology.</p>
+            <span className="update-card-footer">View Achievement <ChevronRight size={14} /></span>
+          </Link>
           <Link href="/award-fdp" className="update-card">
             <div className="update-card-header">
               <span className="update-category-tag tag-membership">Professional Honor</span>
@@ -1403,11 +1412,9 @@ function HomePage() {
       </section>
 
       <section className="home-section">
-        <SectionTitle count={publications.length} eyebrow="Selected work">
-          Publications
-        </SectionTitle>
+        <SectionTitle eyebrow="Recent work">Selected Publications</SectionTitle>
         <div className="publication-list">
-          {publications.map((publication, index) => (
+          {selectedPublications.map((publication, index) => (
             <PublicationCard
               compact
               key={publication.title}
@@ -1419,6 +1426,9 @@ function HomePage() {
             />
           ))}
         </div>
+        <Link className="text-link" href="/publications">
+          View all {publications.length} publications <ChevronRight size={16} />
+        </Link>
       </section>
     </>
   );
@@ -1491,8 +1501,7 @@ function PublicationsPage() {
         count={publications.length}
         sortElement={
           <div className="title-sort-wrapper">
-            <span className="title-sort-icon">⚡</span>
-            <select
+                        <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
               className="title-sort-select"
@@ -1906,6 +1915,7 @@ function CvPage() {
           <h1>Dr. Mritunjay Shall Peelam</h1>
           <strong>Assistant Professor (Selection Grade) & Research Faculty, UPES Dehradun</strong>
           <strong className="cv-membership">Senior Member, IEEE</strong>
+          <strong className="cv-membership">World Top 1% Scholar, ScholarlyIndex 2026</strong>
           <p>
             Ph.D. researcher working at the intersection of blockchain,
             intelligent transportation, IoT, Edge AI, federated learning, and
@@ -2048,6 +2058,7 @@ function CvPage() {
         <SectionTitle eyebrow="Recognition">Selected Awards</SectionTitle>
         <div className="award-grid">
           {[
+            "World Top 1% Scholar — ScholarlyIndex 2026 Official Edition",
             "Wiley Top Viewed Article 2025",
             "Outstanding Research Article Award — BITS Pilani",
             "Top 10 Most-Cited Paper — IET Quantum Communication",
@@ -2259,6 +2270,17 @@ function AwardsPage() {
     {
       year: "2026",
       category: "honor" as const,
+      badge: "Research Ranking",
+      icon: Trophy,
+      title: "World Top 1% Scholar",
+      organization: "ScholarlyIndex, 2026 Official Edition",
+      detail:
+        "Ranked in the world top 1% in Computer Science and Information Technology. Issued on December 28, 2026.",
+      link: { href: TOP_SCHOLAR_VERIFY_URL, label: "Verify this certificate" },
+    },
+    {
+      year: "2026",
+      category: "honor" as const,
       badge: "Professional Distinction",
       icon: Award,
       title: "Senior Member, IEEE",
@@ -2406,9 +2428,14 @@ function AwardsPage() {
                 <h2 style={{ fontSize: "1.15rem", margin: 0, fontWeight: 600 }}>{item.title}</h2>
               </div>
               <div style={{ fontSize: "0.825rem", fontWeight: 500, opacity: 0.7, marginBottom: "0.5rem" }}>
-                📍 {item.organization}
+                {item.organization}
               </div>
               <p style={{ margin: 0, fontSize: "0.9rem", lineHeight: 1.5 }}>{item.detail}</p>
+              {"link" in item && item.link && (
+                <a className="text-link" href={item.link.href} target="_blank" rel="noreferrer">
+                  {item.link.label} <ExternalLink size={13} aria-hidden="true" />
+                </a>
+              )}
             </article>
           );
         })}
@@ -3749,332 +3776,10 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
   );
 }
 
-const footerFish = [
-  {
-    top: "8px",
-    size: "20px",
-    duration: "112s",
-    delay: "-38s",
-    from: "-8vw",
-    midA: "34vw",
-    midB: "67vw",
-    midC: "91vw",
-    to: "108vw",
-    face: 1,
-    driftY: "5px",
-    riseY: "-4px",
-    opacity: 0.54,
-    filter: "hue-rotate(18deg) saturate(1.22)",
-    playback: 0.28,
-  },
-  {
-    top: "24px",
-    size: "17px",
-    duration: "136s",
-    delay: "-84s",
-    from: "108vw",
-    midA: "72vw",
-    midB: "39vw",
-    midC: "13vw",
-    to: "-8vw",
-    face: -1,
-    driftY: "4px",
-    riseY: "-3px",
-    opacity: 0.48,
-    filter: "hue-rotate(150deg) saturate(1.18) brightness(1.06)",
-    playback: 0.24,
-  },
-  {
-    top: "15px",
-    size: "23px",
-    duration: "128s",
-    delay: "-12s",
-    from: "-12vw",
-    midA: "29vw",
-    midB: "62vw",
-    midC: "89vw",
-    to: "112vw",
-    face: 1,
-    driftY: "6px",
-    riseY: "-5px",
-    opacity: 0.6,
-    filter: "hue-rotate(285deg) saturate(1.16)",
-    playback: 0.3,
-  },
-  {
-    top: "31px",
-    size: "18px",
-    duration: "104s",
-    delay: "-62s",
-    from: "110vw",
-    midA: "76vw",
-    midB: "43vw",
-    midC: "16vw",
-    to: "-10vw",
-    face: -1,
-    driftY: "4px",
-    riseY: "-3px",
-    opacity: 0.5,
-    filter: "hue-rotate(55deg) saturate(1.24) brightness(1.03)",
-    playback: 0.26,
-  },
-  {
-    top: "3px",
-    size: "16px",
-    duration: "148s",
-    delay: "-111s",
-    from: "104vw",
-    midA: "69vw",
-    midB: "38vw",
-    midC: "12vw",
-    to: "-9vw",
-    face: -1,
-    driftY: "3px",
-    riseY: "-3px",
-    opacity: 0.46,
-    filter: "hue-rotate(215deg) saturate(1.08)",
-    playback: 0.22,
-  },
-  {
-    top: "37px",
-    size: "21px",
-    duration: "119s",
-    delay: "-47s",
-    from: "-10vw",
-    midA: "31vw",
-    midB: "63vw",
-    midC: "87vw",
-    to: "106vw",
-    face: 1,
-    driftY: "5px",
-    riseY: "-4px",
-    opacity: 0.52,
-    filter: "hue-rotate(325deg) saturate(1.12) brightness(1.04)",
-    playback: 0.27,
-  },
-  {
-    top: "12px",
-    size: "26px",
-    duration: "98s",
-    delay: "-23s",
-    from: "-15vw",
-    midA: "25vw",
-    midB: "58vw",
-    midC: "83vw",
-    to: "115vw",
-    face: 1,
-    driftY: "7px",
-    riseY: "-6px",
-    opacity: 0.62,
-    filter: "hue-rotate(200deg) saturate(1.3) brightness(1.1)",
-    playback: 0.32,
-  },
-  {
-    top: "28px",
-    size: "19px",
-    duration: "142s",
-    delay: "-75s",
-    from: "106vw",
-    midA: "70vw",
-    midB: "35vw",
-    midC: "10vw",
-    to: "-12vw",
-    face: -1,
-    driftY: "5px",
-    riseY: "-4px",
-    opacity: 0.55,
-    filter: "hue-rotate(80deg) saturate(1.2)",
-    playback: 0.25,
-  },
-  {
-    top: "18px",
-    size: "22px",
-    duration: "110s",
-    delay: "-50s",
-    from: "-10vw",
-    midA: "33vw",
-    midB: "66vw",
-    midC: "90vw",
-    to: "110vw",
-    face: 1,
-    driftY: "4px",
-    riseY: "-3px",
-    opacity: 0.58,
-    filter: "hue-rotate(340deg) saturate(1.25)",
-    playback: 0.29,
-  },
-  {
-    top: "6px",
-    size: "15px",
-    duration: "130s",
-    delay: "-95s",
-    from: "105vw",
-    midA: "68vw",
-    midB: "36vw",
-    midC: "14vw",
-    to: "-6vw",
-    face: -1,
-    driftY: "3px",
-    riseY: "-2px",
-    opacity: 0.44,
-    filter: "hue-rotate(160deg) saturate(1.1)",
-    playback: 0.21,
-  },
-  {
-    top: "34px",
-    size: "25px",
-    duration: "105s",
-    delay: "-15s",
-    from: "-12vw",
-    midA: "28vw",
-    midB: "60vw",
-    midC: "85vw",
-    to: "112vw",
-    face: 1,
-    driftY: "6px",
-    riseY: "-5px",
-    opacity: 0.65,
-    filter: "hue-rotate(40deg) saturate(1.35) brightness(1.05)",
-    playback: 0.31,
-  },
-  {
-    top: "9px",
-    size: "42px",
-    duration: "46s",
-    delay: "-9s",
-    from: "0",
-    midA: "0",
-    midB: "0",
-    midC: "0",
-    to: "0",
-    face: 1,
-    driftY: "4px",
-    riseY: "-4px",
-    opacity: 0.72,
-    filter: "hue-rotate(95deg) saturate(1.28) brightness(1.08)",
-    playback: 0.23,
-    wander: true,
-  },
-];
-
 function Footer() {
   return (
     <footer className="site-footer" role="contentinfo">
-      <div className="footer-wave-background" aria-hidden="true">
-        <svg
-          version="1.1"
-          xmlns="http://www.w3.org/2000/svg"
-          width="100%"
-          height="100%"
-          viewBox="0 0 1600 260"
-          preserveAspectRatio="none"
-        >
-          <defs>
-            <linearGradient id="footer-wave-back-gradient" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="rgba(126, 194, 255, 0.46)" />
-              <stop offset="100%" stopColor="rgba(74, 139, 226, 0.2)" />
-            </linearGradient>
-            <linearGradient id="footer-wave-mid-gradient" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="rgba(91, 166, 247, 0.58)" />
-              <stop offset="100%" stopColor="rgba(48, 116, 217, 0.34)" />
-            </linearGradient>
-            <linearGradient id="footer-wave-front-gradient" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="rgba(62, 144, 238, 0.68)" />
-              <stop offset="100%" stopColor="rgba(35, 101, 205, 0.54)" />
-            </linearGradient>
-            <path
-              id="footer-wave-back"
-              fill="url(#footer-wave-back-gradient)"
-              d="M-320 46 C-120 10 38 68 230 38 C430 8 586 58 778 34 C1002 6 1138 70 1328 42 C1496 18 1608 28 1760 56 L1760 260 L-320 260 Z"
-            />
-            <path
-              id="footer-wave-mid"
-              fill="url(#footer-wave-mid-gradient)"
-              d="M-320 80 C-98 38 56 100 250 64 C454 28 604 92 798 58 C1012 26 1146 104 1340 68 C1508 40 1610 54 1760 86 L1760 260 L-320 260 Z"
-            />
-            <path
-              id="footer-wave-front"
-              fill="url(#footer-wave-front-gradient)"
-              d="M-320 112 C-98 70 50 132 252 94 C470 52 612 120 810 86 C1018 52 1160 132 1358 96 C1518 70 1624 84 1760 118 L1760 260 L-320 260 Z"
-            />
-          </defs>
-          <g>
-            <use href="#footer-wave-back" opacity=".62">
-              <animateTransform
-                attributeName="transform"
-                type="translate"
-                dur="7s"
-                values="240 0; -280 14; 240 0"
-                keyTimes="0; .5; 1"
-                repeatCount="indefinite"
-              />
-            </use>
-            <use href="#footer-wave-mid" opacity=".72">
-              <animateTransform
-                attributeName="transform"
-                type="translate"
-                dur="5s"
-                values="-260 0; 230 -12; -260 0"
-                keyTimes="0; .55; 1"
-                repeatCount="indefinite"
-              />
-            </use>
-            <use href="#footer-wave-front" opacity=".78">
-              <animateTransform
-                attributeName="transform"
-                type="translate"
-                dur="3.8s"
-                values="80 0; -170 -10; 80 0"
-                keyTimes="0; .45; 1"
-                repeatCount="indefinite"
-              />
-            </use>
-          </g>
-        </svg>
-        <div className="footer-sea-life">
-          {footerFish.map((fish, index) => (
-            <LottieIcon
-              key={index}
-              path="/lottie/fish.json"
-              speed={fish.playback}
-              className={`footer-fish ${fish.wander ? "footer-fish-wander" : ""}`}
-              style={
-                {
-                  "--fish-top": fish.top,
-                  "--fish-size": fish.size,
-                  "--fish-duration": fish.duration,
-                  "--fish-delay": fish.delay,
-                  "--fish-from": fish.from || "0",
-                  "--fish-mid-a": fish.midA || "0",
-                  "--fish-mid-b": fish.midB || "0",
-                  "--fish-mid-c": fish.midC || "0",
-                  "--fish-to": fish.to || "0",
-                  "--fish-face": fish.face || 1,
-                  "--fish-drift-y": fish.driftY || "4px",
-                  "--fish-rise-y": fish.riseY || "-4px",
-                  "--fish-opacity": fish.opacity,
-                  "--fish-filter": fish.filter || "none",
-                } as React.CSSProperties
-              }
-            />
-          ))}
-          <span className="footer-jellyfish footer-jellyfish-1" />
-          <span className="footer-jellyfish footer-jellyfish-2" />
-          <span className="footer-jellyfish footer-jellyfish-3" />
-          <span className="footer-jellyfish footer-jellyfish-4" />
-          <span className="footer-bubble footer-bubble-1" />
-          <span className="footer-bubble footer-bubble-2" />
-          <span className="footer-bubble footer-bubble-3" />
-          <span className="footer-bubble footer-bubble-4" />
-          <span className="footer-bubble footer-bubble-5" />
-          <span className="footer-bubble footer-bubble-6" />
-        </div>
-      </div>
-      <div className="footer-wave-content">
-        <div className="footer-wave-container">
-          © Copyright 2026 Dr. Mritunjay Shall Peelam. Last updated: August 23, 2026.
-        </div>
-      </div>
+      <p>© Copyright 2026 Dr. Mritunjay Shall Peelam. Last updated: December 29, 2026.</p>
     </footer>
   );
 }
@@ -4154,6 +3859,8 @@ export function PortfolioApp({ section = "home" }: { section?: string }) {
     const frame = window.requestAnimationFrame(() => setTheme(initial));
     return () => window.cancelAnimationFrame(frame);
   }, []);
+
+  useEffect(() => startMotion(document), [safeSection]);
 
   const toggleTheme = () => {
     const next = theme === "light" ? "dark" : "light";

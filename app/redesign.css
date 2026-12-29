@@ -1,0 +1,780 @@
+/* Professional look: one blue, calm surfaces, readable text.
+   Loaded after globals.css. ":root:root" lets these rules win over the
+   older theme rules there without !important. App pages keep their own style. */
+
+:root {
+  --bg: #f7f9fc;
+  --bg-soft: rgba(255, 255, 255, 0.92);
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --text: #16202e;
+  --muted: #526075;
+  --line: #dbe3ed;
+  --shadow: 0 6px 22px rgba(22, 48, 84, 0.07);
+  --accent: #0b5fa5;
+  --accent-2: #0b5fa5;
+  --button-text: #ffffff;
+  --tint: #e9f1f9;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0d141f;
+  --bg-soft: rgba(19, 28, 42, 0.94);
+  --surface: #141d2b;
+  --surface-strong: #182334;
+  --text: #e8eef7;
+  --muted: #a5b3c7;
+  --line: #293649;
+  --shadow: 0 6px 22px rgba(0, 0, 0, 0.3);
+  --accent: #74b9f3;
+  --accent-2: #74b9f3;
+  --button-text: #0d141f;
+  --tint: #1b2a3e;
+}
+
+html {
+  scroll-padding-top: 90px;
+}
+
+:root:root body {
+  padding-bottom: 0;
+  background: var(--bg);
+  animation: none;
+}
+
+:root:root a:focus-visible,
+:root:root button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Plain, readable text where the old theme used moving gradients. */
+:root:root .page-intro h1,
+:root:root .teaching-hero h1,
+:root:root .cv-hero h1,
+:root:root .coming-soon h1,
+:root:root .desktop-page-brand,
+:root:root .mobile-page-brand {
+  background: none;
+  color: var(--text);
+  filter: none;
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
+:root:root .page-intro h1,
+:root:root .teaching-hero h1,
+:root:root .cv-hero h1,
+:root:root .coming-soon h1 {
+  letter-spacing: -0.03em;
+}
+
+:root:root .eyebrow {
+  background: none;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 0.9rem;
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
+/* Header */
+:root:root .site-header {
+  animation: header-drop 0.8s cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
+}
+
+@keyframes header-drop {
+  from {
+    transform: translateY(-90px);
+    opacity: 0;
+  }
+}
+
+:root:root .nav-pill {
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  box-shadow: var(--shadow);
+  opacity: 1;
+  animation: none;
+}
+
+:root:root .nav-pill::before {
+  display: none;
+}
+
+:root:root .nav-links > a,
+:root:root .more-wrap > button,
+:root:root .search-button {
+  color: var(--text);
+  animation: none;
+}
+
+:root:root .nav-links > a:hover,
+:root:root .nav-links > a.active,
+:root:root .more-wrap > button:hover,
+:root:root .more-wrap > button.active,
+:root:root .search-button:hover {
+  background: none;
+  color: var(--accent);
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
+:root:root .nav-links > a::after,
+:root:root .more-wrap > button::after,
+:root:root .rainbow-progress {
+  background: var(--accent);
+  animation: none;
+}
+
+:root:root .nav-links > a.active::after,
+:root:root .more-wrap > button.active::after {
+  opacity: 1;
+  transform: none;
+}
+
+:root:root .navbar-dropdown-arrow {
+  background: none;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
+:root:root .theme-button {
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--text);
+}
+
+:root:root .search-button {
+  height: 2.75rem;
+}
+
+:root:root .more-menu {
+  border: 1px solid var(--line);
+  background: var(--surface-strong);
+  animation: none;
+}
+
+:root:root .more-menu a {
+  background: none;
+  color: var(--text);
+  font-weight: 600;
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
+/* Home: introduction */
+.home-hero {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px 48px;
+  align-items: center;
+  padding: 28px 0 30px;
+}
+
+.home-portrait {
+  position: relative;
+  display: grid;
+  width: 240px;
+  height: 240px;
+  place-items: center;
+}
+
+.home-portrait::before {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent), color-mix(in srgb, var(--accent) 18%, var(--bg)) 55%, var(--accent));
+  content: "";
+}
+
+.home-portrait img {
+  position: relative;
+  width: 228px;
+  height: 228px;
+  border: 5px solid var(--bg);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.home-hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.home-role {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+
+.home-credentials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.home-credentials li:first-child {
+  font-weight: 700;
+}
+
+.home-intro {
+  max-width: 62ch;
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.home-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+:root:root .home-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+:root:root .home-button.is-main {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--button-text);
+}
+
+:root:root .home-button.is-main:hover {
+  background: color-mix(in srgb, var(--accent) 86%, var(--text));
+}
+
+:root:root a:hover {
+  color: var(--accent);
+}
+
+/* Home: numbers, certificate, about, most cited */
+.home-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 20px 0;
+  border-block: 1px solid var(--line);
+}
+
+.home-metrics div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.home-metrics dt {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.home-metrics dd {
+  margin: 0;
+  font-size: clamp(1.9rem, 5vw, 2.9rem);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+:root:root .home-section,
+:root:root .cv-section {
+  margin-top: 52px;
+}
+
+:root:root .section-heading {
+  margin-bottom: 16px;
+}
+
+:root:root .section-heading h2,
+.home-about h2,
+.recognition-text h2 {
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.home-recognition {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 24px 40px;
+  align-items: center;
+}
+
+.certificate {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 14px 40px rgba(20, 40, 80, 0.16);
+}
+
+.certificate img {
+  width: 100%;
+  height: auto;
+}
+
+.certificate::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.5) 50%, transparent 60%);
+  content: "";
+  pointer-events: none;
+  transform: translateX(-100%);
+}
+
+.recognition-text p {
+  margin: 10px 0 16px;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.recognition-text .recognition-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.home-about .copy {
+  max-width: 78ch;
+  margin-top: 14px;
+  font-size: 1.1rem;
+}
+
+.cited-list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cited-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 16px;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.cited-list a {
+  color: var(--text);
+}
+
+.cited-list strong {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.cited-bar {
+  grid-column: 1 / -1;
+  height: 10px;
+  border-radius: 4px;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-portrait::before {
+    animation: portrait-turn 14s linear infinite;
+  }
+
+  .certificate::after {
+    animation: certificate-shine 6s ease-in-out infinite;
+  }
+
+  @keyframes portrait-turn {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  @keyframes certificate-shine {
+    0%,
+    60% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+}
+
+/* Lists and cards on every content page */
+:root:root .news-row {
+  font-size: 1rem;
+}
+
+:root:root .news-row time {
+  color: var(--muted);
+}
+
+:root:root .new-badge {
+  background: var(--accent);
+  color: var(--button-text);
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
+:root:root .update-card,
+:root:root .publication-card,
+:root:root .achievement-card,
+:root:root .award-card,
+:root:root .skill-card,
+:root:root .detail-grid article,
+:root:root .news-cards article,
+:root:root .cv-hero,
+:root:root .teaching-hero {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: none;
+}
+
+:root:root .update-card:hover,
+:root:root .publication-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+:root:root .publication-card::before,
+:root:root .publication-card::after,
+:root:root .teaching-hero::after {
+  display: none;
+}
+
+:root:root .update-category-tag,
+:root:root .venue-chip,
+:root:root .year-chip,
+:root:root .publication-number,
+:root:root .title-count-badge {
+  border-color: transparent;
+  background: var(--tint);
+  box-shadow: none;
+  color: var(--accent) !important;
+  -webkit-text-fill-color: currentColor !important;
+  animation: none;
+}
+
+:root:root .author-highlight {
+  color: var(--text);
+  -webkit-text-fill-color: currentColor;
+}
+
+:root:root .attribute-pill,
+:root:root .attribute-pill.citation-pill {
+  border: 1px solid var(--line) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--muted) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+:root:root .attribute-pill.citation-pill {
+  color: var(--text) !important;
+}
+
+:root:root .firebase-live-dot {
+  display: none;
+}
+
+:root:root .action-pill {
+  border: 1px solid var(--line);
+  background: transparent;
+  box-shadow: none;
+  color: var(--accent);
+  -webkit-text-fill-color: currentColor;
+}
+
+:root:root .action-pill:hover,
+:root:root .action-pill.active {
+  border-color: var(--accent);
+  background: var(--tint);
+  color: var(--accent);
+}
+
+:root:root .achievement-card svg,
+:root:root .award-card svg,
+:root:root .skill-card svg,
+:root:root .news-icon {
+  color: var(--accent);
+}
+
+:root:root .news-icon {
+  background: var(--tint);
+}
+
+:root:root .achievement-card h2 {
+  margin: 0;
+}
+
+:root:root .badge-pill {
+  color: var(--muted);
+}
+
+:root:root .cv-avatar-ring {
+  background: var(--accent);
+  box-shadow: none;
+  animation: none;
+}
+
+:root:root .cv-hero > div > strong,
+:root:root .cv-hero > div > strong.cv-membership {
+  background: none;
+  color: var(--text);
+  -webkit-text-fill-color: currentColor;
+}
+
+:root:root .primary-link {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: none;
+  color: var(--button-text);
+}
+
+:root:root .title-sort-wrapper {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: none;
+}
+
+:root:root .title-sort-select {
+  color: var(--text);
+}
+
+:root:root .timeline::before,
+:root:root .timeline-dot {
+  background: var(--accent);
+  box-shadow: none;
+  animation: none;
+}
+
+/* Contact strip and footer */
+:root:root .social-panel {
+  margin-top: 56px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+:root:root .social-icons a {
+  border: 1px solid var(--line) !important;
+  background: var(--surface);
+  box-shadow: none !important;
+  color: var(--text);
+}
+
+:root:root .social-icons a svg {
+  color: inherit;
+  fill: currentColor;
+}
+
+:root:root .social-icons a:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent);
+}
+
+:root:root .visitor-counter {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: none;
+  animation: none;
+}
+
+:root:root .visitor-counter-eye {
+  display: inline-flex;
+  background: none;
+  box-shadow: none;
+  color: var(--muted);
+  animation: none;
+}
+
+:root:root .visitor-counter-value,
+:root:root .visitor-counter-metric-value {
+  background: none;
+  color: var(--text);
+  text-shadow: none;
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
+.site-footer {
+  margin-top: 32px;
+  padding: 22px 18px 26px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding-top: 14px;
+    text-align: center;
+  }
+
+  .home-portrait {
+    width: 168px;
+    height: 168px;
+  }
+
+  .home-portrait img {
+    width: 158px;
+    height: 158px;
+  }
+
+  .home-credentials,
+  .home-actions {
+    justify-content: center;
+  }
+
+  .home-credentials {
+    flex-direction: column;
+  }
+
+  .home-recognition {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+    text-align: center;
+  }
+}
+
+/* Remaining content pages */
+:root {
+  font-variant-numeric: lining-nums;
+}
+
+:root:root .publication-list,
+:root:root .updates-grid {
+  gap: 12px;
+}
+
+:root:root .publication-card {
+  padding: 12px 16px 14px;
+}
+
+:root:root .update-card {
+  padding: 14px 16px;
+}
+
+:root:root .home-section > .text-link {
+  margin-top: 14px;
+}
+
+:root:root .text-link svg {
+  width: 15px;
+  height: 15px;
+}
+
+:root:root .achievement-card .text-link {
+  margin-top: 10px;
+}
+
+:root:root .teaching-hero > strong {
+  color: var(--accent);
+}
+
+:root:root .teaching-hero > p:last-child {
+  color: var(--muted);
+}
+
+:root:root .timeline time {
+  color: var(--accent);
+}
+
+:root:root .filter-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+:root:root .filter-btn.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--button-text);
+}
+
+:root:root .projects-showcase-grid .btn-sort-primary {
+  background: var(--accent);
+  box-shadow: none;
+  color: var(--button-text);
+}
+
+:root:root .project-badge-tag,
+:root:root .subdomain-badge-banner {
+  border-color: var(--line);
+  background: var(--tint);
+  color: var(--accent);
+}
+
+:root:root .daily-mantra-hero-title,
+:root:root .daily-mantra-hero-line p {
+  background: none;
+  color: var(--text);
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
+:root:root .daily-mantra-hero-line p {
+  color: var(--muted);
+}
+
+:root:root .daily-mantra-hero-rule {
+  background: var(--accent);
+  animation: none;
+}
+
+:root:root .daily-mantra-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  animation: none;
+}
+
+:root:root .animated-count {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Keep the open phone menu above its own dimmed backdrop. */
+:root:root .nav-pill {
+  z-index: 9991;
+}

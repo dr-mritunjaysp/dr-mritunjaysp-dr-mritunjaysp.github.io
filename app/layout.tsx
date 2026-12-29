@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "./redesign.css";
 import { sitePublicPath } from "./site-public-path";
 
 const geistMono = Geist_Mono({
