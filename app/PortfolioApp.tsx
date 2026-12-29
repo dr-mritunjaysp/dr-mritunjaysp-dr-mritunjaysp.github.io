@@ -30,7 +30,6 @@ import {
   StepForward,
   Sun,
   Trophy,
-  UsersRound,
   Volume2,
   VolumeX,
   X,
@@ -3897,6 +3896,111 @@ function SortingVisualizerPage() {
   );
 }
 
+type Person = {
+  name: string;
+  role: string;
+  place: string;
+  scholar: string;
+  photo?: string;
+  /** Papers whose author line on this site shortens the list, by DOI. */
+  also?: string[];
+};
+
+const METAVERSE_DOI = "https://doi.org/10.1002/cae.70018";
+
+/** The co-author list of the Google Scholar profile, read on 29 Dec 2026. */
+const people: Person[] = [
+  { name: "Vinay Chamola", role: "Associate Professor", place: "BITS Pilani, India", scholar: "pL5TogoAAAAJ", photo: "vinay-chamola" },
+  { name: "Brijesh Kumar Chaurasia", role: "", place: "Bundelkhand University, Jhansi, India", scholar: "6_mlT18AAAAJ", photo: "brijesh-kumar-chaurasia" },
+  { name: "Biplab Sikdar", role: "Provost's Chair Professor", place: "National University of Singapore", scholar: "UR6fy_AAAAAJ", photo: "biplab-sikdar" },
+  { name: "Siva Sai", role: "Research Fellow", place: "National University of Singapore", scholar: "et-EvAcAAAAJ", photo: "siva-sai" },
+  { name: "Victor Hugo C. de Albuquerque", role: "Lead, Biomedical Data Analytics Research Group", place: "Federal University of Ceará, Brazil", scholar: "meI2k88AAAAJ", photo: "victor-hugo-albuquerque", also: [METAVERSE_DOI] },
+  { name: "Mufti Mahmud", role: "Distinguished Professor", place: "King Fahd University of Petroleum and Minerals, Saudi Arabia", scholar: "L8em2YoAAAAJ", photo: "mufti-mahmud", also: [METAVERSE_DOI] },
+  { name: "David Joseph Brown", role: "Professor in Interactive Systems for Social Inclusion", place: "Nottingham Trent University, United Kingdom", scholar: "4fiZo_IAAAAJ", photo: "david-brown", also: [METAVERSE_DOI] },
+  { name: "Ritawari Pareek", role: "Department of Computer Science and Engineering", place: "Jaypee Institute of Information Technology, India", scholar: "CORlXr4AAAAJ", also: [METAVERSE_DOI] },
+  { name: "Mohsen Guizani", role: "Fellow, IEEE", place: "Mohamed bin Zayed University of Artificial Intelligence, UAE", scholar: "RigrYkcAAAAJ", photo: "mohsen-guizani" },
+  { name: "Dusit Niyato", role: "Professor", place: "Nanyang Technological University, Singapore", scholar: "T8sVhLMAAAAJ", photo: "dusit-niyato" },
+  { name: "Vikas Hassija", role: "Associate Professor", place: "Kalinga Institute of Industrial Technology, India", scholar: "X45MXxsAAAAJ", photo: "vikas-hassija", also: [METAVERSE_DOI] },
+  { name: "Uday Mittal", role: "Doctoral student", place: "BITS Pilani, India", scholar: "N8CbNzEAAAAJ", photo: "uday-mittal" },
+  { name: "Anushka Singh", role: "", place: "Kalinga Institute of Industrial Technology, India", scholar: "6iomhIcAAAAJ", also: [METAVERSE_DOI] },
+  { name: "Sherali Zeadally", role: "University Research Professor", place: "University of Kentucky, USA", scholar: "ObOXNU4AAAAJ", photo: "sherali-zeadally" },
+  { name: "Gaurav Kumar", role: "Graduate student in Computer Science", place: "New York University, USA", scholar: "nZsmobYAAAAJ", photo: "gaurav-kumar" },
+  { name: "Buddhi Prakash Sharma", role: "Ph.D.", place: "BITS Pilani, India", scholar: "JrBxjKwAAAAJ", photo: "buddhi-prakash-sharma" },
+  { name: "Anu Gupta", role: "", place: "BITS Pilani, India", scholar: "P45qrY8AAAAJ", photo: "anu-gupta" },
+  { name: "Rahul Johari", role: "SWINGER research group", place: "GGSIP University, Delhi, India", scholar: "A4eUrCUAAAAJ", photo: "rahul-johari" },
+  { name: "Man Mohan Shukla", role: "Group Director", place: "Pranveer Singh Institute of Technology, Kanpur, India", scholar: "973KbrsAAAAJ", photo: "man-mohan-shukla" },
+  { name: "Devika Sangwan", role: "Professor, Humanities and Social Sciences", place: "BITS Pilani, India", scholar: "o6EhYcoAAAAJ", photo: "devika-sangwan", also: [METAVERSE_DOI] },
+  { name: "Naren", role: "PhD student", place: "National University of Singapore", scholar: "rErDz2UAAAAJ", photo: "naren", also: ["https://doi.org/10.1109/TITS.2024.3440474"] },
+  { name: "Kunjan Shah", role: "PhD", place: "BITS Pilani, India", scholar: "5miEofsAAAAJ", photo: "kunjan-shah" },
+  { name: "Aditya Kumar Sharma", role: "Ph.D. candidate", place: "National Tsing Hua University, Taiwan", scholar: "ieuXw3YAAAAJ", photo: "aditya-kumar-sharma" },
+];
+
+const sharedPapers = (person: Person) =>
+  publications.filter(
+    (publication) =>
+      publication.authors.split(/,\s*and\s+|,\s*|\s+and\s+/).includes(person.name) ||
+      person.also?.some((doi) => doi.toLowerCase() === publication.doi?.toLowerCase()),
+  );
+
+const initialsOf = (name: string) => {
+  const words = name.split(" ").filter((word) => /^[A-Z]/.test(word));
+  return words.length > 1 ? words[0][0] + words[words.length - 1][0] : words[0][0];
+};
+
+function PeoplePage() {
+  const cards = people
+    .map((person) => ({ ...person, papers: sharedPapers(person) }))
+    .sort((a, b) => b.papers.length - a.papers.length);
+
+  return (
+    <section className="page-section">
+      <PageIntro
+        eyebrow="Co-authors"
+        title="People"
+        description={`The ${people.length} co-authors on my Google Scholar profile, and the papers we wrote together.`}
+      />
+      <ul className="people-grid">
+        {cards.map((person) => (
+          <li className="person-card" key={person.scholar}>
+            <span className="person-photo">
+              {person.photo ? (
+                <img src={sitePublicPath(`/media/people/${person.photo}.webp`)} alt={person.name} width={112} height={112} loading="lazy" />
+              ) : (
+                <i aria-hidden="true">{initialsOf(person.name)}</i>
+              )}
+            </span>
+            <h2>{person.name}</h2>
+            {person.role && <p className="person-role">{person.role}</p>}
+            <p className="person-place">{person.place}</p>
+            <details>
+              <summary>{person.papers.length === 1 ? "1 paper together" : `${person.papers.length} papers together`}</summary>
+              <ul>
+                {person.papers.map((paper) => (
+                  <li key={paper.title}>
+                    <a href={paper.doi} target="_blank" rel="noreferrer">
+                      {paper.title}
+                    </a>{" "}
+                    <span>{paper.year}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+            <a
+              className="person-scholar"
+              href={`https://scholar.google.com/citations?user=${person.scholar}`}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${person.name} on Google Scholar`}
+            >
+              <SiGooglescholar aria-hidden="true" /> Google Scholar
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function ComingSoonPage({ kind }: { kind: string }) {
   return (
     <section className="coming-soon">
@@ -3904,8 +4008,6 @@ function ComingSoonPage({ kind }: { kind: string }) {
       <div className="coming-icon">
         {kind === "Projects" ? (
           <BriefcaseBusiness />
-        ) : kind === "People" ? (
-          <UsersRound />
         ) : (
           <Sparkles />
         )}
@@ -4136,7 +4238,7 @@ export function PortfolioApp({ section = "home" }: { section?: string }) {
       content = <FlipClockPage />;
       break;
     case "people":
-      content = <ComingSoonPage kind="People" />;
+      content = <PeoplePage />;
       break;
     case "game":
       content = <GamePage />;
