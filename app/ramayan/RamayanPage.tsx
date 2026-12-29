@@ -1,7 +1,7 @@
 "use client";
 
 import { Captions, CaptionsOff, Gauge, Maximize, Minimize, Pause, Play, RotateCcw, RotateCw, Search, SkipBack, SkipForward, Volume2, VolumeX } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type RefObject } from "react";
 import { SeaHeading } from "../Sea";
 import { History } from "./History";
 import { sitePublicPath } from "../site-public-path";
@@ -51,6 +51,43 @@ function Dots() {
       <i />
       <i />
     </span>
+  );
+}
+
+/** One caption line. Words turn gold as they are heard; long words take a longer share of the time. */
+function CaptionLine({ line, time, playing, audio }: { line: Caption; time: number; playing: boolean; audio: RefObject<HTMLAudioElement | null> }) {
+  const words = useMemo(() => {
+    const list = line[2].split(" ").filter(Boolean);
+    const all = list.reduce((sum, word) => sum + word.length + 1, 0);
+    return list.map((word, place) => ({ word, from: list.slice(0, place).reduce((sum, item) => sum + item.length + 1, 0) / all }));
+  }, [line]);
+  const countAt = useCallback(
+    (now: number) => words.filter(({ from }) => now + 0.12 >= line[0] + (line[1] - line[0]) * from).length,
+    [line, words],
+  );
+  const [live, setLive] = useState(0);
+
+  // Phones report the position of the sound only now and then, so read it on every frame.
+  useEffect(() => {
+    if (!playing) return;
+    let frame = 0;
+    const read = () => {
+      if (audio.current) setLive(countAt(audio.current.currentTime));
+      frame = requestAnimationFrame(read);
+    };
+    frame = requestAnimationFrame(read);
+    return () => cancelAnimationFrame(frame);
+  }, [audio, countAt, playing]);
+
+  const heard = playing && live ? live : countAt(time);
+  return (
+    <p className={line[3] ? undefined : "is-spoken"}>
+      {words.map(({ word }, place) => (
+        <span key={place} className={place < heard ? (place === heard - 1 ? "is-sung is-now" : "is-sung") : undefined}>
+          {word}{" "}
+        </span>
+      ))}
+    </p>
   );
 }
 
@@ -331,16 +368,7 @@ export function RamayanPage() {
 
           <div className="rm-caption" lang="hi" aria-live="off">
             {showCaptions && line && (
-              <p key={`${episode?.n}-${at}`} className={line[3] ? undefined : "is-spoken"}>
-                {line[2].split(" ").map((word, place, words) => (
-                  <span
-                    key={place}
-                    className={line[3] && time - line[0] >= ((line[1] - line[0]) * place) / words.length ? "is-sung" : undefined}
-                  >
-                    {word}{" "}
-                  </span>
-                ))}
-              </p>
+              <CaptionLine key={`${episode?.n}-${at}`} line={line} time={time} playing={playing} audio={audio} />
             )}
             {showCaptions && !line && playing && firstSung && time < firstSung[0] && (
               <p className="rm-intro">कथा परिचय · गायन {clock(firstSung[0] - time)} में</p>
