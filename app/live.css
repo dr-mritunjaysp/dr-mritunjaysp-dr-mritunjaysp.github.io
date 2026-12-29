@@ -1318,7 +1318,9 @@
   }
 
   :root:root .home-about .copy {
-    text-align: left;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
   }
 
   .night-band .network-chart {
