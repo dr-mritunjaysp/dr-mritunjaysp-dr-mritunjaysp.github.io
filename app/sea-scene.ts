@@ -205,6 +205,21 @@ export function program(gl: WebGL2RenderingContext, vertex: string, fragment: st
   return { result, at };
 }
 
+/** True while a camera tool on the page, or in a frame of it, is reading the camera. */
+function cameraIsOn() {
+  const pages: (Document | null)[] = [document];
+  document.querySelectorAll("iframe").forEach((frame) => {
+    try {
+      pages.push(frame.contentDocument);
+    } catch {
+      // A frame from another site can't be read.
+    }
+  });
+  return pages.some((page) =>
+    Array.from(page?.querySelectorAll("video") ?? []).some((video) => (video.srcObject as MediaStream | null)?.active),
+  );
+}
+
 /** Starts the scene and returns a function that stops it and frees the GPU. */
 export function startSea(
   canvas: HTMLCanvasElement,
@@ -230,6 +245,8 @@ export function startSea(
   let frame = 0;
   let clock = 20;
   let last = 0;
+  let checked = 0;
+  let resting = false;
 
   const water = program(gl, WATER_VERTEX, WATER_FRAGMENT);
   const animal = program(gl, VERTEX, FRAGMENT);
@@ -348,6 +365,16 @@ export function startSea(
   const tick = (now: number) => {
     frame = 0;
     if (stopped || !visible) return;
+    // The heading rests while a camera tool runs, so that the tool keeps the whole computer.
+    if (scene === "banner" && now - checked > 700) {
+      checked = now;
+      resting = cameraIsOn();
+    }
+    if (resting) {
+      last = now;
+      frame = requestAnimationFrame(tick);
+      return;
+    }
     clock += Math.min(0.05, (now - last) / 1000 || 0);
     last = now;
     draw();

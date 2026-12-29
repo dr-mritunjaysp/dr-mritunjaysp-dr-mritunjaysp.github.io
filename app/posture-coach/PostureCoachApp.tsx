@@ -9,11 +9,11 @@ import {
   Gauge,
   Maximize2,
   RefreshCw,
-  ShieldCheck,
   Sparkles,
   Target,
   Timer,
 } from "lucide-react";
+import { SeaHeading } from "../Sea";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const TASKS_VISION_URL =
@@ -591,27 +591,11 @@ export function PostureCoachApp() {
 
   return (
     <section className="pc-page">
+      <SeaHeading eyebrow="On-device movement intelligence" title="Posture Coach">
+        Real-time form guidance, joint-angle analysis and repetition tracking, processed privately in your browser.
+        Video is never uploaded.
+      </SeaHeading>
       <div className="pc-shell">
-        <header className="pc-hero">
-          <div>
-            <div className="pc-eyebrow">
-              <span className="pc-live-dot" /> On-device movement intelligence
-            </div>
-            <h1>Posture Coach</h1>
-            <p>
-              Real-time form guidance, joint-angle analysis and repetition tracking—
-              processed privately in your browser.
-            </p>
-          </div>
-          <div className="pc-privacy-pill">
-            <ShieldCheck size={18} />
-            <span>
-              <strong>Private by design</strong>
-              Video is never uploaded
-            </span>
-          </div>
-        </header>
-
         <div className="pc-mode-bar" aria-label="Choose training mode">
           {EXERCISES.map((item) => (
             <button

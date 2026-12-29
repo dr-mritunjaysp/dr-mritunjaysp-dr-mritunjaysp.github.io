@@ -1,8 +1,12 @@
+import { SeaHeading } from "../Sea";
 import { sitePublicPath } from "../site-public-path";
 
 export function FingerCounterPage() {
   return (
     <section className="finger-counter-page" aria-label="Animated finger counter">
+      <SeaHeading eyebrow="Hand tracking" title="Finger Counter">
+        Raise your fingers to the camera and see the total as an animated number.
+      </SeaHeading>
       <div className="finger-counter-frame-shell">
         <iframe
           className="finger-counter-frame"

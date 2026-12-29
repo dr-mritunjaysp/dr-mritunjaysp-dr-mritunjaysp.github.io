@@ -28,6 +28,7 @@ import {
   X,
   Trash2,
 } from "lucide-react";
+import { SeaBanner } from "../Sea";
 
 export function SortingVisualizer() {
   const [category, setCategory] = useState<AlgorithmCategory>("basic");
@@ -330,6 +331,7 @@ export function SortingVisualizer() {
   return (
     <section className="sorting-page">
       <div className="page-intro" style={{ marginBottom: "12px" }}>
+        <SeaBanner />
         <p className="eyebrow" style={{ fontSize: "0.72rem" }}>Visualize, Understand, Compare, and Execute</p>
         <div className="title-header-row">
           <h1 className="page-intro-title" style={{ fontSize: "1.35rem" }}>Interactive Sorting Algorithm Visualizer</h1>

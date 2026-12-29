@@ -1589,3 +1589,34 @@
     padding-inline: 8px;
   }
 }
+
+/* Camera tools: a short sea heading above the tool */
+:root:root .site-main:has(.tool-heading) {
+  padding-top: 0;
+}
+
+:root:root .tool-heading {
+  margin: 0 calc(50% - 50vw) 24px;
+  padding: 92px max(20px, calc(50vw - 560px)) 24px;
+}
+
+:root:root .page-intro.tool-heading > p:last-child {
+  margin: 8px 0 0;
+}
+
+:root:root .finger-counter-page .tool-heading {
+  margin-bottom: 0;
+}
+
+:root:root .msp-stage-page {
+  padding-top: 0;
+}
+
+:root:root .site-main .pc-shell {
+  padding-top: 20px;
+}
+
+:root:root .site-main:has(.finger-counter-page) {
+  width: 100%;
+  max-width: none;
+}

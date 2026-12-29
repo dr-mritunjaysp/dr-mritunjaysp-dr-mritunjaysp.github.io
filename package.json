@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "vinext dev",
-    "build": "node scripts/patch-scholarresume-pdf.mjs && vinext build && node scripts/prerender.mjs",
+    "build": "node scripts/patch-scholarresume-pdf.mjs && esbuild app/sea-standalone.ts --bundle --minify --format=iife --outfile=public/sea-banner.js --log-level=error && vinext build && node scripts/prerender.mjs",
     "start": "vinext start",
     "test": "npm run build && node --test tests/*.test.mjs",
     "test:vision": "node --test tests/smart-vision.test.mjs",

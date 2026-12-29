@@ -46,3 +46,6 @@ next-env.d.ts
 /work/
 .firebase/  
 /public/downloads/Inkora-Setup-1.0.0-x64.exe
+
+# Built by "npm run build" from app/sea-standalone.ts
+/public/sea-banner.js

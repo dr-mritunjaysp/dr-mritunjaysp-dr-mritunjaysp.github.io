@@ -35,6 +35,7 @@ async function prerender() {
     "/teaching",
     "/teaching/data-structures-and-algorithms",
     "/people",
+    "/news",
     "/award-fdp",
     "/game",
     "/daily-mantra",

@@ -7,7 +7,7 @@
   max-width: none;
   margin: 0;
   padding: 104px max(16px, calc(50vw - 710px)) 56px;
-  background: var(--sea) url("/media/sea/deep.webp") 72% 0 / cover;
+  background: linear-gradient(#0c4a78, #072a4d 60%, #06213f);
 }
 
 :root:root .site-main:has(.finger-counter-page) {

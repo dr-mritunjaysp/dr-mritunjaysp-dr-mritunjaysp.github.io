@@ -29,6 +29,7 @@ import {
 import { InkSurfaceCanvas } from "./InkSurfaceCanvas";
 import { INKORA_INSTALLER_URL } from "./installer";
 import { sitePublicPath } from "../site-public-path";
+import { SeaBanner } from "../Sea";
 
 const featureCards = [
   {
@@ -125,6 +126,7 @@ export function InkoraApp() {
     <section className="sorting-page inkora-page">
       {/* Page Intro Header */}
       <div className="page-intro" style={{ marginBottom: "12px" }}>
+        <SeaBanner />
         <p className="eyebrow" style={{ fontSize: "0.72rem" }}>
           Modern Multi-Monitor Desktop Ink Platform & Web Canvas
         </p>

@@ -25,6 +25,18 @@ export function SeaBanner() {
   );
 }
 
+/** The heading of a tool page. */
+export function SeaHeading({ eyebrow, title, children }: { eyebrow: string; title: string; children?: ReactNode }) {
+  return (
+    <div className="page-intro tool-heading">
+      <SeaBanner />
+      <p className="eyebrow">{eyebrow}</p>
+      <h1 className="page-intro-title">{title}</h1>
+      {children && <p>{children}</p>}
+    </div>
+  );
+}
+
 /** Sunrise over the open sea, with Krishna playing the flute on a lotus. */
 function KrishnaScene() {
   return (
