@@ -449,7 +449,6 @@
   -webkit-mask: linear-gradient(100deg, #000 42%, rgba(0, 0, 0, 0.32) 50%, #000 58%) 100% 0 / 300% 100%;
   mask: linear-gradient(100deg, #000 42%, rgba(0, 0, 0, 0.32) 50%, #000 58%) 100% 0 / 300% 100%;
   animation: rm-shine 2.4s linear infinite;
-  animation-delay: calc(var(--step, 0) * -0.25s);
 }
 
 @keyframes rm-shine {
@@ -463,61 +462,79 @@
   }
 }
 
-/* Three dots going round a tilted ring: large in front, small behind */
+/* Three dots going round a tilted ring: large in front, small behind.
+   Every row keeps the same time, and each dot is drawn large and scaled down, so it stays round and sharp. */
 .rm-dots {
   position: relative;
   display: inline-block;
-  width: 24px;
-  height: 16px;
+  width: 28px;
+  height: 18px;
+  justify-self: center;
 }
 
 .rm-dots i {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 6px;
-  height: 6px;
-  margin: -3px;
+  width: 20px;
+  height: 20px;
+  margin: -10px;
   border-radius: 50%;
   background: #d97757;
-  animation: rm-dots 2.1s linear infinite;
-  animation-delay: calc(var(--step, 0) * -0.25s);
+  animation: rm-dots 1.8s linear infinite;
+  will-change: transform;
 }
 
 .rm-dots i:nth-child(2) {
-  animation-delay: calc(var(--step, 0) * -0.25s - 0.7s);
+  animation-delay: -0.6s;
 }
 
 .rm-dots i:nth-child(3) {
-  animation-delay: calc(var(--step, 0) * -0.25s - 1.4s);
+  animation-delay: -1.2s;
+}
+
+[data-theme="dark"] .rm-dots i {
+  background: #ee8a68;
 }
 
 @keyframes rm-dots {
-  0% { transform: translate(7.27px, -1.80px) scale(1.00); opacity: 1.00; }
-  4.17% { transform: translate(5.94px, -2.55px) scale(1.03); opacity: 1.00; }
-  8.33% { transform: translate(4.20px, -3.12px) scale(1.06); opacity: 1.00; }
-  12.5% { transform: translate(2.17px, -3.48px) scale(1.07); opacity: 1.00; }
-  16.67% { transform: translate(0.00px, -3.60px) scale(1.08); opacity: 1.00; }
-  20.83% { transform: translate(-2.17px, -3.48px) scale(1.07); opacity: 1.00; }
-  25% { transform: translate(-4.20px, -3.12px) scale(1.06); opacity: 1.00; }
-  29.17% { transform: translate(-5.94px, -2.55px) scale(1.03); opacity: 1.00; }
-  33.33% { transform: translate(-7.27px, -1.80px) scale(1.00); opacity: 1.00; }
-  37.5% { transform: translate(-8.11px, -0.93px) scale(0.88); opacity: 0.94; }
-  41.67% { transform: translate(-8.40px, -0.00px) scale(0.75); opacity: 0.87; }
-  45.83% { transform: translate(-8.11px, 0.93px) scale(0.62); opacity: 0.80; }
-  50% { transform: translate(-7.27px, 1.80px) scale(0.50); opacity: 0.73; }
-  54.17% { transform: translate(-5.94px, 2.55px) scale(0.40); opacity: 0.68; }
-  58.33% { transform: translate(-4.20px, 3.12px) scale(0.32); opacity: 0.64; }
-  62.5% { transform: translate(-2.17px, 3.48px) scale(0.27); opacity: 0.61; }
-  66.67% { transform: translate(-0.00px, 3.60px) scale(0.25); opacity: 0.60; }
-  70.83% { transform: translate(2.17px, 3.48px) scale(0.27); opacity: 0.61; }
-  75% { transform: translate(4.20px, 3.12px) scale(0.32); opacity: 0.64; }
-  79.17% { transform: translate(5.94px, 2.55px) scale(0.40); opacity: 0.68; }
-  83.33% { transform: translate(7.27px, 1.80px) scale(0.50); opacity: 0.73; }
-  87.5% { transform: translate(8.11px, 0.93px) scale(0.62); opacity: 0.80; }
-  91.67% { transform: translate(8.40px, 0.00px) scale(0.75); opacity: 0.87; }
-  95.83% { transform: translate(8.11px, -0.93px) scale(0.88); opacity: 0.94; }
-  100% { transform: translate(7.27px, -1.80px) scale(1.00); opacity: 1.00; }
+  0% { transform: translate3d(9.00px, -0.00px, 0) scale(0.237); }
+  2.778% { transform: translate3d(8.86px, -0.69px, 0) scale(0.262); }
+  5.556% { transform: translate3d(8.46px, -1.37px, 0) scale(0.284); }
+  8.333% { transform: translate3d(7.79px, -2.00px, 0) scale(0.303); }
+  11.11% { transform: translate3d(6.89px, -2.57px, 0) scale(0.317); }
+  13.89% { transform: translate3d(5.79px, -3.06px, 0) scale(0.326); }
+  16.67% { transform: translate3d(4.50px, -3.46px, 0) scale(0.331); }
+  19.44% { transform: translate3d(3.08px, -3.76px, 0) scale(0.333); }
+  22.22% { transform: translate3d(1.56px, -3.94px, 0) scale(0.333); }
+  25% { transform: translate3d(0.00px, -4.00px, 0) scale(0.333); }
+  27.78% { transform: translate3d(-1.56px, -3.94px, 0) scale(0.333); }
+  30.56% { transform: translate3d(-3.08px, -3.76px, 0) scale(0.333); }
+  33.33% { transform: translate3d(-4.50px, -3.46px, 0) scale(0.331); }
+  36.11% { transform: translate3d(-5.79px, -3.06px, 0) scale(0.326); }
+  38.89% { transform: translate3d(-6.89px, -2.57px, 0) scale(0.317); }
+  41.67% { transform: translate3d(-7.79px, -2.00px, 0) scale(0.303); }
+  44.44% { transform: translate3d(-8.46px, -1.37px, 0) scale(0.284); }
+  47.22% { transform: translate3d(-8.86px, -0.69px, 0) scale(0.262); }
+  50% { transform: translate3d(-9.00px, -0.00px, 0) scale(0.237); }
+  52.78% { transform: translate3d(-8.86px, 0.69px, 0) scale(0.212); }
+  55.56% { transform: translate3d(-8.46px, 1.37px, 0) scale(0.189); }
+  58.33% { transform: translate3d(-7.79px, 2.00px, 0) scale(0.170); }
+  61.11% { transform: translate3d(-6.89px, 2.57px, 0) scale(0.156); }
+  63.89% { transform: translate3d(-5.79px, 3.06px, 0) scale(0.147); }
+  66.67% { transform: translate3d(-4.50px, 3.46px, 0) scale(0.142); }
+  69.44% { transform: translate3d(-3.08px, 3.76px, 0) scale(0.141); }
+  72.22% { transform: translate3d(-1.56px, 3.94px, 0) scale(0.140); }
+  75% { transform: translate3d(-0.00px, 4.00px, 0) scale(0.140); }
+  77.78% { transform: translate3d(1.56px, 3.94px, 0) scale(0.140); }
+  80.56% { transform: translate3d(3.08px, 3.76px, 0) scale(0.141); }
+  83.33% { transform: translate3d(4.50px, 3.46px, 0) scale(0.142); }
+  86.11% { transform: translate3d(5.79px, 3.06px, 0) scale(0.147); }
+  88.89% { transform: translate3d(6.89px, 2.57px, 0) scale(0.156); }
+  91.67% { transform: translate3d(7.79px, 2.00px, 0) scale(0.170); }
+  94.44% { transform: translate3d(8.46px, 1.37px, 0) scale(0.189); }
+  97.22% { transform: translate3d(8.86px, 0.69px, 0) scale(0.212); }
+  100% { transform: translate3d(9.00px, 0.00px, 0) scale(0.237); }
 }
 
 /* History and stories */
@@ -859,15 +876,15 @@
   }
 
   .rm-dots i:nth-child(1) {
-    transform: translate(-7.3px, -1.8px);
+    transform: translate(-7.8px, -2px) scale(0.3);
   }
 
   .rm-dots i:nth-child(2) {
-    transform: translateY(3.6px) scale(0.3);
+    transform: translateY(4px) scale(0.14);
   }
 
   .rm-dots i:nth-child(3) {
-    transform: translate(7.3px, -1.8px);
+    transform: translate(7.8px, -2px) scale(0.3);
   }
 }
 

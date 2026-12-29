@@ -463,10 +463,10 @@ export function RamayanPage() {
         <div className="rm-next">
           <h2>Coming up</h2>
           <ol data-playing={playing}>
-            {upcoming.map(({ item, position, wait }, step) => {
+            {upcoming.map(({ item, position, wait }) => {
               const about = partOf(item);
               return (
-                <li key={item.n} style={{ "--step": step } as CSSProperties}>
+                <li key={item.n}>
                   <button type="button" onClick={() => go(position)} aria-label={`Play episode ${item.n}, ${titleOf(item)}`}>
                     <Dots />
                     <span className="rm-line rm-shine">
