@@ -1159,7 +1159,7 @@ const READ_AT = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Kolkata",
 });
 
-function SiteFooter({ krishna }: { krishna: boolean }) {
+function SiteFooter({ krishna, ramayan }: { krishna: boolean; ramayan: boolean }) {
   const [visitorTotal, setVisitorTotal] = useState<number>(14850);
   const scholar = useScholar();
 
@@ -1209,7 +1209,7 @@ function SiteFooter({ krishna }: { krishna: boolean }) {
   ] as const;
 
   return (
-    <SeaFooter krishna={krishna}>
+    <SeaFooter krishna={krishna} ramayan={ramayan}>
       <div className="footer-columns">
         <section className="footer-about" aria-label="Contact">
           <h2>Dr. Mritunjay Shall Peelam</h2>
@@ -4191,7 +4191,7 @@ export function PortfolioApp({ section = "home" }: { section?: string }) {
         onSearch={() => setSearchOpen(true)}
       />
       <main className="site-main" key={safeSection}>{content}</main>
-      <SiteFooter krishna={safeSection === "home"} />
+      <SiteFooter krishna={safeSection === "home"} ramayan={safeSection === "ramayan"} />
       {searchOpen && <SearchDialog onClose={() => setSearchOpen(false)} />}
     </div>
   );

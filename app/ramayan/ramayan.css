@@ -865,6 +865,7 @@
 @media (prefers-reduced-motion: reduce) {
   .rm-shine,
   .rm-dots i,
+  .ram-scene *,
   .rm-stories li,
   .rm-caption p {
     animation: none;
@@ -885,6 +886,198 @@
 
   .rm-dots i:nth-child(3) {
     transform: translate(7.8px, -2px) scale(0.3);
+  }
+}
+
+/* ---------- Lord Ram and Hanuman Ji above the waves ---------- */
+.site-footer.has-ram {
+  --tall: min(clamp(300px, 82vw, 520px), max(270px, 100vh - 90px));
+  --sky: clamp(90px, 11vw, 150px);
+  margin-top: 0;
+  background-position: 0 calc(var(--tall) + var(--sky) - 2px);
+  background-size: 100% calc(100% - var(--tall) - var(--sky) + 2px);
+}
+
+.ram-scene {
+  position: relative;
+  display: flex;
+  height: calc(var(--tall) + var(--sky));
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: calc(-1 * var(--waves));
+  padding-bottom: calc(var(--waves) * 0.72);
+  background: linear-gradient(#d9ecff 38%, #ffe3c2 70%, #ffc98f 88%, #8fc7e6);
+  gap: clamp(4px, 22vw - 150px, 220px);
+  mask: linear-gradient(transparent, rgba(0, 0, 0, 0.12) calc(var(--sky) * 0.35), rgba(0, 0, 0, 0.55) calc(var(--sky) * 0.72), #000 calc(var(--sky) + 24px));
+}
+
+:root[data-theme="dark"] .ram-scene {
+  background: linear-gradient(#0d1740, #16225a 38%, #5a2d7a 66%, #e08a5a 89%, #1b6f9f);
+}
+
+.ram-scene + .sea-surface {
+  z-index: 2;
+}
+
+.ram-figure {
+  position: relative;
+  width: auto;
+  height: calc(var(--tall) - var(--waves) * 0.72 - 6px);
+}
+
+.ram-float {
+  position: relative;
+  height: 100%;
+  animation: ram-float 6.4s ease-in-out infinite;
+}
+
+.is-hanuman .ram-float {
+  animation-delay: -3.2s;
+}
+
+.ram-float img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  filter: drop-shadow(0 8px 16px rgba(90, 40, 0, 0.3));
+}
+
+@keyframes ram-float {
+  0%,
+  100% {
+    transform: translateY(5px) rotate(-0.7deg);
+  }
+  50% {
+    transform: translateY(-13px) rotate(0.7deg);
+  }
+}
+
+.ram-rays,
+.ram-halo {
+  position: absolute;
+  top: 17%;
+  left: 50%;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+
+.ram-rays {
+  width: 190%;
+  background: repeating-conic-gradient(transparent 0deg, rgba(255, 224, 138, 0.75) 4deg 5.5deg, transparent 10deg 15deg);
+  mask: radial-gradient(closest-side, #000 16%, rgba(0, 0, 0, 0.4) 48%, transparent 82%);
+  opacity: 0.6;
+  animation: rm-turn 80s linear infinite;
+}
+
+.ram-halo {
+  width: 86%;
+  background: radial-gradient(closest-side, #fffbe6, #ffe08acc 36%, #ffc04d4d 64%, transparent);
+  animation: halo-breathe 4.5s ease-in-out infinite;
+}
+
+/* Glint on the tip of the bow and on the mace */
+.ram-blessing {
+  position: absolute;
+  top: var(--hand-y);
+  left: var(--hand-x);
+  width: 16%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fffdf0, rgba(255, 226, 140, 0.7) 40%, transparent);
+  aspect-ratio: 1;
+  mix-blend-mode: screen;
+  translate: -50% -50%;
+  animation: ram-blessing 3.4s ease-in-out infinite;
+}
+
+.is-ram {
+  --hand-x: 30%;
+  --hand-y: 2%;
+}
+
+.is-hanuman {
+  --hand-x: 10%;
+  --hand-y: 11%;
+}
+
+@keyframes ram-blessing {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.7);
+  }
+}
+
+.ram-lights i {
+  position: absolute;
+  bottom: 6%;
+  left: var(--at);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff6cf;
+  box-shadow: 0 0 11px 3px #ffc94d;
+  opacity: 0;
+  animation: ram-light 8.3s linear infinite;
+  animation-delay: var(--wait);
+}
+
+@keyframes ram-light {
+  12%,
+  60% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), calc(var(--tall) * -0.8)) scale(0.4);
+  }
+}
+
+/* Wide screens have room beside the song list: Ram stands on its left, Hanuman Ji on its right. */
+@media (min-width: 1560px) {
+  .site-footer.has-ram {
+    /* Free space on each side of the 1160 px column */
+    --side: calc(50vw - 590px);
+    --tall: min(calc(var(--side) * var(--slim)), 600px, 78vh);
+    --slim: 1.56;
+    overflow: visible;
+    overflow-x: clip;
+    margin-top: 40px;
+    background-position: 0 calc(var(--waves) - 1px);
+    background-size: 100% calc(100% - var(--waves) + 1px);
+  }
+
+  .ram-scene,
+  :root[data-theme="dark"] .ram-scene {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% - var(--waves) * 0.5);
+    left: 0;
+    height: var(--tall);
+    justify-content: space-between;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    background: none;
+    mask: none;
+    pointer-events: none;
+  }
+
+  .ram-figure {
+    display: flex;
+    width: var(--side);
+    height: var(--tall);
+    justify-content: center;
+  }
+
+  .ram-rays {
+    width: 130%;
   }
 }
 

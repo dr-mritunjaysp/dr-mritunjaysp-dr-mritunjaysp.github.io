@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { seaPhotoCredits } from "./sea-credits";
 import { startSea, type SeaKind } from "./sea-scene";
 import { sitePublicPath } from "./site-public-path";
+import { RamScene } from "./ramayan/RamScene";
 
 export function SeaCanvas({ kind, graph, label }: { kind: SeaKind; graph?: string; label?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -79,10 +80,11 @@ function KrishnaScene() {
   );
 }
 
-export function SeaFooter({ children, krishna = false }: { children: ReactNode; krishna?: boolean }) {
+export function SeaFooter({ children, krishna = false, ramayan = false }: { children: ReactNode; krishna?: boolean; ramayan?: boolean }) {
   return (
-    <footer className={krishna ? "site-footer has-krishna" : "site-footer"} role="contentinfo">
+    <footer className={`site-footer${krishna ? " has-krishna" : ""}${ramayan ? " has-ram" : ""}`} role="contentinfo">
       {krishna && <KrishnaScene />}
+      {ramayan && <RamScene />}
       <div className="sea-surface" aria-hidden="true">
         <SeaCanvas kind="waves" />
       </div>
