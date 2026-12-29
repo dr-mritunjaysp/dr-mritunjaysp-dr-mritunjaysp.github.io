@@ -16,6 +16,15 @@ export function SeaCanvas({ kind, graph, label }: { kind: SeaKind; graph?: strin
   return <canvas ref={ref} className="sea-canvas" data-sea={kind} data-graph={graph} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"} />;
 }
 
+/** The moving sea behind a page heading. It goes first inside the heading. */
+export function SeaBanner() {
+  return (
+    <span className="sea-banner" aria-hidden="true">
+      <SeaCanvas kind="banner" />
+    </span>
+  );
+}
+
 /** Sunrise over the open sea, with Krishna playing the flute on a lotus. */
 function KrishnaScene() {
   return (

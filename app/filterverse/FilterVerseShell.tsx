@@ -13,6 +13,7 @@ import {
   Upload,
 } from "lucide-react";
 import { menuItems } from "./menu-structure";
+import { SeaBanner } from "../Sea";
 import "./filterverse-shell.css";
 
 const MAX_PREVIEW_EDGE = 1400;
@@ -151,6 +152,7 @@ export function FilterVerseShell() {
   return (
     <section className="filter-verse-shell" aria-label="Computer Vision workspace">
       <header className="filter-verse-header">
+        <SeaBanner />
         <Link className="filter-verse-brand" href="/filterverse" aria-label="Computer Vision home">
           <span className="filter-verse-mark" aria-hidden="true"><Aperture size={25} /></span>
           <span>

@@ -49,7 +49,7 @@ import {
 } from "react-icons/si";
 import { FaLinkedinIn } from "react-icons/fa6";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { SeaCanvas, SeaFooter, SeaPhotoCredits } from "./Sea";
+import { SeaBanner, SeaCanvas, SeaFooter, SeaPhotoCredits } from "./Sea";
 import {
   CitationGrowth,
   CitationRate,
@@ -1788,6 +1788,7 @@ function PageIntro({
 }) {
   return (
     <div className="page-intro">
+      <SeaBanner />
       <p className="eyebrow">{eyebrow}</p>
       <div className="title-header-row">
         <h1 className="page-intro-title">{title}</h1>
@@ -1855,6 +1856,7 @@ function BlogPage() {
     <section className="page-section">
       <div className="projects travel-blog-grid">
         <div className="header-bar">
+          <SeaBanner />
           <h1>Travel Blog</h1>
           <TypewriterQuote />
         </div>
@@ -1944,6 +1946,7 @@ function TeachingPage() {
   return (
     <section className="page-section">
       <div className="teaching-hero">
+        <SeaBanner />
         <p className="eyebrow">Learning studio</p>
         <h1>MSP Tutorial</h1>
         <strong>Dr. Mritunjay Shall Peelam</strong>
@@ -2006,6 +2009,7 @@ function DataStructuresCoursePage() {
       </Link>
 
       <div className="course-detail-hero">
+        <SeaBanner />
         <img
           src={sitePublicPath("/media/data-structures-algorithms-v2.webp")}
           alt="Arrays, linked nodes, a binary tree, and a graph"
@@ -2096,6 +2100,7 @@ function CvPage() {
   return (
     <section className="page-section cv-page">
       <div className="cv-hero">
+        <SeaBanner />
         <div className="cv-avatar-ring">
           <img src={sitePublicPath("/media/profile-color.jpg")} alt="Dr. Mritunjay Shall Peelam" />
         </div>
@@ -2946,6 +2951,7 @@ function DailyMantraPage() {
   return (
     <section className="page-section">
       <div className="daily-mantra-hero">
+        <SeaBanner />
         <p className="daily-mantra-hero-kicker">Sacred Collection</p>
         <h1 className="daily-mantra-hero-title">Daily Mantra</h1>
         <div className="daily-mantra-hero-line">
@@ -3880,6 +3886,7 @@ function SortingVisualizerPage() {
 function ComingSoonPage({ kind }: { kind: string }) {
   return (
     <section className="coming-soon">
+      <SeaBanner />
       <div className="coming-icon">
         {kind === "Projects" ? (
           <BriefcaseBusiness />

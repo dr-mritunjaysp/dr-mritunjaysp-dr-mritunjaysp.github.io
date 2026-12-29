@@ -6,7 +6,7 @@
 import { startGlobe, startNetwork } from "./orbit";
 import { startWaves } from "./sea-waves";
 
-export type SeaKind = "hero" | "footer" | "waves" | "globe" | "network";
+export type SeaKind = "hero" | "banner" | "footer" | "waves" | "globe" | "network";
 
 type Move = "fish" | "jelly" | "plant" | "ray" | "still";
 
@@ -75,6 +75,24 @@ const HERO: Creature[] = [
   { photo: "jelly-ribbon", move: "jelly", size: 0.24, x: 0.93, y: 0.74, beat: 5.4, far: 0.25, glow: CYAN, wide: true },
   { photo: "jelly-tendril", move: "jelly", size: 0.27, x: 0.945, y: 0.42, beat: 4.6, glow: CYAN },
   { photo: "jelly-violet", move: "jelly", size: 0.36, x: 0.665, y: 0.27, beat: 4.4, glow: VIOLET },
+];
+
+/** The opening of every other page. The words stand on the left, so the jellyfish keep to the right. */
+const BANNER: Creature[] = [
+  { photo: "whaleshark", move: "fish", size: 1.15, x: 0.62, y: 0.42, speed: 0.07, beat: 6, far: 0.6, glow: CYAN, wide: true },
+  { photo: "manta", move: "ray", size: 0.72, x: 0.36, y: 0.36, speed: -0.085, beat: 5, far: 0.45, glow: CYAN, wide: true },
+  { photo: "jelly-moon", move: "jelly", size: 0.36, x: 0.56, y: 0.5, beat: 4.8, far: 0.25, glow: CYAN, alpha: 0.92, wide: true },
+  { photo: "jelly-tendril", move: "jelly", size: 0.34, x: 0.67, y: 0.55, beat: 4.4, far: 0.1, glow: CYAN, wide: true },
+  { photo: "turtle-green", move: "ray", size: 0.56, x: 0.75, y: 0.66, speed: 0.08, beat: 4.2, far: 0.1, glow: TEAL },
+  { photo: "jelly-violet", move: "jelly", size: 0.56, x: 0.8, y: 0.5, beat: 4.2, glow: VIOLET },
+  { photo: "jelly-ribbon", move: "jelly", size: 0.42, x: 0.94, y: 0.56, beat: 5.4, glow: CYAN, wide: true },
+  { photo: "tang", move: "fish", size: 0.16, x: 0.6, y: 0.74, speed: 0.17, beat: 1.1, glow: GOLD },
+  { photo: "tang", move: "fish", size: 0.13, x: 0.576, y: 0.82, speed: 0.17, beat: 1, glow: GOLD, far: 0.1 },
+  { photo: "tang", move: "fish", size: 0.12, x: 0.587, y: 0.66, speed: 0.17, beat: 1.2, glow: GOLD, far: 0.15 },
+  { photo: "anthias", move: "fish", size: 0.17, x: 0.9, y: 0.8, speed: -0.2, beat: 0.9, glow: GOLD },
+  { photo: "anthias", move: "fish", size: 0.13, x: 0.925, y: 0.72, speed: -0.2, beat: 0.8, glow: GOLD, far: 0.15 },
+  { photo: "angelfish", move: "fish", size: 0.3, x: 0.98, y: 0.7, speed: -0.11, beat: 1.8, glow: CYAN, wide: true },
+  { photo: "surgeonfish", move: "fish", size: 0.24, x: 0.45, y: 0.62, speed: 0.13, beat: 1.4, glow: CYAN, wide: true },
 ];
 
 const VERTEX = `#version 300 es
@@ -196,6 +214,7 @@ export function startSea(
   if (kind === "waves") return startWaves(canvas);
   if (kind === "globe") return startGlobe(canvas);
   if (kind === "network") return startNetwork(canvas);
+  const scene = kind === "hero" || kind === "banner" ? kind : "footer";
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "low-power" });
   // Without WebGL 2 the plain sea colour behind the canvas stays.
   if (!gl) {
@@ -203,7 +222,7 @@ export function startSea(
     return () => {};
   }
 
-  const creatures = kind === "hero" ? HERO : FOOTER;
+  const creatures = { hero: HERO, banner: BANNER, footer: FOOTER }[scene];
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const photos = new Map<string, { texture: WebGLTexture; ratio: number; width: number }>();
   let stopped = false;
@@ -268,13 +287,13 @@ export function startSea(
     }
     gl.viewport(0, 0, width, height);
     const wide = width / height;
-    const narrow = wide < 1.5;
+    const narrow = wide < (kind === "banner" ? 2.6 : 1.5);
 
     gl.disable(gl.BLEND);
     gl.useProgram(water.result);
     gl.uniform1f(waterAt.t, clock);
     gl.uniform1f(waterAt.wide, wide);
-    gl.uniform1f(waterAt.hero, kind === "hero" ? 1 : 0);
+    gl.uniform1f(waterAt.hero, { hero: 1, banner: 0.5, footer: 0 }[scene]);
     gl.drawElements(gl.TRIANGLES, order.length, gl.UNSIGNED_SHORT, 0);
 
     gl.enable(gl.BLEND);

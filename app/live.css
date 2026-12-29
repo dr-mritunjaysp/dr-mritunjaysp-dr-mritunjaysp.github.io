@@ -1535,3 +1535,46 @@
   height: 1em;
   flex: none;
 }
+
+/* Living sea behind every page heading. The still picture stays below it where WebGL is missing. */
+:root:root
+  :is(.page-intro, .teaching-hero, .cv-hero, .header-bar, .daily-mantra-hero, .coming-soon, .course-detail-hero, .filter-verse-header, .fc-hero) {
+  position: relative;
+  isolation: isolate;
+}
+
+.sea-banner {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sea-banner::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(12, 86, 136, 0.93) 22%, rgba(12, 86, 136, 0.5) 52%, rgba(12, 86, 136, 0) 74%);
+  content: "";
+}
+
+@media (max-width: 860px) {
+  .sea-banner::after {
+    background: linear-gradient(90deg, rgba(12, 86, 136, 0.86) 40%, rgba(12, 86, 136, 0.42));
+  }
+}
+
+/* Headings with centred words */
+:root:root :is(.daily-mantra-hero, .coming-soon) .sea-banner::after {
+  background: radial-gradient(ellipse 46% 90% at 50% 55%, rgba(12, 86, 136, 0.88) 35%, rgba(12, 86, 136, 0.1));
+}
+
+@media (max-width: 860px) {
+  :root:root :is(.daily-mantra-hero, .coming-soon) .sea-banner::after {
+    background: rgba(12, 86, 136, 0.62);
+  }
+}
+
+:root:root .site-main:has(.coming-soon) > .coming-soon {
+  padding-top: 104px;
+}
