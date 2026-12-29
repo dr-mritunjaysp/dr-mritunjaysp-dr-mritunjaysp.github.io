@@ -58,42 +58,36 @@
   display: inline;
 }
 
-.sea-credit details {
-  display: inline;
-}
-
-.sea-credit details[open] {
-  display: block;
-}
-
 .sea-credit p {
   margin: 0;
 }
 
-.sea-credit summary {
-  display: inline-block;
-  padding: 8px 12px;
-  color: var(--sea-light);
+.photo-credits {
+  margin: 48px 0 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.photo-credits summary {
+  width: fit-content;
+  padding: 8px 0;
   cursor: pointer;
 }
 
-.sea-credit a {
-  color: var(--sea-light);
+.photo-credits a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.sea-credit ul {
-  max-width: 1080px;
-  margin: 14px auto 0;
+.photo-credits ul {
+  margin: 14px 0 0;
   padding: 0;
   columns: 300px;
   column-gap: 32px;
   list-style: none;
-  text-align: left;
 }
 
-.sea-credit li {
+.photo-credits li {
   padding: 3px 0;
   break-inside: avoid;
   overflow-wrap: anywhere;

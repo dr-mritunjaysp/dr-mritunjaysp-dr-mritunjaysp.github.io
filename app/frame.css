@@ -544,15 +544,6 @@
   text-align: left;
 }
 
-.sea-credit details[open] {
-  flex-basis: 100%;
-}
-
-.sea-credit summary {
-  padding: 8px 0;
-  color: var(--sea-muted);
-}
-
 @media (max-width: 900px) {
   .footer-columns {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

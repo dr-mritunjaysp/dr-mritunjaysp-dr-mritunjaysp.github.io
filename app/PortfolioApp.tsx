@@ -49,7 +49,7 @@ import {
 } from "react-icons/si";
 import { FaLinkedinIn } from "react-icons/fa6";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { SeaCanvas, SeaFooter } from "./Sea";
+import { SeaCanvas, SeaFooter, SeaPhotoCredits } from "./Sea";
 import {
   CitationGrowth,
   CitationRate,
@@ -3247,6 +3247,7 @@ function ProjectsPage() {
           </Link>
         </div>
       </div>
+      <SeaPhotoCredits />
     </section>
   );
 }

@@ -1219,6 +1219,7 @@
 /* ---------- Copyright bar ---------- */
 .sea-credit {
   width: 100%;
+  flex-wrap: nowrap;
   margin: 0;
   padding: 12px max(20px, calc(50vw - 560px)) 14px;
   background: linear-gradient(100deg, #082a58, #2c1f6e, #0b5068, #41206e, #082a58) 0 0 / 340% 100%;
@@ -1399,8 +1400,8 @@
     justify-content: flex-start;
   }
 
-  .sea-credit > p {
-    flex-basis: 100%;
+  .sea-credit > p span {
+    margin-left: 0;
   }
 }
 

@@ -56,20 +56,6 @@ export function SeaFooter({ children, krishna = false }: { children: ReactNode; 
           © Copyright 2026 <strong>Dr. Mritunjay Shall Peelam</strong>
           <span>Last updated: December 29, 2026</span>
         </p>
-        <details>
-          <summary>Sea photo credits</summary>
-          <p>
-            Real photographs, cut out and relit for this scene, used under{" "}
-            <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.
-          </p>
-          <ul>
-            {seaPhotoCredits.map((photo) => (
-              <li key={photo.href}>
-                {photo.subject}: <a href={photo.href}>{photo.title}</a> by {photo.author}
-              </li>
-            ))}
-          </ul>
-        </details>
         <a className="back-to-top" href="#top" aria-label="Back to top" title="Back to top">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" />
@@ -77,5 +63,25 @@ export function SeaFooter({ children, krishna = false }: { children: ReactNode; 
         </a>
       </div>
     </footer>
+  );
+}
+
+/** The photographers' licence asks for this list, so it must stay on a page that visitors can reach. */
+export function SeaPhotoCredits() {
+  return (
+    <details className="photo-credits">
+      <summary>Photographs in the sea animation</summary>
+      <p>
+        Real photographs, cut out and relit for this scene, used under{" "}
+        <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.
+      </p>
+      <ul>
+        {seaPhotoCredits.map((photo) => (
+          <li key={photo.href}>
+            {photo.subject}: <a href={photo.href}>{photo.title}</a> by {photo.author}
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }
