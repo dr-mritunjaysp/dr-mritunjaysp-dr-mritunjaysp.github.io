@@ -201,7 +201,7 @@
 
 @media (min-width: 901px) {
   :root:root :is(.home-page-brand, .desktop-page-brand) {
-    display: block;
+    display: block !important;
   }
 
   :root:root .mobile-page-brand {

@@ -1578,3 +1578,14 @@
 :root:root .site-main:has(.coming-soon) > .coming-soon {
   padding-top: 104px;
 }
+
+/* Small laptops: the full menu needs every bit of the header. */
+@media (min-width: 901px) and (max-width: 1000px) {
+  :root:root .site-header .nav-pill {
+    gap: 0;
+  }
+
+  :root:root .site-header .nav-pill :is(a, button) {
+    padding-inline: 8px;
+  }
+}
