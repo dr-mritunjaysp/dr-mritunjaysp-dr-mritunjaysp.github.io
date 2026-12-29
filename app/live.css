@@ -1349,20 +1349,13 @@
   .sea-credit::before,
   :root:root .nav-pill::before,
   :root[data-theme="dark"]:root body::before,
-  .home-metrics::before {
-    display: none;
-  }
-
-  .home-metrics dd .animated-count {
-    animation: none;
-    background-position-x: 100%;
-  }
-
+  .home-metrics dd .animated-count,
   :root:root .site-header .nav-pill::before,
   :root:root :is(.firebase-live-dot, .new-badge, .news-row.is-new, .home-button.is-main, .sort-options button) {
     animation: none !important;
   }
 
+  .home-metrics::before,
   .growth-light,
   .ring-light {
     display: none;
