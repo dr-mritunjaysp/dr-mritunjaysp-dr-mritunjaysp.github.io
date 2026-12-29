@@ -37,13 +37,12 @@
 }
 
 :root:root .nav-pill small {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
+  display: grid;
   margin-top: 2px;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-weight: 600;
   letter-spacing: -0.01em;
+  line-height: 1.22;
 }
 
 /* ---------- Four numbers under the name ---------- */
@@ -1515,7 +1514,7 @@
   }
 
   :root:root .nav-pill small {
-    font-size: 0.68rem;
+    font-size: 0.72rem;
   }
 
   :root:root .nav-actions button {

@@ -766,13 +766,13 @@ function Header({
         >
           <strong>Dr. Mritunjay</strong>&nbsp;Shall Peelam
           <small>
-            <span>Assistant Professor</span> <span>Senior Member, IEEE</span>
+            <span>Assistant Professor (Selection Grade)</span> <span>Senior Member, IEEE</span>
           </small>
         </Link>
         <Link className="mobile-page-brand" href="/" aria-label="Dr. Mritunjay Shall Peelam Home">
           <strong>Dr. Mritunjay</strong>&nbsp;Shall Peelam
           <small>
-            <span>Assistant Professor</span> <span>Senior Member, IEEE</span>
+            <span>Assistant Professor (Selection Grade)</span> <span>Senior Member, IEEE</span>
           </small>
         </Link>
 
