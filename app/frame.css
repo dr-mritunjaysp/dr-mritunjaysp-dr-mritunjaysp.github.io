@@ -194,11 +194,6 @@
   animation: none;
 }
 
-:root:root .more-menu a:is(:hover, .active) {
-  background: var(--tint);
-  color: var(--accent);
-}
-
 @media (min-width: 901px) {
   :root:root :is(.home-page-brand, .desktop-page-brand) {
     display: block !important;

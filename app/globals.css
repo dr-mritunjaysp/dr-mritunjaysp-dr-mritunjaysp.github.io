@@ -278,16 +278,6 @@ img {
   font-weight: 620;
 }
 
-.more-menu a:hover,
-.more-menu a.active {
-  background: color-mix(in srgb, var(--accent) 15%, var(--surface-strong)) !important;
-  color: var(--accent) !important;
-  -webkit-text-fill-color: var(--accent) !important;
-  -webkit-background-clip: border-box !important;
-  background-clip: border-box !important;
-  font-weight: 800 !important;
-}
-
 .nav-actions {
   display: flex;
   align-items: center;
@@ -3943,15 +3933,6 @@ body::before {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: gradient-flow 3s linear infinite;
-}
-
-.more-menu a:hover,
-.more-menu a.active {
-  background: color-mix(in srgb, var(--accent) 15%, var(--surface-strong)) !important;
-  color: var(--accent) !important;
-  -webkit-text-fill-color: var(--accent) !important;
-  -webkit-background-clip: border-box !important;
-  background-clip: border-box !important;
 }
 
 .nav-actions {
