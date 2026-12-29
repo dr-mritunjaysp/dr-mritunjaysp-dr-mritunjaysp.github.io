@@ -262,7 +262,7 @@ export function QuartileChart({ papers }: { papers: ChartPaper[] }) {
     <ChartCard
       wide
       title="Where the papers appeared"
-      note="By journal quartile. Other means conference papers and journals listed here without a quartile."
+      note="By journal quartile. Other means two conference papers and one preprint."
       source="the labels in the publication list on this site."
       columns={["Group", "Papers"]}
       rows={parts.map((part) => [part.label, part.value])}

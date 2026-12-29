@@ -120,7 +120,9 @@ type Publication = {
   citations: number;
   tags: string[];
   abstract: string;
-  doi?: string;
+  /** Volume, issue and pages, from Crossref. */
+  details: string;
+  doi: string;
 };
 
 const primaryNav = [
@@ -187,6 +189,7 @@ const publications: Publication[] = [
     year: 2024,
     citations: 81,
     tags: ["Q2 Journal", "Scopus Indexed", "Impact Factor: 2.8"],
+    details: "vol. 5, no. 2, pp. 103–112",
     doi: "https://doi.org/10.1049/qtc2.12079",
     abstract:
       "The Internet of Things (IoT) ecosystem faces significant bottlenecks in processing power, energy consumption, and security as billions of heterogeneous devices join networks globally. Quantum computing introduces powerful computational paradigms—such as quantum superposition, entanglement, and quantum parallel processing—that promise to revolutionize IoT infrastructures. This paper presents a comprehensive study on quantum computing applications for IoT, detailing post-quantum cryptography, Quantum Key Distribution (QKD), quantum random number generation (QRNG), network routing optimization using quantum approximate optimization algorithms (QAOA), and quantum-assisted sensing. We analyze current hardware limitations, algorithmic readiness, and integration pathways to build quantum-resilient and ultra-efficient next-generation IoT systems.",
@@ -200,6 +203,7 @@ const publications: Publication[] = [
     year: 2024,
     citations: 65,
     tags: ["Q2 Journal", "Scopus Indexed"],
+    details: "vol. 4, no. 3, pp. 252–262",
     doi: "https://doi.org/10.1049/blc2.12059",
     abstract:
       "Industry 4.0 architectures rely heavily on interconnected Internet of Things (IoT) devices, edge nodes, and automated cyber-physical production systems. However, traditional centralized data management and classical encryption protocols remain vulnerable to single-point failures and future quantum computing decryption attacks. In this paper, we propose QIoTChain, a novel fusion framework combining post-quantum cryptographic primitives, quantum-resistant lattice-based signatures, and distributed ledger technology tailored for smart manufacturing. We design an efficient consensus mechanism to mitigate computational overhead on edge devices while guaranteeing tamper-proof data provenance, automated smart-contract auditing, and end-to-end operational privacy.",
@@ -213,6 +217,8 @@ const publications: Publication[] = [
     year: 2024,
     citations: 61,
     tags: ["Q1 Journal", "SCIE Indexed", "Impact Factor: 8.4"],
+    details: "vol. 25, no. 11, pp. 15229–15246",
+    doi: "https://doi.org/10.1109/tits.2024.3440474",
     abstract:
       "Emergency vehicle management (EVM) is vital for minimizing response times during life-threatening medical, fire, and security crises in smart cities. Intelligent Transportation Systems (ITS) leverage real-time traffic signal preemption, dynamic route optimization, vehicle-to-everything (V2X) communications, and edge-fog computing to streamline EV transit. This paper presents an exhaustive survey of EVM frameworks, covering traffic management algorithms, priority signal preemptions, sensor fusion, and multi-agent reinforcement learning. We categorize existing implementations based on communication protocols, centralized versus decentralized control architectures, and evaluate resilience against traffic congestion, communication latency, and cybersecurity vulnerabilities.",
   },
@@ -225,6 +231,8 @@ const publications: Publication[] = [
     year: 2025,
     citations: 71,
     tags: ["Q1 Journal", "SCIE Indexed", "Impact Factor: 2.2"],
+    details: "vol. 33, no. 3, article e70018",
+    doi: "https://doi.org/10.1002/cae.70018",
     abstract:
       "The integration of the Metaverse into educational paradigms offers immersive, interactive, and spatial learning environments that transcend physical boundaries. By unifying Virtual Reality (VR), Augmented Reality (AR), Extended Reality (XR), Artificial Intelligence (AI), and Internet of Things (IoT) sensors, the educational Metaverse enables real-time experiential simulations, digital twin laboratories, and personalized learning pathways. This paper provides a structured review of technological developments in educational metaverse platforms, analyzing pedagogical frameworks, architectural components, and user interaction mechanisms. We examine technical bottlenecks including high rendering latency, privacy preservation, hardware accessibility, and cognitive overload, providing strategic directions for sustainable adoption.",
   },
@@ -237,6 +245,8 @@ const publications: Publication[] = [
     year: 2024,
     citations: 55,
     tags: ["Q2 Journal", "SCIE Indexed", "Impact Factor: 3.6"],
+    details: "vol. 12, pp. 171753–171776",
+    doi: "https://doi.org/10.1109/access.2024.3497298",
     abstract:
       "Interoperability remains a fundamental bottleneck in the blockchain ecosystem, where siloed ledgers struggle to communicate, share state, or execute cross-chain transactions securely. The Cosmos network addresses this via Tendermint BFT consensus and the Inter-Blockchain Communication (IBC) protocol. This paper presents a thorough empirical and architectural study of Cosmos blockchain interoperability. We evaluate Tendermint core mechanics, IBC packet relaying, sovereign hub-and-spoke topologies, and cross-chain token transfer dynamics. Furthermore, we benchmark transaction throughput, latency, security models against double-spending and eclipse attacks, highlighting key trade-offs in building scalable multi-chain decentralized finance (DeFi) and enterprise platforms.",
   },
@@ -248,6 +258,8 @@ const publications: Publication[] = [
     year: 2024,
     citations: 39,
     tags: ["Q1 Journal", "SCIE Indexed", "Impact Factor: 10.9"],
+    details: "vol. 70, no. 3, pp. 5576–5584",
+    doi: "https://doi.org/10.1109/tce.2024.3413768",
     abstract:
       "Consumer electronics networks, including smart home gateways, connected wearables, and personal IoT nodes, handle increasingly sensitive user data while possessing constrained memory and processing capabilities. As quantum algorithms advance, conventional public-key cryptography will become vulnerable to compromise. This paper investigates the experimental deployment of Quantum Key Distribution (QKD) protocols—such as BB84 and E91—tailored for resource-bounded consumer electronics. We evaluate key generation rates, quantum bit error rates (QBER), post-processing error reconciliation, and privacy amplification in noise-prone wireless environments, demonstrating the viability of hybrid quantum-classical key exchange mechanisms.",
   },
@@ -260,6 +272,8 @@ const publications: Publication[] = [
     year: 2025,
     citations: 49,
     tags: ["Q1 Journal", "ESCI Indexed", "Impact Factor: 6.1"],
+    details: "vol. 6, pp. 3555–3613",
+    doi: "https://doi.org/10.1109/ojcoms.2025.3560035",
     abstract:
       "While 5G deployment matures and 6G research takes shape, the vision of 7G smart networks emerges to address hyper-connected environments requiring sub-millisecond latency, terabit-per-second data rates, and autonomous self-evolving intelligence. 7G networks will integrate space-air-ground-sea integrated networks (SAGSIN), quantum networking, AI-native edge intelligence, holographic communications, and intelligent reflecting surfaces (IRS). This paper delivers a forward-looking survey on 7G architectural innovations, detailing key enabling technologies, spectrum management in terahertz frequencies, semantic communication paradigms, and extreme security frameworks. We discuss critical research challenges including energy consumption, cross-domain management, and protocol standardization.",
   },
@@ -271,6 +285,8 @@ const publications: Publication[] = [
     year: 2024,
     citations: 38,
     tags: ["Q1 Journal", "SCIE Indexed", "Impact Factor: 10.9"],
+    details: "vol. 71, no. 2, pp. 4819–4837, 2025 issue",
+    doi: "https://doi.org/10.1109/tce.2024.3512791",
     abstract:
       "The rapid proliferation of consumer Internet of Things (IoT) devices has created vast attack surfaces vulnerable to cyber threats, data tampering, and impending post-quantum cryptographic breaches. Traditional blockchain networks suffer from high computational overhead and vulnerability to Shor's and Grover's quantum search algorithms. This paper introduces a quantum-resistant blockchain framework tailored for consumer IoT networks. By incorporating quantum digital signatures (QDS) and post-quantum cryptographic primitives into a lightweight consensus protocol, the framework ensures immutable data logging, quantum-safe identity verification, and efficient transaction processing without straining resource-constrained consumer devices.",
   },
@@ -283,17 +299,21 @@ const publications: Publication[] = [
     year: 2025,
     citations: 40,
     tags: ["Q2 Journal", "SCIE Indexed", "Impact Factor: 2.3"],
+    details: "vol. 42, no. 2, article e13694",
+    doi: "https://doi.org/10.1111/exsy.13694",
     abstract:
       "Digital voting systems face intense scrutiny regarding voter anonymity, coercion resistance, ballot verifiability, and resistance against central authority tampering. DemocracyGuard introduces a novel decentralized electronic voting system leveraging permissioned blockchain ledgers, zero-knowledge proofs (ZKP), and ring signatures. Voters execute tamper-evident transactions recorded on a distributed ledger, allowing public end-to-end auditability while strictly preserving voter identity confidentiality. We conduct security evaluations against double-voting, Sybil attacks, and man-in-the-middle exploits, demonstrating low latency and high scalability across national-scale election simulations.",
   },
   {
     title:
       "A comprehensive survey on data converters for IoT applications: Scope, issues and future directions",
-    authors: "Mritunjay Shall Peelam and collaborators",
-    venue: "International Journal of Circuit Theory and Applications",
-    year: 2024,
+    authors: "Buddhi Prakash Sharma, Mritunjay Shall Peelam, Anu Gupta, Chandra Shekhar, and Vinay Chamola",
+    venue: "IEEE Internet of Things Journal",
+    year: 2025,
     citations: 29,
-    tags: ["Journal", "Scopus Indexed"],
+    tags: ["Q1 Journal", "SCIE Indexed", "Impact Factor: 8.9"],
+    details: "vol. 12, no. 12, pp. 18993–19017",
+    doi: "https://doi.org/10.1109/jiot.2025.3553153",
     abstract:
       "Analog-to-Digital Converters (ADCs) and Digital-to-Analog Converters (DACs) are fundamental building blocks in Internet of Things (IoT) edge sensors, translating real-world analog signals into digital streams for processing. Designing data converters for IoT requires balancing ultra-low power consumption, high signal-to-noise-and-distortion ratios (SINAD), dynamic range, and compact silicon area. This survey provides an in-depth examination of ADC/DAC architectures—including Successive Approximation Register (SAR), Delta-Sigma (ΔΣ), and Pipelined topologies—optimized for IoT sensor interfaces. We categorize circuit design strategies, trade-offs, and identify emerging trends in neuromorphic and event-driven data conversion.",
   },
@@ -302,9 +322,11 @@ const publications: Publication[] = [
       "V-Track: Blockchain-enabled IoT system for reliable vehicle location verification",
     authors: "Mritunjay Shall Peelam, Kunjan Shah, and Vinay Chamola",
     venue: "Digital Communications and Networks",
-    year: 2024,
+    year: 2026,
     citations: 23,
     tags: ["Q1 Journal", "SCIE Indexed", "Impact Factor: 7.5"],
+    details: "vol. 12, no. 1, pp. 119–133",
+    doi: "https://doi.org/10.1016/j.dcan.2024.08.004",
     abstract:
       "Location-based services in Intelligent Transportation Systems (ITS) rely heavily on Global Positioning System (GPS) data, which is susceptible to spoofing, jamming, and malicious location falsification by rogue drivers or cyber attackers. V-Track presents a decentralized, tamper-proof location verification architecture that fuses IoT onboard diagnostics (OBD), road-side unit (RSU) multi-lateration, and blockchain immutability. Through a consensus mechanism validating spatial-temporal vehicle trajectories, V-Track detects and rejects falsified location claims in real-time, providing reliable proof-of-location for tolling, usage-based insurance, and autonomous fleet dispatching.",
   },
@@ -317,6 +339,8 @@ const publications: Publication[] = [
     year: 2024,
     citations: 19,
     tags: ["Q1 Journal", "SCIE Indexed", "Impact Factor: 10.9"],
+    details: "vol. 71, no. 2, pp. 6215–6238, 2025 issue",
+    doi: "https://doi.org/10.1109/tce.2024.3487874",
     abstract:
       "Maintaining verifiable vehicle historical records—such as mileage, service history, accident logs, and component wear—is critical for second-hand market valuation and automotive safety. However, centralized databases are vulnerable to data manipulation, while sharing raw vehicle sensor data raises severe user privacy concerns. This paper proposes a hybrid architecture combining permissioned blockchain ledgers with privacy-preserving Federated Learning (FL). Blockchain immutability guarantees verifiable lifecycle logging, while FL nodes collaboratively train predictive maintenance models on distributed onboard diagnostics data without exposing sensitive location or driving pattern history.",
   },
@@ -328,6 +352,8 @@ const publications: Publication[] = [
     year: 2021,
     citations: 11,
     tags: ["Conference", "Scopus Indexed"],
+    details: "pp. 227–235",
+    doi: "https://doi.org/10.1007/978-981-16-2354-7_21",
     abstract:
       "As classical encryption algorithms face vulnerability against quantum computational capabilities, developing proactive quantum-safe cybersecurity protocols is imperative. This work investigates Quantum Key Distribution (QKD) and quantum-assisted cryptographic protocols designed to enhance communication security in distributed networks. We evaluate quantum mechanical principles including photon polarization, entanglement states, and the No-Cloning Theorem to build eavesdropping-detection mechanisms. Experimental simulation results confirm superior key security and real-time intrusion detection capabilities under adversarial conditions.",
   },
@@ -340,6 +366,8 @@ const publications: Publication[] = [
     year: 2025,
     citations: 10,
     tags: ["Q1 Journal", "SCIE Indexed", "Impact Factor: 8.9"],
+    details: "vol. 12, no. 19, pp. 40034–40053",
+    doi: "https://doi.org/10.1109/jiot.2025.3588000",
     abstract:
       "The transition toward carbon-aware smart grids demands decentralized, secure, and incentivized energy trading between Electric Vehicles (EVs), Vehicle-to-Vehicle (V2V) networks, and Vehicle-to-Grid (V2G) infrastructures. This paper presents a decentralized energy trading framework built on Hyperledger Fabric blockchain and Stackelberg game theory. The framework models dynamic pricing strategies, optimizing energy cost for buyers while maximizing revenue for EV suppliers. Smart contracts automate peer-to-peer energy matching, transaction settlement, and carbon-credit tracking, eliminating third-party broker fees while maintaining grid frequency stability.",
   },
@@ -352,6 +380,8 @@ const publications: Publication[] = [
     year: 2025,
     citations: 15,
     tags: ["Q1 Journal", "SCIE Indexed", "Impact Factor: 6.5"],
+    details: "vol. 55, article 100961",
+    doi: "https://doi.org/10.1016/j.vehcom.2025.100961",
     abstract:
       "Connected and Autonomous Vehicles (CAVs) generate continuous streams of telemetry data via in-vehicle Controller Area Networks (CAN) and external V2X links, making them vulnerable to malware injection, distributed denial-of-service (DDoS), and spoofing attacks. This paper develops a blockchain-enabled collaborative Intrusion Detection System (IDS) for real-time vehicular networks. Edge RSUs inspect telemetry traffic using lightweight machine learning classifiers, while a permissioned blockchain ledger aggregates threat intelligence across regional transportation zones, enabling instant cross-fleet signature updates without central point-of-failure vulnerabilities.",
   },
@@ -361,9 +391,11 @@ const publications: Publication[] = [
     authors:
       "Mritunjay Shall Peelam, Vinay Chamola, Aditya Kumar Sharma, and Brijesh Kumar Chaurasia",
     venue: "Blockchain: Research and Applications",
-    year: 2025,
+    year: 2026,
     citations: 15,
     tags: ["Q1 Journal", "ESCI Indexed", "Impact Factor: 5.6"],
+    details: "vol. 7, no. 1, article 100321",
+    doi: "https://doi.org/10.1016/j.bcra.2025.100321",
     abstract:
       "Forensic evidence management in smart cities and law enforcement requires indisputable chain-of-custody tracking, zero data manipulation, and rapid access across multiple legal and law-enforcement entities. This paper introduces a fog-assisted decentralized evidence management architecture using non-fungible tokens (NFTs) and immutable blockchain ledgers. Digital evidence streams—such as video footage, IoT sensor logs, and biometric data—are captured at fog nodes, hashed into cryptographic NFTs, and recorded on a distributed ledger. This guarantees timestamp integrity, access-control auditing, and tamper-proof legal admissibility.",
   },
@@ -376,6 +408,8 @@ const publications: Publication[] = [
     year: 2026,
     citations: 12,
     tags: ["Q1 Journal", "SCIE Indexed", "Impact Factor: 8.9"],
+    details: "vol. 13, no. 10, pp. 20190–20214",
+    doi: "https://doi.org/10.1109/jiot.2026.3657341",
     abstract:
       "Channel State Information (CSI) extracted from commodity Wi-Fi interfaces enables non-intrusive, device-free wireless sensing for human activity recognition, gait analysis, vital sign monitoring, and indoor positioning. By leveraging spatial-temporal amplitude and phase fluctuations, machine learning models decode complex human motions without requiring wearable hardware or cameras. This comprehensive survey systematically reviews ML and deep learning techniques for Wi-Fi CSI sensing. We analyze signal preprocessing, feature extraction, convolutional and recurrent neural network architectures, domain adaptation challenges, and identify key directions for multi-user, multi-environment industrial deployment.",
   },
@@ -387,6 +421,8 @@ const publications: Publication[] = [
     year: 2026,
     citations: 2,
     tags: ["Q1 Journal", "SCIE Indexed", "Impact Factor: 6.3"],
+    details: "vol. 40, no. 2, pp. 97–103",
+    doi: "https://doi.org/10.1109/mnet.2025.3619992",
     abstract:
       "Decentralized Internet of Energy (IoE) networks require transparent, carbon-intelligent mechanisms for trading surplus renewable energy among electric vehicles and distributed energy resources. This paper designs a high-throughput blockchain architecture tailored for real-time V2V and V2G carbon-aware energy settlements. Incorporating smart contracts for automated proof-of-energy verification and decentralized key management, the framework ensures secure peer-to-peer micro-transactions, reduces distribution network congestion, and incentivizes green charging behavior through tokenized carbon credits.",
   },
@@ -394,11 +430,13 @@ const publications: Publication[] = [
     title:
       "Enhancing Quantum-Resistant Data Privacy in Vehicular Cloud Networks Using NIST-Qualified FALCON Algorithm",
     authors:
-      "Shall Mritunjay Peelam, Brijesh Kumar Chaurasia, Man Mohan Shukla, and Vinay Chamola",
+      "Mritunjay Shall Peelam, Brijesh Kumar Chaurasia, Man Mohan Shukla, and Vinay Chamola",
     venue: "Vehicular Communications",
-    year: 2025,
+    year: 2026,
     citations: 1,
     tags: ["Q1 Journal", "SCIE Indexed", "Impact Factor: 6.5"],
+    details: "vol. 58, article 100995",
+    doi: "https://doi.org/10.1016/j.vehcom.2025.100995",
     abstract:
       "Vehicular Cloud Networks (VCNs) enable real-time traffic coordination, infotainment, and emergency message dissemination among connected vehicles. However, transmitting sensitive trajectory and diagnostic data exposes networks to quantum-era forgery and eavesdropping. This paper implements and benchmarks the NIST-standardized FALCON (Fast-Fourier lattice-based compact signatures over NTRU) post-quantum digital signature algorithm within VCN nodes. We measure signature generation, verification throughput, packet overhead, and memory consumption on vehicle onboard units, proving that FALCON provides robust quantum resistance with minimal communication latency.",
   },
@@ -407,9 +445,11 @@ const publications: Publication[] = [
       "Blockchain-based framework for global IMEI blacklist management and mobile device theft prevention",
     authors: "Mritunjay Shall Peelam and Vinay Chamola",
     venue: "Blockchain: Research and Applications",
-    year: 2025,
+    year: 2027,
     citations: 1,
     tags: ["Q1 Journal", "ESCI Indexed", "Impact Factor: 5.6"],
+    details: "vol. 8, no. 1, article 100409",
+    doi: "https://doi.org/10.1016/j.bcra.2025.100409",
     abstract:
       "Mobile device theft and unauthorized IMEI reprogramming result in multi-billion dollar losses annually for global telecom operators and consumers. Existing centralized IMEI blacklists suffer from synchronization delays, regional fragmentation, and susceptibility to database manipulation. This paper proposes a unified, global IMEI management architecture powered by a permissioned Proof-of-Authority (PoA) blockchain network shared between telecom carriers, law enforcement, and equipment manufacturers. Storing device status changes on an immutable ledger enables instant global IMEI blacklisting, preventing stolen devices from registering on participating mobile networks worldwide.",
   },
@@ -422,8 +462,23 @@ const publications: Publication[] = [
     year: 2024,
     citations: 1,
     tags: ["Conference", "Scopus Indexed"],
+    details: "pp. 1–6",
+    doi: "https://doi.org/10.1109/gcwkshp64532.2024.11100594",
     abstract:
       "Modern automotive fleets collect continuous sensor metrics capable of driving proactive maintenance and fault diagnosis. However, centralizing fleet data exposes proprietary manufacturer designs and vehicle owner privacy. Presented at the IEEE GLOBECOM Workshops, this paper designs a privacy-preserving framework integrating permissioned blockchain with Federated Learning (FL). Vehicle onboard diagnostics participate in decentralized FL model training to predict component degradation, while verified model update hashes and lifecycle milestones are immutably logged on a blockchain ledger.",
+  },
+  {
+    title: "Smart Railway Obstruction Detection System using IoT and Computer Vision",
+    authors:
+      "Pravin Kumar, Mritunjay Shall Peelam, Ramakant Kumar, Sanjay Kumar, and Vinay Chamola",
+    venue: "arXiv preprint",
+    year: 2026,
+    citations: 0,
+    tags: ["Preprint"],
+    details: "arXiv:2605.08246",
+    doi: "https://arxiv.org/abs/2605.08246",
+    abstract:
+      "This preprint presents NETRA, a low-cost system that watches railway tracks and works offline on Raspberry Pi boards. Motion and ultrasonic sensors decide when to switch on a camera, a lightweight detector then looks for people, large animals and obstructions, and LoRa radio carries the alert to the train driver.",
   },
 ];
 
@@ -849,19 +904,50 @@ function SectionTitle({
 }
 
 function generateBibTex(pub: Publication): string {
-  const authorParts = pub.authors.split(",")[0].trim().split(" ");
+  const authorParts = pub.authors.split(/,| and /)[0].trim().split(" ");
   const firstAuthorLast = authorParts[authorParts.length - 1]?.toLowerCase() ?? "peelam";
   const firstWord = pub.title.split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "");
   const citeKey = `${firstAuthorLast}${pub.year}${firstWord}`;
   const isJournal = pub.tags.some((t) => t.includes("Journal") || t.includes("Indexed"));
-  const entryType = isJournal ? "article" : "inproceedings";
+  const isPreprint = pub.tags.includes("Preprint");
+  const entryType = isJournal ? "article" : isPreprint ? "misc" : "inproceedings";
 
   return `@${entryType}{${citeKey},
   title={${pub.title}},
-  author={${pub.authors}},
-  ${isJournal ? "journal" : "booktitle"}={${pub.venue}},
-  year={${pub.year}}${pub.doi ? `,\n  doi={${pub.doi.replace("https://doi.org/", "")}}` : ""}
+  author={${pub.authors.replace(/, and |, /g, " and ")}},
+  ${isJournal ? "journal" : isPreprint ? "howpublished" : "booktitle"}={${isPreprint ? pub.details : pub.venue}},
+  year={${pub.year}},
+  ${isPreprint ? `url={${pub.doi}}` : `doi={${pub.doi.replace("https://doi.org/", "")}}`}
 }`;
+}
+
+/** Matched to Dr. Peelam by name with workplace or papers on December 29, 2026. */
+const researcherIds = [
+  { name: "ORCID", id: "0000-0002-8022-3815", href: "https://orcid.org/0000-0002-8022-3815" },
+  { name: "Scopus Author ID", id: "57263897400", href: "https://www.scopus.com/authid/detail.uri?authorId=57263897400" },
+  { name: "Vidwan ID", id: "415857", href: "https://vidwan.inflibnet.ac.in/profile/415857" },
+  { name: "Google Scholar", id: "MdGRPEIAAAAJ", href: "https://scholar.google.com/citations?user=MdGRPEIAAAAJ" },
+  { name: "IEEE Xplore Author", id: "558499634350032", href: "https://ieeexplore.ieee.org/author/558499634350032" },
+  { name: "dblp", id: "378/9900", href: "https://dblp.org/pid/378/9900.html" },
+  { name: "OpenAlex", id: "A5017615021", href: "https://openalex.org/A5017615021" },
+  { name: "Frontiers Loop", id: "2725038", href: "https://loop.frontiersin.org/people/2725038/overview" },
+  { name: "ResearchGate", id: "Mritunjay-Shall-Peelam-2", href: "https://www.researchgate.net/profile/Mritunjay-Shall-Peelam-2" },
+];
+
+function ResearcherIds() {
+  return (
+    <ul className="researcher-ids">
+      {researcherIds.map(({ name, id, href }) => (
+        <li key={name}>
+          <a href={href} target="_blank" rel="noreferrer">
+            <span>{name}</span>
+            <strong>{id}</strong>
+            <ExternalLink size={15} aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 function PublicationCard({
@@ -913,17 +999,13 @@ function PublicationCard({
 
   return (
     <article className={`publication-card ${compact ? "compact" : ""}`}>
+      <span className="publication-number">{index + 1}</span>
       <div className="publication-body">
-        <div className="pub-meta-header">
-          <span className="publication-number">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <span className="venue-chip">
-            <em>{publication.venue}</em>
-          </span>
-          <span className="year-chip">{publication.year}</span>
-        </div>
-        <h3>{publication.title}</h3>
+        <h3>
+          <a href={publication.doi} target="_blank" rel="noreferrer">
+            {publication.title}
+          </a>
+        </h3>
         <p className="authors">
           {publication.authors.split("Mritunjay Shall Peelam").map((part, i, arr) => (
             <span key={`${part}-${i}`}>
@@ -932,27 +1014,16 @@ function PublicationCard({
             </span>
           ))}
         </p>
-
-        {/* Top Attribute Pills matching Dr website / Google Scholar style */}
-        <div className="pub-attributes-row">
+        <p className="pub-venue">
+          <cite>{publication.venue}</cite>, {publication.details}, {publication.year}
+        </p>
+        <ul className="pub-attributes-row" aria-label="Journal details">
           {publication.tags.map((tag) => (
-            <span key={tag} className="attribute-pill">
+            <li key={tag} className="attribute-pill">
               {tag}
-            </span>
+            </li>
           ))}
-          <a
-            className="attribute-pill citation-pill citation-tag"
-            href={scholarPaperUrl}
-            target="_blank"
-            rel="noreferrer"
-            title="View this paper and its citations on Google Scholar"
-          >
-            <span className="firebase-live-dot" aria-hidden="true" />
-            Citations: {citationsCount}
-          </a>
-        </div>
-
-        {/* Bottom Action Pill Buttons: ABS, BIB, HTML (Mutually Exclusive) */}
+        </ul>
         <div className="pub-actions-row">
           <button
             type="button"
@@ -960,7 +1031,7 @@ function PublicationCard({
             className={`action-pill ${open && !showBib ? "active" : ""}`}
             aria-expanded={open && !showBib}
           >
-            ABS
+            Abstract
           </button>
           <button
             type="button"
@@ -968,27 +1039,11 @@ function PublicationCard({
             className={`action-pill ${showBib ? "active" : ""}`}
             aria-expanded={showBib}
           >
-            BIB
+            BibTeX
           </button>
-          {publication.doi ? (
-            <a
-              href={publication.doi}
-              target="_blank"
-              rel="noreferrer"
-              className="action-pill"
-            >
-              HTML <ExternalLink size={11} style={{ marginLeft: 3 }} />
-            </a>
-          ) : (
-            <a
-              href="https://scholar.google.com/citations?user=MdGRPEIAAAAJ&hl=en"
-              target="_blank"
-              rel="noreferrer"
-              className="action-pill"
-            >
-              HTML <ExternalLink size={11} style={{ marginLeft: 3 }} />
-            </a>
-          )}
+          <a href={publication.doi} target="_blank" rel="noreferrer" className="action-pill">
+            {publication.tags.includes("Preprint") ? "arXiv" : "DOI"} <ExternalLink size={12} aria-hidden="true" />
+          </a>
         </div>
 
         {/* Expandable Abstract Box (Mutually Exclusive) */}
@@ -1011,6 +1066,15 @@ function PublicationCard({
           </div>
         )}
       </div>
+      <a
+        className="citation-tag"
+        href={scholarPaperUrl}
+        target="_blank"
+        rel="noreferrer"
+        title="View this paper and its citations on Google Scholar"
+      >
+        <strong>{citationsCount}</strong> {citationsCount === 1 ? "citation" : "citations"}
+      </a>
     </article>
   );
 }
@@ -1227,7 +1291,9 @@ function HomePage() {
         <SeaCanvas kind="hero" />
         <div className="home-hero-inner">
           <div className="home-hero-text">
-            <h1>Dr. Mritunjay Shall Peelam</h1>
+            <h1>
+              <span className="name-light">Dr. Mritunjay Shall Peelam</span>
+            </h1>
             <p className="home-role">
               Assistant Professor (Selection Grade) & Research Faculty at{" "}
               <a href="https://www.upes.ac.in/">UPES Dehradun, Uttarakhand</a>
@@ -1278,13 +1344,15 @@ function HomePage() {
               </a>
             </div>
           </div>
-          <div className="home-portrait">
-            <img
-              src={sitePublicPath("/media/profile.png")}
-              alt="Dr. Mritunjay Shall Peelam"
-              width={240}
-              height={240}
-            />
+          <div className="home-portrait" data-portrait="">
+            <div className="home-portrait-photo">
+              <img
+                src={sitePublicPath("/media/profile.png")}
+                alt="Dr. Mritunjay Shall Peelam"
+                width={240}
+                height={240}
+              />
+            </div>
           </div>
         <dl className="home-metrics" aria-label="Google Scholar metrics">
           {[
@@ -1391,6 +1459,26 @@ function HomePage() {
         </div>
       </section>
 
+      <section className="home-section">
+        <SectionTitle>Selected Publications</SectionTitle>
+        <div className="publication-list">
+          {selectedPublications.map((publication, index) => (
+            <PublicationCard
+              compact
+              key={publication.title}
+              publication={publication}
+              index={index}
+              open={opened === index}
+              onToggle={() => setOpened(opened === index ? null : index)}
+              liveCitation={getCitationCount(publication.title, liveCitationsMap, publication.citations)}
+            />
+          ))}
+        </div>
+        <Link className="text-link" href="/publications">
+          View all {publications.length} publications <ChevronRight size={16} />
+        </Link>
+      </section>
+
       <section className="home-section" id="research-graphs">
         <SectionTitle>Research in Numbers</SectionTitle>
         <div className="chart-grid-layout">
@@ -1480,24 +1568,9 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="home-section">
-        <SectionTitle>Selected Publications</SectionTitle>
-        <div className="publication-list">
-          {selectedPublications.map((publication, index) => (
-            <PublicationCard
-              compact
-              key={publication.title}
-              publication={publication}
-              index={index}
-              open={opened === index}
-              onToggle={() => setOpened(opened === index ? null : index)}
-              liveCitation={getCitationCount(publication.title, liveCitationsMap, publication.citations)}
-            />
-          ))}
-        </div>
-        <Link className="text-link" href="/publications">
-          View all {publications.length} publications <ChevronRight size={16} />
-        </Link>
+      <section className="home-section" id="researcher-ids">
+        <SectionTitle>Researcher IDs</SectionTitle>
+        <ResearcherIds />
       </section>
     </>
   );
@@ -1521,11 +1594,13 @@ function getImpactFactor(tags: string[]): number {
   return 0;
 }
 
+const publicationYears = [...new Set(publications.map((publication) => publication.year))].sort((a, b) => b - a);
+
 function PublicationsPage() {
-  const [opened, setOpened] = useState<number | null>(0);
+  const [opened, setOpened] = useState<number | null>(null);
   const [query, setQuery] = useState("");
   const [year, setYear] = useState("all");
-  const [sortBy, setSortBy] = useState("default");
+  const [sortBy, setSortBy] = useState("year-desc");
   const [liveCitationsMap, setLiveCitationsMap] = useState<Record<string, number>>({});
 
   useEffect(() => {
@@ -1562,35 +1637,22 @@ function PublicationsPage() {
     return list;
   }, [query, year, sortBy, liveCitationsMap]);
 
+  // Sorted by year, the list gets one heading per year; other orders run straight through.
+  const groups: { year?: number; list: Publication[] }[] = sortBy.startsWith("year")
+    ? [...new Set(filteredAndSorted.map((publication) => publication.year))].map((value) => ({
+        year: value,
+        list: filteredAndSorted.filter((publication) => publication.year === value),
+      }))
+    : [{ list: filteredAndSorted }];
+
   return (
     <section className="page-section">
       <PageIntro
         eyebrow="Research record"
         title="Publications"
         count={publications.length}
-        sortElement={
-          <div className="title-sort-wrapper">
-                        <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              className="title-sort-select"
-              aria-label="Sort publications"
-            >
-              <option value="default">Default Order</option>
-              <option value="quartile">Quartile (Q1 → Q4)</option>
-              <option value="year-desc">Year (Newest First)</option>
-              <option value="year-asc">Year (Oldest First)</option>
-              <option value="impact-desc">Impact Factor (Highest)</option>
-              <option value="citations-desc">Citations (Most Cited)</option>
-            </select>
-          </div>
-        }
-        description={`Complete peer-reviewed research record comprising ${publications.length} high-impact journal papers and conference proceedings.`}
+        description={`Journal articles, conference papers and one preprint, with citation counts from Google Scholar.`}
       />
-      <div className="chart-grid-layout publication-charts">
-        <HIndexChart papers={scholarSnapshot.papers} hIndex={scholarSnapshot.h_index} />
-        <QuartileChart papers={chartPapers(liveCitationsMap)} />
-      </div>
       <div className="publication-toolbar">
         <label className="filter-input">
           <Search size={17} />
@@ -1602,50 +1664,64 @@ function PublicationsPage() {
           />
         </label>
         <select
-          value={year}
-          onChange={(event) => setYear(event.target.value)}
-          aria-label="Filter by year"
-        >
-          <option value="all">All years</option>
-          {[2026, 2025, 2024, 2021].map((value) => (
-            <option value={value} key={value}>
-              {value}
-            </option>
-          ))}
-        </select>
-        <select
           value={sortBy}
           onChange={(event) => setSortBy(event.target.value)}
           aria-label="Sort by"
           className="toolbar-sort-select"
         >
-          <option value="default">Sort: Default</option>
-          <option value="quartile">Sort: Quartile (Q1 → Q4)</option>
-          <option value="year-desc">Sort: Year (Newest)</option>
-          <option value="year-asc">Sort: Year (Oldest)</option>
-          <option value="impact-desc">Sort: Impact Factor</option>
-          <option value="citations-desc">Sort: Citations</option>
+          <option value="year-desc">Newest first</option>
+          <option value="year-asc">Oldest first</option>
+          <option value="citations-desc">Most cited</option>
+          <option value="impact-desc">Highest impact factor</option>
+          <option value="quartile">Quartile (Q1 to Q4)</option>
         </select>
-        <span className="result-count">
-          Showing <strong>{filteredAndSorted.length}</strong> of <strong>{publications.length}</strong> Total Publications
+        <div className="year-filter" role="group" aria-label="Filter by year">
+          {["all", ...publicationYears].map((value) => (
+            <button
+              type="button"
+              key={value}
+              aria-pressed={year === String(value)}
+              onClick={() => setYear(String(value))}
+            >
+              {value === "all" ? "All years" : value}
+            </button>
+          ))}
+        </div>
+        <span className="result-count" role="status">
+          Showing {filteredAndSorted.length} of {publications.length}
         </span>
       </div>
-      <div className="publication-list">
-        {filteredAndSorted.map((publication) => {
-          const originalIndex = publications.indexOf(publication);
-          return (
-            <PublicationCard
-              key={publication.title}
-              publication={publication}
-              index={originalIndex}
-              open={opened === originalIndex}
-              onToggle={() =>
-                setOpened(opened === originalIndex ? null : originalIndex)
-              }
-              liveCitation={getCitationCount(publication.title, liveCitationsMap, publication.citations)}
-            />
-          );
-        })}
+      {groups.map((group) => (
+        <section className={`publication-group ${group.year ? "" : "is-flat"}`} key={group.year ?? "all"}>
+          {group.year && (
+            <h2>
+              {group.year}
+              <span>{group.list.length === 1 ? "1 paper" : `${group.list.length} papers`}</span>
+            </h2>
+          )}
+          <div className="publication-list">
+            {group.list.map((publication) => {
+              const originalIndex = publications.indexOf(publication);
+              return (
+                <PublicationCard
+                  key={publication.title}
+                  publication={publication}
+                  index={filteredAndSorted.indexOf(publication)}
+                  open={opened === originalIndex}
+                  onToggle={() => setOpened(opened === originalIndex ? null : originalIndex)}
+                  liveCitation={getCitationCount(publication.title, liveCitationsMap, publication.citations)}
+                />
+              );
+            })}
+          </div>
+        </section>
+      ))}
+      {filteredAndSorted.length === 0 && (
+        <p className="publication-empty">No publication matches this search. Try another word or choose All years.</p>
+      )}
+      <div className="chart-grid-layout publication-charts">
+        <HIndexChart papers={scholarSnapshot.papers} hIndex={scholarSnapshot.h_index} />
+        <QuartileChart papers={chartPapers(liveCitationsMap)} />
       </div>
     </section>
   );
@@ -2022,8 +2098,13 @@ function CvPage() {
       </div>
 
       <div className="cv-section">
+        <SectionTitle eyebrow="Research identity">Researcher IDs</SectionTitle>
+        <ResearcherIds />
+      </div>
+
+      <div className="cv-section">
         <SectionTitle count={publications.length} eyebrow="Scholarly output">
-          Peer-Reviewed Publications
+          Publications
         </SectionTitle>
         <div className="publication-list">
           {publications.map((publication, index) => (
@@ -2064,7 +2145,7 @@ function CvPage() {
             [
               "V-Track",
               "Blockchain-enabled IoT system for reliable vehicle location verification, fusing OBD sensors, RSU multi-lateration, and spatial-temporal consensus.",
-              "Digital Communications and Networks · 2024",
+              "Digital Communications and Networks · 2026",
             ],
             [
               "V2V & V2G Energy Trading",
@@ -2557,6 +2638,9 @@ function ProfilesPage() {
         title="Profiles"
         description="Verified academic, professional, and teaching profiles across the web."
       />
+      <SectionTitle>Researcher IDs</SectionTitle>
+      <ResearcherIds />
+      <SectionTitle>Links</SectionTitle>
       <div className="profile-link-grid">
         {profiles.map(({ name, note, href, icon: Icon }) => (
           <a href={href} target="_blank" rel="noreferrer" key={name}>

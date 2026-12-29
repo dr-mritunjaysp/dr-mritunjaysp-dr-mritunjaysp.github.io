@@ -26,7 +26,7 @@ const REVEAL_SELECTOR = [
 
 /** Cards that catch a soft light under the pointer. */
 const GLOW_SELECTOR =
-  ".chart-card,.update-card,.publication-card,.award-card,.achievement-card,.skill-card,.project-feature-card,.course-card,.game-card,.daily-mantra-card,.detail-grid article,.timeline article";
+  ".chart-card,.update-card,.award-card,.achievement-card,.skill-card,.project-feature-card,.course-card,.game-card,.daily-mantra-card,.detail-grid article,.timeline article";
 
 const EASE_OUT = "cubic-bezier(.2,.8,.2,1)";
 
@@ -90,6 +90,13 @@ function startTooltips(): () => void {
     tip.style.top = `${y - tip.offsetHeight > 24 ? y - tip.offsetHeight - 16 : y + 24}px`;
   };
   const glow = (event: PointerEvent) => {
+    const photo = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-portrait]") : null;
+    if (photo) {
+      // The photo turns a little towards the pointer.
+      const box = photo.getBoundingClientRect();
+      photo.style.setProperty("--tilt-x", `${(0.5 - (event.clientY - box.top) / box.height) * 16}deg`);
+      photo.style.setProperty("--tilt-y", `${((event.clientX - box.left) / box.width - 0.5) * 16}deg`);
+    }
     const card = event.target instanceof Element ? event.target.closest<HTMLElement>(GLOW_SELECTOR) : null;
     if (!card) return;
     const box = card.getBoundingClientRect();

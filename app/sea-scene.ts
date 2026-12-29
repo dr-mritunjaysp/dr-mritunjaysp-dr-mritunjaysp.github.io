@@ -3,7 +3,9 @@
  * WebGL shader so that fish swim, jellyfish pulse and plants sway. Each picture
  * is drawn twice, first as a soft light around it and then as itself.
  */
-export type SeaKind = "hero" | "footer";
+import { startWaves } from "./sea-waves";
+
+export type SeaKind = "hero" | "footer" | "waves";
 
 type Move = "fish" | "jelly" | "plant" | "ray" | "still";
 
@@ -144,12 +146,12 @@ uniform float t, wide, hero;
 out vec4 color;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
 void main() {
-  vec3 top = mix(vec3(.015, .16, .30), vec3(.012, .085, .175), hero);
-  vec3 low = mix(vec3(.008, .03, .10), vec3(.01, .05, .125), hero);
+  vec3 top = mix(vec3(.08, .47, .70), vec3(.07, .40, .62), hero);
+  vec3 low = mix(vec3(.035, .26, .45), vec3(.04, .27, .47), hero);
   vec3 c = mix(top, low, smoothstep(0., 1., uv.y));
   float x = uv.x * wide;
   c += vec3(.02, .16, .24) * exp(-pow(length(vec2(x - wide * .7, (uv.y - .3) * 1.2)), 2.) * 1.3);
-  c += vec3(.13, .03, .24) * exp(-pow(length(vec2(x - wide * .2, uv.y - .75)), 2.) * 2.2) * (1. - hero * .6);
+  c += vec3(.05, .06, .16) * exp(-pow(length(vec2(x - wide * .2, uv.y - .75)), 2.) * 2.2) * (1. - hero * .6);
   float s = x + uv.y * .55;
   float ray = sin(s * 5. + t * .11) * sin(s * 8.7 - t * .17) + .5 * sin(s * 17. + t * .23);
   c += vec3(.05, .26, .34) * smoothstep(.15, 1.4, ray) * (1. - smoothstep(.0, .85, uv.y)) * .55;
@@ -167,7 +169,7 @@ void main() {
   color = vec4(c, 1.);
 }`;
 
-function program(gl: WebGL2RenderingContext, vertex: string, fragment: string) {
+export function program(gl: WebGL2RenderingContext, vertex: string, fragment: string) {
   const result = gl.createProgram();
   for (const [type, source] of [
     [gl.VERTEX_SHADER, vertex],
@@ -190,8 +192,9 @@ export function startSea(
   kind: SeaKind,
   photoUrl: (name: string) => string,
 ): () => void {
+  if (kind === "waves") return startWaves(canvas);
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "low-power" });
-  // Without WebGL 2 the plain night-sea colour behind the canvas stays.
+  // Without WebGL 2 the plain sea colour behind the canvas stays.
   if (!gl) {
     canvas.hidden = true;
     return () => {};
@@ -274,7 +277,7 @@ export function startSea(
     gl.enable(gl.BLEND);
     gl.useProgram(animal.result);
     gl.uniform2f(set.view, wide, 1);
-    gl.uniform3f(set.water, 0.012, 0.1, 0.2);
+    gl.uniform3f(set.water, 0.06, 0.38, 0.6);
 
     creatures.forEach((creature, index) => {
       const photo = photos.get(creature.photo);
