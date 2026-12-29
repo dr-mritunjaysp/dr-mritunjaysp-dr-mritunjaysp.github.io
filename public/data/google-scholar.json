@@ -144,6 +144,13 @@
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13135934395601803640"
     },
     {
+      "title": "Metaverse for Education: Developments, Challenges and Future Direction",
+      "citations": 2,
+      "year": "2025",
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:aqlVkmm33-oC",
+      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=12697388105863896550"
+    },
+    {
       "title": "Enhancing vehicle lifecycle management through blockchain-driven predictive maintenance and federated learning",
       "citations": 1,
       "year": "2024",
@@ -158,9 +165,6 @@
       "cited_by_url": ""
     }
   ],
-  "profile_url": "https://scholar.google.com/citations?user=MdGRPEIAAAAJ&hl=en",
-  "fetched_at": "2026-12-29T09:57:00.000Z",
-  "source": "google-scholar",
   "citations_per_year": [
     {
       "year": 2022,
@@ -189,6 +193,9 @@
     "h_index": 16,
     "i10_index": 17
   },
+  "profile_url": "https://scholar.google.com/citations?user=MdGRPEIAAAAJ&hl=en",
+  "fetched_at": "2026-12-29T12:55:10.384Z",
+  "source": "google-scholar",
   "history": [
     {
       "date": "2026-09-12",
