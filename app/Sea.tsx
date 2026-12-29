@@ -46,11 +46,6 @@ export function SeaFooter({ children, krishna = false }: { children: ReactNode; 
       <div className="sea-surface" aria-hidden="true">
         <SeaCanvas kind="waves" />
       </div>
-      {krishna && (
-        <div className="lotus-stem" aria-hidden="true">
-          <SeaCanvas kind="stem" />
-        </div>
-      )}
       {children}
       <div className="sea-scene" aria-hidden="true">
         <SeaCanvas kind="footer" />

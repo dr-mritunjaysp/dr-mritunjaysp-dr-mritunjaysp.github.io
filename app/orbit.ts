@@ -5,7 +5,7 @@
  */
 type Frame = (context: CanvasRenderingContext2D, width: number, height: number, clock: number) => void;
 
-export function animate(canvas: HTMLCanvasElement, frame: Frame) {
+function animate(canvas: HTMLCanvasElement, frame: Frame) {
   const context = canvas.getContext("2d");
   if (!context) return () => {};
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -71,7 +71,7 @@ function turn([x, y, z]: readonly [number, number, number], around: number, tilt
   return [x1, y * Math.cos(tilt) - z1 * Math.sin(tilt), y * Math.sin(tilt) + z1 * Math.cos(tilt)] as const;
 }
 
-export function spark(context: CanvasRenderingContext2D, x: number, y: number, size: number, color: string, strength: number) {
+function spark(context: CanvasRenderingContext2D, x: number, y: number, size: number, color: string, strength: number) {
   const light = context.createRadialGradient(x, y, 0, x, y, size);
   light.addColorStop(0, `rgba(255,255,255,${strength})`);
   light.addColorStop(0.25, `rgba(${color},${strength * 0.75})`);
