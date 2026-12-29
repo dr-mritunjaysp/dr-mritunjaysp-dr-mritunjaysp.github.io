@@ -37,12 +37,31 @@
 }
 
 :root:root .nav-pill small {
-  display: grid;
+  display: block;
   margin-top: 2px;
   font-size: 0.84rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.22;
+}
+
+/* The university stands beside the post; where the header is narrow it moves to the next line. */
+:root:root .nav-pill small i {
+  font-style: normal;
+}
+
+:root:root .nav-pill small .on-narrow {
+  display: none;
+}
+
+@media (max-width: 435px), (min-width: 901px) and (max-width: 1015px) {
+  :root:root .nav-pill small .on-narrow {
+    display: revert;
+  }
+
+  :root:root .nav-pill small .on-wide {
+    display: none;
+  }
 }
 
 /* ---------- Four numbers under the name ---------- */
