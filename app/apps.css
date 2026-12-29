@@ -1,0 +1,244 @@
+/* The app pages in the same night-sea look as the rest of the site.
+   Only their appearance is set here, never how they work. */
+
+/* Dark tools stand in front of the sea */
+:root:root .site-main:has(.vision-pen-page, .pc-page, .msp-stage-page) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 104px max(16px, calc(50vw - 710px)) 56px;
+  background: var(--sea) url("/media/sea/deep.webp") 72% 0 / cover;
+}
+
+:root:root .site-main:has(.finger-counter-page) {
+  background: var(--sea);
+}
+
+:root:root .finger-counter-frame-shell {
+  border: 0;
+}
+
+:root:root .msp-stage-page {
+  background: none;
+}
+
+:root:root :is(.vision-pen-frame-shell, .pc-shell) {
+  border: 1px solid rgba(170, 220, 255, 0.24);
+  border-radius: 22px;
+  box-shadow: 0 30px 80px rgba(0, 8, 24, 0.55), 0 0 70px rgba(60, 160, 255, 0.14);
+}
+
+:root:root .pc-shell {
+  background: rgba(4, 18, 40, 0.86);
+}
+
+/* Computer Vision heading */
+:root:root .site-main:has(.filter-verse-shell) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+:root:root .filter-verse-header {
+  min-height: 0;
+  padding: 132px max(20px, calc(50vw - 560px)) 48px;
+  border: 0;
+  background: var(--sea) url("/media/sea/deep.webp") 72% 50% / cover;
+  backdrop-filter: none;
+  color: var(--sea-text);
+}
+
+:root:root .filter-verse-brand strong {
+  font-size: clamp(2.3rem, 6vw, 3.9rem);
+  letter-spacing: -0.03em;
+}
+
+:root:root .filter-verse-brand small {
+  color: var(--sea-muted);
+  font-size: 1.1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:root:root .filter-verse-brand > span:last-child {
+  gap: 10px;
+}
+
+:root:root .filter-verse-layout {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* Course page heading */
+:root:root .site-main:has(.course-detail-page) {
+  --page: min(1120px, 100vw - 40px);
+  width: var(--page);
+  padding-top: 0;
+}
+
+:root:root .course-detail-page {
+  position: relative;
+  padding-top: 0;
+}
+
+:root:root .course-page-back {
+  position: absolute;
+  z-index: 1;
+  top: 100px;
+  left: 0;
+  margin: 0;
+  color: var(--sea-light);
+}
+
+:root:root .course-detail-hero {
+  justify-self: stretch;
+  width: auto;
+  max-width: none;
+  margin: 0 calc(50% - 50vw) 40px;
+  height: auto;
+  align-items: center;
+  gap: 12px;
+  padding: 148px calc(50vw - var(--page) / 2) 54px;
+  border: 0;
+  border-radius: 0;
+  background: var(--sea) url("/media/sea/deep.webp") 72% 50% / cover;
+  box-shadow: none;
+  color: var(--sea-text);
+}
+
+:root:root .course-detail-hero > img {
+  height: clamp(190px, 22vw, 280px);
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 8, 24, 0.5);
+}
+
+:root:root .course-detail-hero h1 {
+  color: var(--sea-text);
+}
+
+:root:root .course-detail-hero > div > p:not(.eyebrow) {
+  color: var(--sea-muted);
+}
+
+:root:root .course-detail-hero :is(.eyebrow, .course-year) {
+  color: var(--sea-light);
+}
+
+:root:root .course-detail-hero .topic-row span {
+  border-color: rgba(215, 240, 255, 0.3);
+  background: rgba(150, 200, 240, 0.14);
+  color: var(--sea-text);
+}
+
+/* Flip Clock */
+:root:root .site-main:has(.fc-page) {
+  padding: 0;
+}
+
+:root:root .fc-page::before {
+  background-image: radial-gradient(ellipse 50rem 36rem at 8% 40%, rgba(80, 170, 245, 0.16), transparent 72%),
+    radial-gradient(ellipse 50rem 40rem at 92% 75%, rgba(60, 200, 235, 0.13), transparent 74%);
+  animation: none !important;
+}
+
+:root:root .fc-hero {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-right: max(24px, calc(50vw - 600px));
+  padding-left: max(24px, calc(50vw - 600px));
+  background: linear-gradient(90deg, rgba(4, 20, 43, 0.85), rgba(4, 20, 43, 0.35) 60%, transparent), url("/media/sea/deep.webp") 72% 50% / cover, var(--sea);
+}
+
+:root:root .fc-hero :is(h1, .fc-app-brand strong, .fc-author-credit strong) {
+  color: var(--sea-text);
+}
+
+:root:root .fc-hero h1 em {
+  color: var(--sea-light);
+}
+
+:root:root .fc-hero :is(.fc-hero-copy > p, .fc-app-brand small, .fc-requirements, .fc-author-credit, .fc-eyebrow, .fc-scroll-cue) {
+  color: var(--sea-muted) !important;
+}
+
+:root:root .fc-hero .fc-scroll-cue span {
+  border-color: rgba(200, 230, 255, 0.4);
+}
+
+:root:root .fc-page em {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: 700;
+}
+
+:root:root .fc-theme-toggle {
+  top: 92px;
+}
+
+:root:root .fc-page--light .fc-screenshots {
+  border-color: rgba(31, 41, 55, 0.1);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* Sorting and games: one calm card style */
+@media (max-width: 640px) {
+  :root:root :is(.sorting-workbench, .sorting-page, .sorting-visualizer) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :root:root :is(.sorting-workbench, .sorting-control-panel, .control-card-section) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  :root:root .control-dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+:root:root .control-card-section[class*="gradient-border"],
+:root:root .game-card:nth-child(n) {
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  box-shadow: 0 8px 26px rgba(10, 50, 100, 0.07);
+}
+
+:root:root .control-card-section[class*="gradient-border"] {
+  background-image: none;
+}
+
+:root:root :is(.cyan-badge, .emerald-badge, .pink-badge, .amber-badge) {
+  background: color-mix(in srgb, var(--accent) 13%, transparent) !important;
+  color: var(--accent) !important;
+}
+
+:root:root .control-card-title svg {
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  :root:root .course-detail-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :root:root .site-main:has(.vision-pen-page, .pc-page, .msp-stage-page) {
+    padding: 80px 12px 40px;
+  }
+
+  :root:root .fc-theme-toggle {
+    top: 72px;
+  }
+
+  :root:root .fc-hero {
+    padding-top: 128px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root:root .sorting-telemetry {
+    flex-wrap: wrap;
+  }
+}

@@ -12,12 +12,18 @@
   display: block;
   width: 100%;
   height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.sea-canvas[data-ready] {
+  opacity: 1;
 }
 
 .site-footer {
   position: relative;
   width: 100%;
-  margin-top: 96px;
+  margin-top: 64px;
   overflow: hidden;
   background: var(--sea);
   color: var(--sea-text);
@@ -25,7 +31,7 @@
 
 .sea-scene {
   position: relative;
-  height: clamp(420px, 40vw, 660px);
+  height: clamp(240px, 21vw, 330px);
   overflow: hidden;
 }
 
@@ -34,7 +40,7 @@
   top: -1px;
   left: 0;
   width: 100%;
-  height: clamp(46px, 6vw, 84px);
+  height: clamp(30px, 3.4vw, 52px);
   fill: var(--bg);
 }
 
@@ -74,11 +80,23 @@
 
 .sea-credit {
   position: relative;
-  padding: 10px 20px 26px;
+  padding: 4px 20px 14px;
   color: var(--sea-muted);
   font-size: 1rem;
   line-height: 1.5;
   text-align: center;
+}
+
+.sea-credit > p {
+  display: inline;
+}
+
+.sea-credit details {
+  display: inline;
+}
+
+.sea-credit details[open] {
+  display: block;
 }
 
 .sea-credit p {

@@ -756,7 +756,7 @@ export function MSPLiveFrameCanvas() {
       {cameraActive && (
         <div className={`msp-pro-floating-hint ${handDetected ? "hidden" : ""}`}>
           <div className="hint-pill">
-            <Sparkles size={16} color="#10b981" className="hint-icon" />
+            <Sparkles size={16} color="#49aaef" className="hint-icon" />
             <span>Hold up both hands to frame the scene</span>
           </div>
         </div>
@@ -768,7 +768,7 @@ export function MSPLiveFrameCanvas() {
           <div className="pro-starter-card">
             <div className="starter-glow-halo" />
             <div className="starter-icon-ring">
-              <Camera size={40} color="#10b981" />
+              <Camera size={40} color="#49aaef" />
             </div>
             <h1 className="pro-hero-title">MSP Live Frame AI</h1>
             <p className="pro-hero-sub">
@@ -818,7 +818,7 @@ export function MSPLiveFrameCanvas() {
         <div className="msp-modal-backdrop" onClick={() => setShowKeyPanel(false)}>
           <div className="msp-modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="msp-modal-header">
-              <h3><Key size={18} color="#10b981" /> Decart Lucy 2.5 Realtime AI Key</h3>
+              <h3><Key size={18} color="#49aaef" /> Decart Lucy 2.5 Realtime AI Key</h3>
               <button className="close-btn" onClick={() => setShowKeyPanel(false)}><X size={18} /></button>
             </div>
             <div className="msp-modal-body">
@@ -900,13 +900,13 @@ export function MSPLiveFrameCanvas() {
         <div className="msp-modal-backdrop" onClick={() => setShowHelpModal(false)}>
           <div className="msp-modal-card help-modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="msp-modal-header">
-              <h3><HelpCircle size={18} color="#10b981" /> How MSP Live Frame Works & API Key Guide</h3>
+              <h3><HelpCircle size={18} color="#49aaef" /> How MSP Live Frame Works & API Key Guide</h3>
               <button className="close-btn" onClick={() => setShowHelpModal(false)}><X size={18} /></button>
             </div>
             <div className="msp-modal-body" style={{ maxHeight: "70vh", overflowY: "auto" }}>
               {/* Section 1: How It Works */}
               <div style={{ marginBottom: "24px" }}>
-                <h4 style={{ color: "#10b981", fontSize: "0.92rem", fontWeight: 800, marginBottom: "12px", display: "flex", alignItems: "center", gap: "8px" }}>
+                <h4 style={{ color: "#49aaef", fontSize: "0.92rem", fontWeight: 800, marginBottom: "12px", display: "flex", alignItems: "center", gap: "8px" }}>
                   <Cpu size={16} /> How It Operates
                 </h4>
                 <div className="help-step-list">
@@ -978,7 +978,7 @@ export function MSPLiveFrameCanvas() {
                     <div>
                       <strong style={{ color: "#f8fafc" }}>Generate API Secret Key</strong>
                       <p style={{ margin: "2px 0 0", fontSize: "0.82rem", color: "#94a3b8", lineHeight: "1.5" }}>
-                        Go to the <strong>API Keys</strong> section in your dashboard and click <strong>Create New Secret Key</strong>. Copy your key starting with <code style={{ color: "#34d399", background: "rgba(16, 185, 129, 0.15)", padding: "1px 6px", borderRadius: "4px" }}>decart_sec_...</code>.
+                        Go to the <strong>API Keys</strong> section in your dashboard and click <strong>Create New Secret Key</strong>. Copy your key starting with <code style={{ color: "#8cc1e6", background: "rgba(73, 170, 239, 0.15)", padding: "1px 6px", borderRadius: "4px" }}>decart_sec_...</code>.
                       </p>
                     </div>
                   </div>
@@ -987,7 +987,7 @@ export function MSPLiveFrameCanvas() {
                     <div>
                       <strong style={{ color: "#f8fafc" }}>Enter Key & Connect</strong>
                       <p style={{ margin: "2px 0 0", fontSize: "0.82rem", color: "#94a3b8", lineHeight: "1.5" }}>
-                        Click the 🔑 Key button in the top right (or press <kbd style={{ background: "rgba(255,255,255,0.1)", padding: "1px 6px", borderRadius: "4px", color: "#10b981" }}>K</kbd>) and paste your key to activate 30fps Realtime AI streaming!
+                        Click the 🔑 Key button in the top right (or press <kbd style={{ background: "rgba(255,255,255,0.1)", padding: "1px 6px", borderRadius: "4px", color: "#49aaef" }}>K</kbd>) and paste your key to activate 30fps Realtime AI streaming!
                       </p>
                     </div>
                   </div>
@@ -996,7 +996,7 @@ export function MSPLiveFrameCanvas() {
 
               {/* Section 3: AI Connection Status Guide */}
               <div style={{ marginTop: "24px" }}>
-                <h4 style={{ color: "#a855f7", fontSize: "0.92rem", fontWeight: 800, marginBottom: "12px", display: "flex", alignItems: "center", gap: "8px" }}>
+                <h4 style={{ color: "#0b7ef1", fontSize: "0.92rem", fontWeight: 800, marginBottom: "12px", display: "flex", alignItems: "center", gap: "8px" }}>
                   <Zap size={16} /> Connection Status Badges & Diagnostics
                 </h4>
                 <div className="help-step-list">

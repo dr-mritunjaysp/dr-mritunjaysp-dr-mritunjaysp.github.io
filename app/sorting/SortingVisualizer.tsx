@@ -345,7 +345,7 @@ export function SortingVisualizer() {
             <div className="control-card-section gradient-border-cyan">
               <div className="control-card-header">
                 <span className="control-card-badge cyan-badge">Step 1</span>
-                <span className="control-card-title"><BookOpen size={15} color="#06b6d4" /> Algorithm & View</span>
+                <span className="control-card-title"><BookOpen size={15} /> Algorithm & View</span>
               </div>
               <div className="control-inputs-stack">
                 <div className="sorting-select-group">
@@ -404,7 +404,7 @@ export function SortingVisualizer() {
               <div className="control-card-header">
                 <div style={{ display: "flex", alignItems: "center", gap: "6px", overflow: "hidden" }}>
                   <span className="control-card-badge emerald-badge">Step 2</span>
-                  <span className="control-card-title"><FileSpreadsheet size={15} color="#10b981" /> Manual Data</span>
+                  <span className="control-card-title"><FileSpreadsheet size={15} /> Manual Data</span>
                 </div>
                 <button className="subdomain-copy-btn" style={{ color: "#ef4444" }} onClick={handleClearAllElements} title="Clear All">
                   <Trash2 size={12} /> Clear
@@ -479,7 +479,7 @@ export function SortingVisualizer() {
             <div className="control-card-section gradient-border-pink">
               <div className="control-card-header">
                 <span className="control-card-badge pink-badge">Step 3</span>
-                <span className="control-card-title"><Palette size={15} color="#ec4899" /> Color Palette & Styling</span>
+                <span className="control-card-title"><Palette size={15} /> Color Palette & Styling</span>
               </div>
               <div className="control-inputs-stack">
                 <div className="theme-pills-wrap">
@@ -540,7 +540,7 @@ export function SortingVisualizer() {
             <div className="control-card-section gradient-border-amber highlight-card">
               <div className="control-card-header">
                 <span className="control-card-badge amber-badge">Step 4</span>
-                <span className="control-card-title"><Gauge size={15} color="#f59e0b" /> Execution & Speed</span>
+                <span className="control-card-title"><Gauge size={15} /> Execution & Speed</span>
               </div>
               <div className="control-inputs-stack">
                 <div className="sorting-slider-group">

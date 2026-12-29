@@ -161,6 +161,19 @@ function comparableSnapshot(snapshot) {
   });
 }
 
+/** Keeps one citation reading per day, which the growth graph on the site draws. */
+export function withHistory(snapshot, previous) {
+  const date = snapshot.fetched_at.slice(0, 10);
+  const earlier = (previous?.history ?? []).filter((reading) => reading.date !== date);
+  return {
+    ...snapshot,
+    history: [
+      ...earlier,
+      { date, citations: snapshot.total_citations, h_index: snapshot.h_index },
+    ],
+  };
+}
+
 export async function writeSnapshotIfChanged(snapshot, outputPath = DEFAULT_OUTPUT) {
   let previous = null;
   try {
@@ -174,7 +187,7 @@ export async function writeSnapshotIfChanged(snapshot, outputPath = DEFAULT_OUTP
   }
 
   await mkdir(path.dirname(outputPath), { recursive: true });
-  await writeFile(outputPath, `${JSON.stringify(snapshot, null, 2)}\n`, "utf8");
+  await writeFile(outputPath, `${JSON.stringify(withHistory(snapshot, previous), null, 2)}\n`, "utf8");
   return true;
 }
 

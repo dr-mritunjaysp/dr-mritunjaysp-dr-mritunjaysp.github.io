@@ -76,3 +76,23 @@ test("runs the Scholar updater hourly and serves the shared live snapshot", asyn
   assert.equal(snapshot.i10_index, 17);
   assert.ok(snapshot.papers.length >= 21);
 });
+
+test("keeps one citation reading per day for the growth graph", async () => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), "scholar-sync-"));
+  const output = path.join(directory, "google-scholar.json");
+  const first = parseGoogleScholarProfileHtml(profileHtml, "2026-09-12T00:00:00.000Z");
+  const total = first.total_citations;
+
+  await writeSnapshotIfChanged(first, output);
+  await writeSnapshotIfChanged({ ...first, total_citations: total + 1, fetched_at: "2026-09-12T05:00:00.000Z" }, output);
+  await writeSnapshotIfChanged({ ...first, total_citations: total + 2, fetched_at: "2026-09-13T05:00:00.000Z" }, output);
+
+  const { history } = JSON.parse(await readFile(output, "utf8"));
+  assert.deepEqual(
+    history.map(({ date, citations }) => [date, citations]),
+    [
+      ["2026-09-12", total + 1],
+      ["2026-09-13", total + 2],
+    ],
+  );
+});

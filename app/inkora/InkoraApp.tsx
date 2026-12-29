@@ -142,7 +142,7 @@ export function InkoraApp() {
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "12px", flexWrap: "wrap", gap: "10px" }}>
             <div>
               <h2 style={{ fontSize: "1.1rem", fontWeight: 800, margin: 0, display: "flex", alignItems: "center", gap: "8px" }}>
-                <Layers size={18} color="#10b981" /> Interactive Live Web Ink Surface
+                <Layers size={18} color="#49aaef" /> Interactive Live Web Ink Surface
               </h2>
               <p style={{ fontSize: "0.82rem", color: "var(--muted)", margin: "4px 0 0 0" }}>
                 Draw with smooth Catmull-Rom splines, test highlighters, laser pointer, shapes, and export PNG directly in browser.
@@ -178,13 +178,13 @@ export function InkoraApp() {
         {/* Product Highlights Trust Strip */}
         <div className="trust-strip-box" style={{ marginTop: "8px" }}>
           <div className="trust-item">
-            <Check size={15} color="#10b981" /> <span>Transparent Multi-Monitor Overlay</span>
+            <Check size={15} color="#49aaef" /> <span>Transparent Multi-Monitor Overlay</span>
           </div>
           <div className="trust-item">
-            <Check size={15} color="#10b981" /> <span>Catmull-Rom Spline Anti-Jitter</span>
+            <Check size={15} color="#49aaef" /> <span>Catmull-Rom Spline Anti-Jitter</span>
           </div>
           <div className="trust-item">
-            <Check size={15} color="#10b981" /> <span>16+ Global System Hotkeys</span>
+            <Check size={15} color="#49aaef" /> <span>16+ Global System Hotkeys</span>
           </div>
         </div>
 
@@ -197,7 +197,7 @@ export function InkoraApp() {
                 <div>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "8px" }}>
                     <span className="project-badge-tag">{feat.badge}</span>
-                    <Icon size={18} color="#10b981" />
+                    <Icon size={18} color="#49aaef" />
                   </div>
                   <h3 style={{ fontSize: "1.05rem", fontWeight: 800, margin: "0 0 6px 0" }}>{feat.title}</h3>
                   <p style={{ fontSize: "0.84rem", color: "var(--muted)", margin: 0, lineHeight: 1.5 }}>{feat.copy}</p>
@@ -210,7 +210,7 @@ export function InkoraApp() {
         {/* Workflow & Desktop App Showcase Section */}
         <div className="algo-info-card" style={{ marginTop: "8px", padding: "14px" }}>
           <div style={{ marginBottom: "16px" }}>
-            <span className="section-kicker" style={{ color: "#10b981", fontSize: "0.74rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+            <span className="section-kicker" style={{ color: "#49aaef", fontSize: "0.74rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.05em" }}>
               Native Windows 10/11 Architecture
             </span>
             <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginTop: "4px" }}>
@@ -221,7 +221,7 @@ export function InkoraApp() {
           <div className="algo-info-grid" style={{ gap: "10px" }}>
             {workflowSteps.map((step) => (
               <div className="algo-stat-box" key={step.number} style={{ textAlign: "left", padding: "14px" }}>
-                <span className="algo-stat-label" style={{ color: "#10b981", fontSize: "0.9rem", fontWeight: 900 }}>
+                <span className="algo-stat-label" style={{ color: "#49aaef", fontSize: "0.9rem", fontWeight: 900 }}>
                   Step {step.number}
                 </span>
                 <h4 style={{ fontSize: "0.92rem", fontWeight: 800, margin: "4px 0 6px 0" }}>{step.title}</h4>
@@ -276,7 +276,7 @@ export function InkoraApp() {
           <div className="shortcuts-card-inner" style={{ maxWidth: "420px" }}>
             <div className="shortcuts-header">
               <h3>
-                {authMode === "login" ? <LogIn size={16} color="#10b981" /> : <UserPlus size={16} color="#10b981" />}
+                {authMode === "login" ? <LogIn size={16} color="#49aaef" /> : <UserPlus size={16} color="#49aaef" />}
                 {authMode === "login" ? " Sign In to Inkora Account" : " Create Free Inkora Account"}
               </h3>
               <button onClick={() => setShowAuthModal(false)} className="btn-close-modal">
@@ -285,7 +285,7 @@ export function InkoraApp() {
             </div>
 
             {authSuccess ? (
-              <div style={{ padding: "20px", textAlign: "center", color: "#10b981", fontWeight: 750 }}>
+              <div style={{ padding: "20px", textAlign: "center", color: "#49aaef", fontWeight: 750 }}>
                 <Check size={32} style={{ margin: "0 auto 10px auto", display: "block" }} />
                 Successfully authenticated! Welcome to Inkora.
               </div>

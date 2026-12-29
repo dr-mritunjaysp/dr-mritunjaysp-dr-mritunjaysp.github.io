@@ -3,9 +3,9 @@
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #edf7ff;
   background: #07111f;
-  --accent: #48dbe8;
-  --accent-strong: #76eff7;
-  --accent-secondary: #8b7cf6;
+  --accent: #90d1f1;
+  --accent-strong: #b5e4fb;
+  --accent-secondary: #2e8ff1;
   --surface: rgba(10, 25, 42, 0.78);
   --surface-strong: rgba(8, 19, 34, 0.94);
   --line: rgba(155, 207, 231, 0.16);
@@ -42,11 +42,11 @@ button { -webkit-tap-highlight-color: transparent; }
   place-items: center;
   background:
     radial-gradient(circle at 50% 44%, rgba(33, 157, 185, 0.13), transparent 31%),
-    radial-gradient(circle at 8% 16%, rgba(91, 75, 190, 0.14), transparent 29%),
-    radial-gradient(circle at 92% 84%, rgba(26, 158, 137, 0.08), transparent 27%),
+    radial-gradient(circle at 8% 16%, rgba(51, 96, 141, 0.14), transparent 29%),
+    radial-gradient(circle at 92% 84%, rgba(34, 150, 207, 0.08), transparent 27%),
     linear-gradient(145deg, #07111f 0%, #081523 48%, #06101d 100%);
   --result-start: var(--accent-strong);
-  --result-end: #9b8cf8;
+  --result-end: #499ef4;
 }
 
 .counter-stage::before,
@@ -64,19 +64,19 @@ button { -webkit-tap-highlight-color: transparent; }
 .counter-stage::before {
   left: -22%;
   top: -30%;
-  background: rgba(90, 79, 220, 0.09);
+  background: rgba(34, 102, 171, 0.09);
 }
 
 .counter-stage::after {
   right: -23%;
   bottom: -35%;
-  background: rgba(39, 205, 190, 0.08);
+  background: rgba(120, 193, 229, 0.08);
 }
 
 .counter-stage[data-count="1"],
 .counter-stage[data-count="2"],
 .counter-stage[data-count="3"] {
-  --result-start: #63eef3;
+  --result-start: #b1e1f9;
   --result-end: #56a8ff;
 }
 
@@ -85,13 +85,13 @@ button { -webkit-tap-highlight-color: transparent; }
 .counter-stage[data-count="6"],
 .counter-stage[data-count="7"] {
   --result-start: #78e6ff;
-  --result-end: #9a7df7;
+  --result-end: #3594f3;
 }
 
 .counter-stage[data-count="8"],
 .counter-stage[data-count="9"],
 .counter-stage[data-count="10"] {
-  --result-start: #8cf5db;
+  --result-start: #c3e7fa;
   --result-end: #ff9d8d;
 }
 
@@ -112,7 +112,7 @@ button { -webkit-tap-highlight-color: transparent; }
   z-index: -1;
   inset: -25%;
   opacity: 0;
-  background: radial-gradient(circle, color-mix(in srgb, var(--result-start) 23%, transparent) 0%, rgba(111, 94, 230, 0.1) 29%, transparent 57%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--result-start) 23%, transparent) 0%, rgba(31, 116, 201, 0.1) 29%, transparent 57%);
   pointer-events: none;
 }
 
@@ -157,10 +157,10 @@ button { -webkit-tap-highlight-color: transparent; }
   height: 44px;
   flex: 0 0 44px;
   place-items: center;
-  border: 1px solid rgba(92, 223, 235, 0.34);
+  border: 1px solid rgba(154, 213, 243, 0.34);
   border-radius: 15px;
-  color: #92f4f7;
-  background: linear-gradient(145deg, rgba(29, 80, 99, 0.72), rgba(38, 40, 85, 0.66));
+  color: #c6e9fb;
+  background: linear-gradient(145deg, rgba(29, 80, 99, 0.72), rgba(29, 46, 64, 0.66));
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.07), 0 10px 28px rgba(0, 0, 0, 0.25);
   font: 800 0.69rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: 0.08em;
@@ -190,8 +190,8 @@ button { -webkit-tap-highlight-color: transparent; }
   box-shadow: 0 0 0 4px rgba(101, 121, 138, 0.1);
 }
 
-.camera-status.is-live { color: #c8f8e8; border-color: rgba(72, 222, 167, 0.23); }
-.camera-status.is-live i { background: #52e3ae; box-shadow: 0 0 0 4px rgba(82, 227, 174, 0.1), 0 0 14px rgba(82, 227, 174, 0.6); }
+.camera-status.is-live { color: #ddf1fb; border-color: rgba(146, 206, 235, 0.23); }
+.camera-status.is-live i { background: #9ad3ef; box-shadow: 0 0 0 4px rgba(154, 211, 239, 0.1), 0 0 14px rgba(154, 211, 239, 0.6); }
 
 .ghost-button {
   min-height: 42px;
@@ -207,7 +207,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .ghost-button:hover {
-  border-color: rgba(90, 222, 234, 0.4);
+  border-color: rgba(152, 212, 242, 0.4);
   color: #f1fdff;
   background: rgba(18, 40, 59, 0.86);
   transform: translateY(-1px);
@@ -233,7 +233,7 @@ button { -webkit-tap-highlight-color: transparent; }
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(120deg, rgba(96, 229, 239, 0.055), transparent 35%, rgba(133, 111, 238, 0.055));
+  background: linear-gradient(120deg, rgba(163, 218, 246, 0.055), transparent 35%, rgba(35, 132, 229, 0.055));
   pointer-events: none;
 }
 
@@ -244,9 +244,9 @@ button { -webkit-tap-highlight-color: transparent; }
   height: 72px;
   margin: 0 auto 22px;
   place-items: center;
-  border: 1px solid rgba(91, 223, 234, 0.27);
+  border: 1px solid rgba(154, 213, 242, 0.27);
   border-radius: 23px;
-  background: linear-gradient(145deg, rgba(33, 98, 117, 0.58), rgba(60, 48, 112, 0.44));
+  background: linear-gradient(145deg, rgba(33, 98, 117, 0.58), rgba(36, 60, 84, 0.44));
   box-shadow: 0 17px 45px rgba(0, 0, 0, 0.25), inset 0 1px rgba(255, 255, 255, 0.08);
   font-size: 1.9rem;
 }
@@ -254,7 +254,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .eyebrow {
   position: relative;
   margin: 0 0 10px;
-  color: #72e7ec;
+  color: #acdcf4;
   font-size: 0.69rem;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -288,17 +288,17 @@ button { -webkit-tap-highlight-color: transparent; }
   justify-content: space-between;
   gap: 20px;
   padding: 0 17px 0 22px;
-  border: 1px solid rgba(127, 247, 236, 0.42);
+  border: 1px solid rgba(196, 233, 251, 0.42);
   border-radius: 16px;
   color: #04202a;
-  background: linear-gradient(135deg, #64e7ed, #8cefd1);
-  box-shadow: 0 16px 38px rgba(48, 194, 199, 0.18), inset 0 1px rgba(255, 255, 255, 0.42);
+  background: linear-gradient(135deg, #a8dbf5, #bbe2f6);
+  box-shadow: 0 16px 38px rgba(113, 185, 221, 0.18), inset 0 1px rgba(255, 255, 255, 0.42);
   font-weight: 850;
   cursor: pointer;
   transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
 }
 
-.start-button:hover { filter: saturate(112%); transform: translateY(-2px); box-shadow: 0 20px 44px rgba(48, 194, 199, 0.25); }
+.start-button:hover { filter: saturate(112%); transform: translateY(-2px); box-shadow: 0 20px 44px rgba(113, 185, 221, 0.25); }
 .start-button:disabled { opacity: 0.65; cursor: wait; transform: none; }
 .start-button i { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 9px; background: rgba(5, 39, 47, 0.1); font-size: 1rem; font-style: normal; }
 .camera-gate > small { position: relative; display: block; margin-top: 18px; color: #7890a5; font-size: 0.72rem; line-height: 1.5; }
@@ -500,7 +500,7 @@ button { -webkit-tap-highlight-color: transparent; }
   width: clamp(155px, 15vw, 215px);
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border: 1px solid rgba(106, 220, 227, 0.24);
+  border: 1px solid rgba(158, 210, 237, 0.24);
   border-radius: 21px;
   background: #0a1a2a;
   box-shadow: 0 22px 58px rgba(0, 4, 13, 0.52), 0 0 0 5px rgba(8, 27, 43, 0.38);
@@ -516,14 +516,14 @@ button { -webkit-tap-highlight-color: transparent; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #e3f5f6;
+  color: #e9f3f8;
   font-size: 0.62rem;
   font-weight: 800;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
-.camera-preview > span i { width: 6px; height: 6px; border-radius: 50%; background: #54e3af; box-shadow: 0 0 10px rgba(84, 227, 175, 0.7); }
+.camera-preview > span i { width: 6px; height: 6px; border-radius: 50%; background: #9bd3ef; box-shadow: 0 0 10px rgba(155, 211, 239, 0.7); }
 
 .error-message {
   position: absolute;
@@ -556,7 +556,7 @@ button { -webkit-tap-highlight-color: transparent; }
   }
   50% {
     background-position: 100% 50%;
-    filter: drop-shadow(0 15px 34px rgba(35, 190, 207, 0.28)) drop-shadow(0 2px 26px rgba(255, 129, 55, 0.34));
+    filter: drop-shadow(0 15px 34px rgba(93, 183, 228, 0.28)) drop-shadow(0 2px 26px rgba(255, 129, 55, 0.34));
     transform: translateY(-3px) scaleX(var(--digit-width));
   }
 }
@@ -606,7 +606,7 @@ button { -webkit-tap-highlight-color: transparent; }
   .counter-stage {
     background:
       radial-gradient(circle at 50% 40%, rgba(34, 165, 187, 0.14), transparent 35%),
-      radial-gradient(circle at 0% 5%, rgba(99, 78, 196, 0.13), transparent 32%),
+      radial-gradient(circle at 0% 5%, rgba(50, 100, 150, 0.13), transparent 32%),
       linear-gradient(165deg, #071320, #07101d 70%);
   }
 

@@ -448,7 +448,7 @@ test("packages the responsive Vision Pen browser app", async () => {
   ]);
 
   assert.match(html, /VisionPen/);
-  assert.match(html, /\.\/static\/css\/style\.css\?v=20260826-tracking-age/);
+  assert.match(html, /\.\/static\/css\/style\.css\?v=20261229-ocean/);
   assert.match(html, /data-board="black"/);
   assert.match(html, /data-board="white"/);
   assert.match(html, /\.\/static\/js\/app\.js/);

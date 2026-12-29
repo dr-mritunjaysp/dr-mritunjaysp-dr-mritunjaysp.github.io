@@ -4,6 +4,8 @@ import { Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./redesign.css";
 import "./sea.css";
+import "./charts.css";
+import "./apps.css";
 import { sitePublicPath } from "./site-public-path";
 
 const geistMono = Geist_Mono({

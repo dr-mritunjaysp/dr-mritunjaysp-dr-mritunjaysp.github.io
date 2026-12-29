@@ -4,12 +4,12 @@
     --bg-surface: rgba(18, 22, 36, 0.75);
     --bg-surface-hover: rgba(28, 34, 54, 0.85);
     --border-color: rgba(255, 255, 255, 0.12);
-    --border-glow: rgba(0, 243, 255, 0.3);
+    --border-glow: rgba(171, 227, 255, 0.3);
     
-    --primary-neon: #00f3ff;
-    --primary-glow: rgba(0, 243, 255, 0.4);
-    --secondary-neon: #b026ff;
-    --accent-success: #39ff14;
+    --primary-neon: #abe3ff;
+    --primary-glow: rgba(171, 227, 255, 0.4);
+    --secondary-neon: #0072e3;
+    --accent-success: #aee4ff;
     --accent-danger: #ff0055;
     --yolo-color: #ffaa00;
     
@@ -53,7 +53,7 @@ body {
     height: 100vh;
     height: 100dvh;
     width: 100vw;
-    background: radial-gradient(circle at 50% 0%, rgba(0, 243, 255, 0.08) 0%, rgba(10, 12, 20, 1) 70%);
+    background: radial-gradient(circle at 50% 0%, rgba(171, 227, 255, 0.08) 0%, rgba(10, 12, 20, 1) 70%);
 }
 
 /* HEADER STYLING */
@@ -167,10 +167,10 @@ body {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--primary-neon);
-    background: rgba(0, 243, 255, 0.08);
+    background: rgba(171, 227, 255, 0.08);
     padding: 4px 10px;
     border-radius: var(--radius-sm);
-    border: 1px solid rgba(0, 243, 255, 0.2);
+    border: 1px solid rgba(171, 227, 255, 0.2);
 }
 
 .header-actions {
@@ -276,7 +276,7 @@ button:disabled {
     overflow: hidden;
     background:
         linear-gradient(rgba(5, 8, 15, 0.78), rgba(5, 8, 15, 0.94)),
-        radial-gradient(circle at 50% 30%, rgba(0, 243, 255, 0.16), transparent 42%);
+        radial-gradient(circle at 50% 30%, rgba(171, 227, 255, 0.16), transparent 42%);
     transition: opacity 220ms ease, visibility 220ms ease;
 }
 
@@ -291,8 +291,8 @@ button:disabled {
     width: min(68vw, 680px);
     aspect-ratio: 1;
     border-radius: 50%;
-    border: 1px solid rgba(0, 243, 255, 0.12);
-    box-shadow: 0 0 90px rgba(0, 243, 255, 0.12), inset 0 0 90px rgba(176, 38, 255, 0.08);
+    border: 1px solid rgba(171, 227, 255, 0.12);
+    box-shadow: 0 0 90px rgba(171, 227, 255, 0.12), inset 0 0 90px rgba(0, 114, 227, 0.08);
     animation: gate-float 6s ease-in-out infinite;
 }
 
@@ -321,8 +321,8 @@ button:disabled {
     border-radius: 24px;
     color: #061017;
     font-size: 1.9rem;
-    background: linear-gradient(135deg, var(--primary-neon), #62ffca);
-    box-shadow: 0 0 32px rgba(0, 243, 255, 0.34);
+    background: linear-gradient(135deg, var(--primary-neon), #c2ebff);
+    box-shadow: 0 0 32px rgba(171, 227, 255, 0.34);
 }
 
 .camera-gate[data-state="error"] .camera-preview-icon {
@@ -334,7 +334,7 @@ button:disabled {
 .preview-pulse {
     position: absolute;
     inset: -9px;
-    border: 1px solid rgba(0, 243, 255, 0.45);
+    border: 1px solid rgba(171, 227, 255, 0.45);
     border-radius: 30px;
     animation: preview-pulse 1.8s ease-out infinite;
 }
@@ -378,15 +378,15 @@ button:disabled {
     font-family: var(--font-heading);
     font-size: 0.96rem;
     font-weight: 700;
-    background: linear-gradient(135deg, var(--primary-neon), #66ffca);
-    box-shadow: 0 12px 30px rgba(0, 243, 255, 0.2);
+    background: linear-gradient(135deg, var(--primary-neon), #c3ebff);
+    box-shadow: 0 12px 30px rgba(171, 227, 255, 0.2);
     cursor: pointer;
     transition: var(--transition-fast);
 }
 
 .start-camera-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 16px 34px rgba(0, 243, 255, 0.3);
+    box-shadow: 0 16px 34px rgba(171, 227, 255, 0.3);
 }
 
 .camera-hint {
@@ -428,7 +428,7 @@ button:disabled {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: rgba(0, 243, 255, 0.15);
+    background: rgba(171, 227, 255, 0.15);
     color: var(--primary-neon);
     display: flex;
     align-items: center;
@@ -654,7 +654,7 @@ button:disabled {
 }
 
 .tool-btn.active {
-    background: rgba(0, 243, 255, 0.15);
+    background: rgba(171, 227, 255, 0.15);
     border-color: var(--primary-neon);
     color: var(--primary-neon);
     box-shadow: 0 0 12px var(--primary-glow);
@@ -689,13 +689,13 @@ button:disabled {
 .board-btn.active {
     color: var(--primary-neon);
     border-color: var(--primary-neon);
-    background: rgba(0, 243, 255, 0.12);
+    background: rgba(171, 227, 255, 0.12);
 }
 
 .board-btn[data-board="black"].active {
     color: #fff;
     border-color: #cbd5e1;
-    background: #101713;
+    background: #111619;
 }
 
 .board-btn[data-board="white"].active {
@@ -1048,7 +1048,7 @@ input[type="range"]::-webkit-slider-thumb:hover {
     animation: toast-in 180ms ease-out;
 }
 
-.toast.success { border-color: rgba(57, 255, 20, 0.42); }
+.toast.success { border-color: rgba(174, 228, 255, 0.42); }
 .toast.error { border-color: rgba(255, 0, 85, 0.5); }
 
 @keyframes toast-in {

@@ -979,9 +979,9 @@ export function InkSurfaceCanvas() {
     <div className={`inkora-canvas-card ${isFullscreen ? "fullscreen-canvas" : ""}`}>
       {/* Attached Document Banner */}
       {attachedDoc && (
-        <div style={{ padding: "8px 16px", background: "rgba(16, 185, 129, 0.1)", borderBottom: "1px solid var(--border)", display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "0.82rem" }}>
+        <div style={{ padding: "8px 16px", background: "rgba(73, 170, 239, 0.1)", borderBottom: "1px solid var(--border)", display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "0.82rem" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <FileText size={15} color="#10b981" />
+            <FileText size={15} color="#49aaef" />
             <span>Annotating Attached Document: <strong>{attachedDoc.name}</strong></span>
           </div>
           <button
@@ -1255,7 +1255,7 @@ export function InkSurfaceCanvas() {
         <div className="inkora-shortcuts-modal">
           <div className="shortcuts-card-inner">
             <div className="shortcuts-header">
-              <h3><Sparkles size={16} color="#10b981" /> Inkora Windows Desktop & Web Shortcuts</h3>
+              <h3><Sparkles size={16} color="#49aaef" /> Inkora Windows Desktop & Web Shortcuts</h3>
               <button onClick={() => setShowShortcuts(false)} className="btn-close-modal">
                 <X size={16} />
               </button>

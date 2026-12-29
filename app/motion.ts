@@ -17,7 +17,16 @@ const REVEAL_SELECTOR = [
   ".achievement-card",
   ".news-cards article",
   ".social-panel",
+  ".chart-card figcaption",
+  ".course-card",
+  ".project-feature-card",
+  ".daily-mantra-card",
+  ".travel-blog-grid .card",
 ].join(",");
+
+/** Cards that catch a soft light under the pointer. */
+const GLOW_SELECTOR =
+  ".chart-card,.update-card,.publication-card,.award-card,.achievement-card,.skill-card,.project-feature-card,.course-card,.game-card,.daily-mantra-card,.detail-grid article,.timeline article";
 
 const EASE_OUT = "cubic-bezier(.2,.8,.2,1)";
 
@@ -35,12 +44,84 @@ function countUp(element: HTMLElement) {
   requestAnimationFrame(frame);
 }
 
+/** One tooltip for every element with data-tip="value|label". */
+function startTooltips(): () => void {
+  const tip = document.createElement("div");
+  tip.className = "chart-tip";
+  tip.hidden = true;
+  const value = document.createElement("strong");
+  const label = document.createElement("span");
+  tip.append(value, label);
+  document.body.append(tip);
+  let current: Element | null = null;
+
+  const mark = (on: boolean) => {
+    current?.classList.toggle("is-active", on);
+    const node = current?.getAttribute("data-node");
+    const chart = current?.closest(".network-chart");
+    if (!chart || node == null) return;
+    chart.classList.toggle("has-active", on);
+    chart.querySelectorAll("line").forEach((line) => {
+      const joined = line.dataset.a === node || line.dataset.b === node;
+      line.classList.toggle("is-active", on && joined);
+      if (!joined) return;
+      const other = line.dataset.a === node ? line.dataset.b : line.dataset.a;
+      chart.querySelector(`[data-node="${other}"]`)?.classList.toggle("is-near", on);
+    });
+  };
+  const show = (event: Event) => {
+    const target = event.target instanceof Element ? event.target.closest("[data-tip]") : null;
+    if (target !== current) {
+      mark(false);
+      current = target;
+      mark(true);
+    }
+    tip.hidden = !target;
+    if (!target) return;
+    const [first, second] = (target.getAttribute("data-tip") ?? "").split("|");
+    value.textContent = first;
+    label.textContent = second;
+    const box = target.getBoundingClientRect();
+    const pointer = event instanceof PointerEvent;
+    const x = pointer ? event.clientX : box.left + box.width / 2;
+    const y = pointer ? event.clientY : box.top;
+    const half = tip.offsetWidth / 2 + 8;
+    tip.style.left = `${Math.min(window.innerWidth - half, Math.max(half, x))}px`;
+    tip.style.top = `${y - tip.offsetHeight > 24 ? y - tip.offsetHeight - 16 : y + 24}px`;
+  };
+  const glow = (event: PointerEvent) => {
+    const card = event.target instanceof Element ? event.target.closest<HTMLElement>(GLOW_SELECTOR) : null;
+    if (!card) return;
+    const box = card.getBoundingClientRect();
+    card.style.setProperty("--glow-x", `${event.clientX - box.left}px`);
+    card.style.setProperty("--glow-y", `${event.clientY - box.top}px`);
+  };
+  const hide = (event: KeyboardEvent) => {
+    if (event.key === "Escape") tip.hidden = true;
+  };
+  document.addEventListener("pointermove", show);
+  document.addEventListener("pointerdown", show);
+  document.addEventListener("focusin", show);
+  document.addEventListener("pointermove", glow, { passive: true });
+  document.addEventListener("keydown", hide);
+  return () => {
+    mark(false);
+    document.removeEventListener("pointermove", show);
+    document.removeEventListener("pointerdown", show);
+    document.removeEventListener("focusin", show);
+    document.removeEventListener("pointermove", glow);
+    document.removeEventListener("keydown", hide);
+    tip.remove();
+  };
+}
+
 export function startMotion(root: ParentNode): () => void {
+  const stopTooltips = startTooltips();
   if (
     !("IntersectionObserver" in window) ||
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
   ) {
-    return () => {};
+    return stopTooltips;
   }
 
   const observer = new IntersectionObserver(
@@ -58,6 +139,25 @@ export function startMotion(root: ParentNode): () => void {
             duration: 900,
             delay: order++ * 80,
             easing: EASE_OUT,
+            fill: "backwards",
+          });
+        } else if (element.hasAttribute("data-rise")) {
+          element.animate([{ transform: "scaleY(0)" }, { transform: "none" }], {
+            duration: 800,
+            delay: order++ * 45,
+            easing: EASE_OUT,
+            fill: "backwards",
+          });
+        } else if (element.hasAttribute("data-draw")) {
+          element.animate(
+            [{ clipPath: "inset(-10px 100% -10px 0)" }, { clipPath: "inset(-10px -10px -10px 0)" }],
+            { duration: 1600, easing: "cubic-bezier(.4,0,.2,1)", fill: "backwards" },
+          );
+        } else if (element.hasAttribute("data-pop")) {
+          element.animate([{ scale: 0, opacity: 0 }, { scale: 1, opacity: 1 }], {
+            duration: 600,
+            delay: order++ * 50,
+            easing: "cubic-bezier(.2,1.6,.4,1)",
             fill: "backwards",
           });
         } else if (element.hasAttribute("data-tilt")) {
@@ -88,7 +188,7 @@ export function startMotion(root: ParentNode): () => void {
   );
 
   root
-    .querySelectorAll("[data-count],[data-bar],[data-tilt]")
+    .querySelectorAll("[data-count],[data-bar],[data-tilt],[data-rise],[data-draw],[data-pop]")
     .forEach((element) => observer.observe(element));
   root.querySelectorAll(REVEAL_SELECTOR).forEach((element) => {
     // Anything already on screen has been seen, so it does not fade in again.
@@ -97,5 +197,8 @@ export function startMotion(root: ParentNode): () => void {
     }
   });
 
-  return () => observer.disconnect();
+  return () => {
+    observer.disconnect();
+    stopTooltips();
+  };
 }

@@ -47,6 +47,14 @@ import {
 import { FaLinkedinIn, FaEnvelope, FaFileLines } from "react-icons/fa6";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SeaCanvas, SeaFooter } from "./Sea";
+import {
+  CitationGrowth,
+  CitationsByYear,
+  CoauthorNetwork,
+  HIndexChart,
+  PapersPerYear,
+  QuartileChart,
+} from "./charts";
 import { startMotion } from "./motion";
 import scholarSnapshot from "../public/data/google-scholar.json";
 import { CoursePdfViewer } from "./CoursePdfViewer";
@@ -614,7 +622,8 @@ const cvSections = {
 
 /** Page openings with the night-sea background, where the glass header turns clear. */
 const SEA_HEADINGS =
-  ".home-hero, .page-intro, .teaching-hero, .cv-hero, .header-bar, .daily-mantra-hero, .coming-soon";
+  ".home-hero, .page-intro, .teaching-hero, .cv-hero, .header-bar, .daily-mantra-hero, .coming-soon, " +
+  ".course-detail-hero, .filter-verse-header, .fc-hero, .vision-pen-page, .finger-counter-page, .pc-page, .msp-stage-page";
 
 function Header({
   section,
@@ -1149,6 +1158,26 @@ function getCitationCount(title: string, liveMap: Record<string, number>, fallba
   return Math.max(fallback, saved);
 }
 
+function chartPapers(liveMap: Record<string, number>) {
+  return publications.map((publication) => ({
+    title: publication.title,
+    authors: publication.authors,
+    year: publication.year,
+    citations: getCitationCount(publication.title, liveMap, publication.citations),
+    quartile: getQuartileRank(publication.tags),
+  }));
+}
+
+/** Saved readings, plus today's count when the live number has moved on. */
+function citationReadings(liveTotal: number) {
+  const saved = scholarSnapshot.history;
+  const today = new Date().toISOString().slice(0, 10);
+  const last = saved[saved.length - 1];
+  return liveTotal > last.citations && today > last.date
+    ? [...saved, { date: today, citations: liveTotal }]
+    : saved;
+}
+
 const selectedPublications = [...publications]
   .sort((a, b) => b.year - a.year)
   .slice(0, 6);
@@ -1164,6 +1193,7 @@ function HomePage() {
     });
   }, []);
 
+  const papers = chartPapers(liveCitationsMap);
   const mostCited = publications
     .map((publication) => ({
       publication,
@@ -1339,6 +1369,16 @@ function HomePage() {
             The certificate uses ScholarlyIndex data up to December 31, 2025, so
             its figures differ from the Google Scholar numbers above.
           </p>
+        </div>
+      </section>
+
+      <section className="home-section" id="research-graphs">
+        <SectionTitle>Research in Numbers</SectionTitle>
+        <div className="chart-grid-layout">
+          <CitationGrowth readings={citationReadings(metrics.total_citations)} />
+          <PapersPerYear papers={papers} />
+          <CitationsByYear papers={papers} />
+          <CoauthorNetwork papers={papers} />
         </div>
       </section>
 
@@ -1528,6 +1568,10 @@ function PublicationsPage() {
         }
         description={`Complete peer-reviewed research record comprising ${publications.length} high-impact journal papers and conference proceedings.`}
       />
+      <div className="chart-grid-layout publication-charts">
+        <HIndexChart papers={scholarSnapshot.papers} hIndex={scholarSnapshot.h_index} />
+        <QuartileChart papers={chartPapers(liveCitationsMap)} />
+      </div>
       <div className="publication-toolbar">
         <label className="filter-input">
           <Search size={17} />
@@ -2946,7 +2990,7 @@ function ProjectsPage() {
             </div>
           </div>
           <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-            <Link className="btn-sort-primary" href="/inkora" style={{ flex: "1", textDecoration: "none", textAlign: "center", justifyContent: "center", background: "linear-gradient(135deg, #10b981, #059669)" }}>
+            <Link className="btn-sort-primary" href="/inkora" style={{ flex: "1", textDecoration: "none", textAlign: "center", justifyContent: "center" }}>
               Open Inkora PenApp <ChevronRight size={16} />
             </Link>
             <a
@@ -3975,7 +4019,7 @@ export function PortfolioApp({ section = "home" }: { section?: string }) {
         onTheme={toggleTheme}
         onSearch={() => setSearchOpen(true)}
       />
-      <main className="site-main">{content}</main>
+      <main className="site-main" key={safeSection}>{content}</main>
       <SocialStrip />
       <SeaFooter />
       {searchOpen && <SearchDialog onClose={() => setSearchOpen(false)} />}

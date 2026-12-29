@@ -1,0 +1,527 @@
+/* Graphs of the publication record */
+:root {
+  --chart-main: #0b5fa5;
+  --chart-mid: #4d94d6;
+  --chart-light: #84b9f3;
+  --chart-on-main: #ffffff;
+  --chart-on-light: #0d1a2b;
+}
+
+:root[data-theme="dark"] {
+  --chart-main: #8cc8fa;
+  --chart-mid: #4b90d3;
+  --chart-light: #2f6ba6;
+  --chart-on-main: #0d1a2b;
+  --chart-on-light: #ffffff;
+}
+
+.chart-grid-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.publication-charts {
+  margin-bottom: 36px;
+}
+
+.chart-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  margin: 0;
+  padding: 24px 26px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.chart-card.is-wide {
+  grid-column: 1 / -1;
+}
+
+.chart-card h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.chart-card figcaption p {
+  max-width: 72ch;
+  margin: 4px 0 20px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.chart-source {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.chart-table {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.chart-table summary {
+  width: fit-content;
+  padding: 4px 0;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.98rem;
+  font-weight: 650;
+}
+
+.chart-table > div {
+  max-height: 300px;
+  overflow: auto;
+}
+
+.chart-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.chart-table th,
+.chart-table td {
+  padding: 6px 12px 6px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+/* Citation growth */
+.growth-chart {
+  position: relative;
+  height: 260px;
+  margin: 8px 14px 28px 42px;
+}
+
+.growth-chart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.growth-chart polygon {
+  fill: var(--chart-main);
+  opacity: 0.1;
+}
+
+.growth-chart polyline {
+  fill: none;
+  stroke: var(--chart-main);
+  stroke-linejoin: round;
+  stroke-width: 2.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-grid {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--line);
+}
+
+.chart-grid b,
+.chart-month {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+}
+
+.chart-grid b {
+  position: absolute;
+  right: calc(100% + 10px);
+  transform: translateY(-50%);
+}
+
+.chart-month {
+  position: absolute;
+  top: calc(100% + 10px);
+  transform: translateX(-50%);
+}
+
+.growth-hit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.growth-hit::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--at);
+  width: 1px;
+  background: var(--muted);
+  content: "";
+  opacity: 0;
+}
+
+.growth-hit::after {
+  position: absolute;
+  top: var(--y);
+  left: var(--at);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--chart-main);
+  box-shadow: 0 0 0 2px var(--surface);
+  content: "";
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+.growth-hit.is-active::before,
+.growth-hit.is-active::after,
+.growth-hit.is-last::after {
+  opacity: 1;
+}
+
+/* Columns */
+.column-chart {
+  display: flex;
+  height: 220px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 26px;
+}
+
+.column-chart > div {
+  position: relative;
+  flex: 1;
+}
+
+.column-space {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.column-space strong {
+  font-size: 1.1rem;
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+
+.column {
+  display: block;
+  width: min(24px, 100%);
+  border-radius: 4px 4px 0 0;
+  background: var(--chart-main);
+  transform-origin: bottom;
+  transition: filter 0.2s;
+}
+
+.column.is-light {
+  background: var(--chart-light);
+}
+
+.is-active .column {
+  filter: brightness(1.18);
+}
+
+.column-label {
+  position: absolute;
+  top: calc(100% + 8px);
+  width: 100%;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1;
+  text-align: center;
+}
+
+/* h-index */
+.rank-chart {
+  position: relative;
+  display: flex;
+  height: 210px;
+  border-bottom: 1px solid var(--line);
+}
+
+.rank-slot {
+  display: flex;
+  height: 100%;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.rank-slot .column {
+  width: min(24px, calc(100% - 3px));
+}
+
+.rank-line {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  left: 0;
+  border-top: 1.5px dashed var(--muted);
+  pointer-events: none;
+}
+
+.rank-line b {
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.rank-axis {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 7px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Quartiles */
+.share-bar {
+  display: flex;
+  height: 28px;
+  gap: 2px;
+}
+
+.share-bar span {
+  display: flex;
+  min-width: 26px;
+  flex-basis: 0;
+  align-items: center;
+  padding-left: 10px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.share-0 {
+  background: var(--chart-main);
+  color: var(--chart-on-main);
+}
+
+.share-1 {
+  background: var(--chart-mid);
+  color: #0d1a2b;
+}
+
+.share-2 {
+  background: var(--chart-light);
+  color: var(--chart-on-light);
+}
+
+.share-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.share-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.share-legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+/* Co-author network */
+.network-chart {
+  position: relative;
+  height: 480px;
+  margin: 0 70px;
+}
+
+.network-chart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.network-chart line {
+  stroke: var(--chart-mid);
+  opacity: 0.22;
+  vector-effect: non-scaling-stroke;
+  transition: opacity 0.25s;
+}
+
+.network-chart line.is-own {
+  stroke: var(--chart-main);
+  stroke-dasharray: 7 6;
+  opacity: 0.5;
+  animation: network-flow 1.6s linear infinite;
+}
+
+.network-chart.has-active line {
+  opacity: 0.07;
+}
+
+.network-chart line.is-active {
+  opacity: 0.95;
+}
+
+@keyframes network-flow {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+.network-node {
+  position: absolute;
+  display: grid;
+  width: max(var(--size), 26px);
+  height: max(var(--size), 26px);
+  margin: calc(max(var(--size), 26px) / -2) 0 0 calc(max(var(--size), 26px) / -2);
+  place-items: center;
+  border-radius: 50%;
+  cursor: default;
+  transition: opacity 0.25s;
+}
+
+.network-node i {
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--chart-mid), #ffffff 35%), var(--chart-mid) 60%);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 20px color-mix(in srgb, var(--chart-mid) 45%, transparent);
+  animation: network-breathe var(--beat) ease-in-out infinite;
+}
+
+.network-node:is(.is-self, [data-node="1"]) {
+  z-index: 1;
+}
+
+.network-node.is-self i {
+  background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--chart-main), #ffffff 30%), var(--chart-main) 60%);
+}
+
+@keyframes network-breathe {
+  50% {
+    transform: scale(1.09);
+  }
+}
+
+.network-node b {
+  position: absolute;
+  top: calc(100% + 1px);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.15;
+  text-shadow: 0 0 4px var(--surface), 0 0 4px var(--surface), 0 0 4px var(--surface);
+  white-space: nowrap;
+}
+
+.network-chart.has-active .network-node {
+  opacity: 0.25;
+}
+
+.network-chart.has-active .network-node.is-active,
+.network-chart.has-active .network-node.is-near {
+  opacity: 1;
+}
+
+/* Tooltip and the light under the pointer */
+.chart-tip {
+  position: fixed;
+  z-index: 9995;
+  display: grid;
+  max-width: 300px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: #0a1c33;
+  box-shadow: 0 10px 28px rgba(0, 12, 32, 0.35);
+  color: #eef8ff;
+  font-size: 0.98rem;
+  line-height: 1.35;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.chart-tip[hidden] {
+  display: none;
+}
+
+.chart-tip span {
+  color: #b4cbe0;
+}
+
+:root:root
+  :is(
+    .chart-card,
+    .update-card,
+    .publication-card,
+    .award-card,
+    .achievement-card,
+    .skill-card,
+    .project-feature-card,
+    .course-card,
+    .game-card,
+    .daily-mantra-card
+  ) {
+  background-image: radial-gradient(
+    340px circle at var(--glow-x, -400px) var(--glow-y, -400px),
+    color-mix(in srgb, var(--accent) 11%, transparent),
+    transparent 70%
+  );
+}
+
+.site-main {
+  animation: page-enter 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .chart-grid-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chart-card {
+    padding: 20px 16px 14px;
+  }
+
+  .growth-chart {
+    margin-right: 6px;
+  }
+
+  .network-chart {
+    height: 430px;
+    margin: 0 26px;
+  }
+
+  .network-node:not(.is-self, [data-node="1"], .is-active) b {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-main,
+  .network-node i,
+  .network-chart line {
+    animation: none !important;
+  }
+}
