@@ -769,6 +769,9 @@ function Header({
         </Link>
         <Link className="mobile-page-brand" href="/" aria-label="Dr. Mritunjay Shall Peelam Home">
           <strong>Dr. Mritunjay</strong>&nbsp;Shall Peelam
+          <small>
+            <span>Assistant Professor</span> <span>Senior Member, IEEE</span>
+          </small>
         </Link>
 
         <div className={`nav-links ${mobileOpen ? "is-open" : ""}`}>
@@ -780,6 +783,7 @@ function Header({
             onClick={() => setMobileOpen(false)}
           >
             <Home size={19} aria-hidden="true" />
+            <span className="nav-home-text">Home</span>
           </Link>
           {primaryNav.map((item) => (
             <Link

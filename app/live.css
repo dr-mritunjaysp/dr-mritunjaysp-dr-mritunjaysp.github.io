@@ -26,16 +26,18 @@
   }
 }
 
-@media (min-width: 901px) {
-  :root:root .nav-pill small {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 2px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
+:root:root .nav-pill small {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.nav-home-text {
+  display: none;
 }
 
 /* ---------- Dark mode: slow colour behind glass surfaces ---------- */
@@ -443,7 +445,8 @@
   position: relative;
   isolation: isolate;
   margin-inline: calc(50% - 50vw);
-  padding: 64px max(20px, calc(50vw - 560px)) 72px;
+  /* sea.css clears the top padding of every part of a page that opens with a sea. */
+  padding: 64px max(20px, calc(50vw - 560px)) 72px !important;
   background: linear-gradient(120deg, #0a1230, #1d1550, #0b3350, #2a1450, #0a1230) 0 0 / 320% 100%;
   color: var(--text);
   animation: glass-flow 30s ease-in-out infinite alternate;
@@ -628,7 +631,12 @@
   position: relative;
   display: flex;
   height: 220px;
-  margin: 14px 44px 30px 0;
+  margin: 26px 44px 30px 0;
+}
+
+/* The bar keeps its true height, and the number stands above it. */
+.scholar-chart .column {
+  flex: none;
 }
 
 .scholar-chart > div {
@@ -1259,5 +1267,167 @@
   .growth-light,
   .ring-light {
     display: none;
+  }
+}
+
+/* ---------- Laptop, tablet and phone ---------- */
+@media (max-width: 1200px) {
+  .home-hero h1 {
+    font-size: clamp(2rem, 4.3vw, 3.9rem);
+    white-space: nowrap;
+  }
+
+  .researcher-ids {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-portrait {
+    width: clamp(136px, 16vw, 190px);
+    margin: clamp(66px, 8vw, 100px) clamp(66px, 7vw, 84px);
+  }
+}
+
+@media (max-width: 900px) {
+  :root:root .nav-pill {
+    gap: 4px;
+    padding: 0 10px 0 16px;
+  }
+
+  :root:root .nav-actions {
+    flex: none;
+    gap: 0;
+    margin-left: auto;
+  }
+
+  .nav-home-text {
+    display: inline;
+    margin-left: 9px;
+  }
+
+  :root:root .nav-home-link {
+    justify-content: flex-start;
+  }
+
+  .sea-credit > p {
+    flex-basis: 100%;
+  }
+}
+
+/* A tablet keeps the laptop arrangement: words beside the photo, News beside About. */
+@media (min-width: 700px) and (max-width: 860px) {
+  .home-hero-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 0;
+    justify-items: start;
+    gap: 16px 20px;
+    text-align: left;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(2.1rem, 4.3vw, 2.7rem);
+  }
+
+  .name-block {
+    margin-inline: 0;
+  }
+
+  .name-block p {
+    flex-direction: row;
+    font-size: clamp(0.84rem, 1.72vw, 1.08rem);
+    white-space: nowrap;
+  }
+
+  .name-block p + p {
+    font-size: clamp(0.8rem, 1.62vw, 1.02rem);
+  }
+
+  .home-portrait {
+    margin: 62px 58px;
+    order: 0;
+  }
+
+  .home-hero .home-credentials {
+    flex-direction: row;
+  }
+
+  .home-hero .home-credentials,
+  .home-hero .home-actions {
+    justify-content: flex-start;
+  }
+
+  .home-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 22px 0 0;
+  }
+
+  .home-pair {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .footer-columns {
+    grid-template-columns: minmax(200px, 1.6fr) 0.8fr 1fr 1fr;
+    gap: 24px;
+  }
+
+  .footer-columns dt {
+    white-space: nowrap;
+  }
+
+  .footer-about,
+  .footer-columns > section:last-child {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 699px) {
+  .home-hero h1 {
+    font-size: min(2.5rem, 7.7vw);
+  }
+
+  /* Same block as on a laptop: both titles fill the width of the name. */
+  .name-block p {
+    flex-direction: row;
+    gap: 4px 10px;
+    font-size: min(1rem, 3.1vw);
+    white-space: nowrap;
+  }
+
+  .name-block p + p {
+    font-size: min(0.96rem, 2.95vw);
+  }
+}
+
+@media (max-width: 560px) {
+  .researcher-ids {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  :root:root .copy-id {
+    width: 40px;
+    overflow: hidden;
+    justify-content: center;
+    padding: 0;
+  }
+
+  :root:root .copy-id span {
+    display: none;
+  }
+}
+
+@media (max-width: 350px) {
+  :root:root .mobile-page-brand {
+    font-size: 1.04rem;
+  }
+
+  :root:root .nav-pill small {
+    font-size: 0.68rem;
+  }
+
+  :root:root .nav-actions button {
+    width: 36px;
+    min-width: 36px;
   }
 }

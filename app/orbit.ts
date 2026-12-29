@@ -177,6 +177,7 @@ export function startNetwork(canvas: HTMLCanvasElement) {
   const stars = ball(150).map(([x, y], index) => ({ x: (x + 1) / 2, y: (y + 1) / 2, phase: index * 2.4 }));
   const colors = ["120,200,255", "150,150,255", "110,235,225", "200,150,255"];
   const ranked = nodes.map((_, index) => index).sort((a, b) => (a && b ? nodes[b].papers - nodes[a].papers : a - b));
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const shown = nodes.map(() => 0);
   const above = nodes.map(() => 0);
   const family = getComputedStyle(canvas).fontFamily;
@@ -327,7 +328,7 @@ export function startNetwork(canvas: HTMLCanvasElement) {
         taken.push([x - half, y, x + half, y + 17]);
         above[index] += ((y === spots[0] ? 0 : 1) - above[index]) * (shown[index] < 0.05 ? 1 : 0.15);
       }
-      shown[index] += ((y === undefined ? 0 : 1) - shown[index]) * 0.12;
+      shown[index] += ((y === undefined ? 0 : 1) - shown[index]) * (still ? 1 : 0.12);
       if (shown[index] < 0.03) continue;
       const top = spots[0] + (spots[1] - spots[0]) * above[index];
       context.globalAlpha = shown[index] * (index && index !== active ? Math.min(1, 0.8 + 0.3 * node.z) : 1);
