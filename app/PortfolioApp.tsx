@@ -1505,7 +1505,7 @@ function HomePage() {
         <div className="chart-grid-layout">
           <CitationGrowth readings={citationReadings(metrics.total_citations)} />
           <CitationsPerYear years={scholarSnapshot.citations_per_year} total={metrics.total_citations} />
-          <PapersPerYear papers={papers} />
+          <PapersPerYear papers={scholarSnapshot.papers} />
           <CoauthorNetwork papers={papers} />
         </div>
         <h2 className="night-heading">Most Cited Papers</h2>

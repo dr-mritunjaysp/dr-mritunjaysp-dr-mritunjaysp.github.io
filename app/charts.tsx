@@ -168,55 +168,51 @@ export function CitationGrowth({ readings }: { readings: Reading[] }) {
   );
 }
 
-function Columns({ items, unit }: { items: { label: string; value: number }[]; unit: string }) {
+/** Bars and a right-hand scale, as on the "Cited by" graph on Google Scholar. */
+function ScholarBars({ items, tip }: { items: { year: number; value: number }[]; tip: (value: number, year: number) => string }) {
   const most = Math.max(...items.map((item) => item.value));
+  const scale = ticks(0, most).filter((value, index, all) => !index || all[index - 1] < most);
+  const high = scale[scale.length - 1];
   return (
-    <div className="column-chart">
-      {items.map((item, index) => (
-        <div key={item.label} style={{ "--when": `${index * 0.35}s` } as CSSProperties} data-tip={`${item.value} ${unit}|${item.label}`} tabIndex={0}>
-          <span className="column-space">
-            <strong>{item.value}</strong>
-            <span className="column" data-rise="" style={{ height: `${(82 * item.value) / most}%` }} />
-          </span>
-          <span className="column-label">{item.label}</span>
+    <div className="scholar-chart">
+      {scale.map((value) => (
+        <span key={value} className="chart-grid" style={{ bottom: `${(100 * value) / high}%` }}>
+          <b>{value}</b>
+        </span>
+      ))}
+      {items.map(({ year, value }, index) => (
+        <div key={year} style={{ "--when": `${index * 0.35}s` } as CSSProperties} data-tip={tip(value, year)} tabIndex={0}>
+          <strong>{value}</strong>
+          <span className="column" data-rise="" style={{ height: `${(100 * value) / high}%` }} />
+          <span className="column-label">{year}</span>
         </div>
       ))}
     </div>
   );
 }
 
-function byYear(papers: ChartPaper[], value: (paper: ChartPaper) => number) {
-  const years = papers.map((paper) => paper.year);
-  const items: { label: string; value: number }[] = [];
-  for (let year = Math.min(...years); year <= Math.max(...years); year++) {
-    items.push({
-      label: String(year),
-      value: papers.filter((paper) => paper.year === year).reduce((sum, paper) => sum + value(paper), 0),
-    });
-  }
-  return items;
-}
-
-export function PapersPerYear({ papers }: { papers: ChartPaper[] }) {
-  const items = byYear(papers, () => 1);
+/** Counts the papers under the year that Google Scholar gives each one. */
+export function PapersPerYear({ papers }: { papers: { year: string }[] }) {
+  const years = papers.map((paper) => Number(paper.year)).filter(Boolean);
+  const first = Math.min(...years);
+  const items = Array.from({ length: Math.max(...years) - first + 1 }, (_, index) => ({
+    year: first + index,
+    value: years.filter((year) => year === first + index).length,
+  }));
   return (
     <ChartCard
       title="Papers per year"
-      note={`${papers.length} papers, by publication year.`}
-      source="the publication list on this site."
+      note={`${years.length} papers, by the year shown on Google Scholar.`}
+      source="the paper list on the Google Scholar profile, each paper counted once."
       columns={["Year", "Papers"]}
-      rows={items.map((item) => [item.label, item.value])}
+      rows={items.map((item) => [item.year, item.value])}
     >
-      <Columns items={items} unit="papers" />
+      <ScholarBars items={items} tip={(value, year) => `${value} ${value === 1 ? "paper" : "papers"}|${year}`} />
     </ChartCard>
   );
 }
 
-/** The same years, bars and right-hand scale as the "Cited by" graph on Google Scholar. */
 export function CitationsPerYear({ years, total }: { years: { year: number; citations: number }[]; total: number }) {
-  const most = Math.max(...years.map((item) => item.citations));
-  const scale = ticks(0, most).filter((value, index, all) => !index || all[index - 1] < most);
-  const high = scale[scale.length - 1];
   const sum = years.reduce((before, item) => before + item.citations, 0);
   return (
     <ChartCard
@@ -226,25 +222,10 @@ export function CitationsPerYear({ years, total }: { years: { year: number; cita
       columns={["Year", "Citations received"]}
       rows={years.map((item) => [item.year, item.citations])}
     >
-      <div className="scholar-chart">
-        {scale.map((value) => (
-          <span key={value} className="chart-grid" style={{ bottom: `${(100 * value) / high}%` }}>
-            <b>{value}</b>
-          </span>
-        ))}
-        {years.map((item, index) => (
-          <div
-            key={item.year}
-            style={{ "--when": `${index * 0.35}s` } as CSSProperties}
-            data-tip={`${item.citations} citations|received in ${item.year}`}
-            tabIndex={0}
-          >
-            <strong>{item.citations}</strong>
-            <span className="column" data-rise="" style={{ height: `${(100 * item.citations) / high}%` }} />
-            <span className="column-label">{item.year}</span>
-          </div>
-        ))}
-      </div>
+      <ScholarBars
+        items={years.map(({ year, citations }) => ({ year, value: citations }))}
+        tip={(value, year) => `${value} citations|received in ${year}`}
+      />
     </ChartCard>
   );
 }

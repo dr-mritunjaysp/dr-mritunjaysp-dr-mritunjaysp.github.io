@@ -190,33 +190,6 @@
 }
 
 /* Columns */
-.column-chart {
-  display: flex;
-  height: 220px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 26px;
-}
-
-.column-chart > div {
-  position: relative;
-  flex: 1;
-}
-
-.column-space {
-  display: flex;
-  height: 100%;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
-}
-
-.column-space strong {
-  font-size: 1.1rem;
-  font-variant-numeric: lining-nums;
-  line-height: 1;
-}
-
 .column {
   display: block;
   width: min(24px, 100%);
