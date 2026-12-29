@@ -71,7 +71,7 @@ const HERO: Creature[] = [
   { photo: "jelly-moon", move: "jelly", size: 0.17, x: 0.53, y: 0.17, beat: 5, far: 0.5, glow: CYAN, alpha: 0.8, wide: true },
   { photo: "jelly-ribbon", move: "jelly", size: 0.24, x: 0.93, y: 0.74, beat: 5.4, far: 0.25, glow: CYAN, wide: true },
   { photo: "jelly-tendril", move: "jelly", size: 0.27, x: 0.945, y: 0.42, beat: 4.6, glow: CYAN },
-  { photo: "jelly-violet", move: "jelly", size: 0.42, x: 0.73, y: 0.24, beat: 4.4, glow: VIOLET },
+  { photo: "jelly-violet", move: "jelly", size: 0.36, x: 0.665, y: 0.27, beat: 4.4, glow: VIOLET },
 ];
 
 const VERTEX = `#version 300 es
@@ -161,7 +161,7 @@ void main() {
     q += (vec2(hash(cell + 3.), hash(cell + 9.)) - .5) * .3;
     float d = length(q);
     float on = step(.74 + hero * .1, r) * (.55 + .45 * sin(t * (.6 + r) + r * 40.));
-    c += mix(vec3(.2, .9, 1.), vec3(.7, .4, 1.), step(.9, r)) * on * (smoothstep(.09, .0, d) * .8 + smoothstep(.33, .0, d) * .13);
+    c += mix(vec3(.2, .9, 1.), vec3(.7, .4, 1.), step(.9, r)) * on * mix(.6, .3, hero) * (smoothstep(.09, .0, d) * .8 + smoothstep(.33, .0, d) * .13);
   }
   c += (hash(gl_FragCoord.xy) - .5) / 200.;
   color = vec4(c, 1.);

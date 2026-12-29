@@ -411,55 +411,6 @@ html {
   animation: none;
 }
 
-/* Contact strip */
-:root:root .social-panel {
-  margin-top: 56px;
-  border: 0;
-  background: none;
-  box-shadow: none;
-}
-
-:root:root .social-icons a {
-  border: 1px solid var(--line) !important;
-  background: var(--surface);
-  box-shadow: none !important;
-  color: var(--text);
-}
-
-:root:root .social-icons a svg {
-  color: inherit;
-  fill: currentColor;
-}
-
-:root:root .social-icons a:hover {
-  border-color: var(--accent) !important;
-  color: var(--accent);
-}
-
-:root:root .visitor-counter {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  box-shadow: none;
-  animation: none;
-}
-
-:root:root .visitor-counter-eye {
-  display: inline-flex;
-  background: none;
-  box-shadow: none;
-  color: var(--muted);
-  animation: none;
-}
-
-:root:root .visitor-counter-value,
-:root:root .visitor-counter-metric-value {
-  background: none;
-  color: var(--text);
-  text-shadow: none;
-  -webkit-text-fill-color: currentColor;
-  animation: none;
-}
-
 @media (max-width: 760px) {
   .home-recognition {
     grid-template-columns: minmax(0, 1fr);

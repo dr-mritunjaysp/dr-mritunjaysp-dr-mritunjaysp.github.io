@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { seaPhotoCredits } from "./sea-credits";
 import { startSea, type SeaKind } from "./sea-scene";
 import { sitePublicPath } from "./site-public-path";
@@ -16,16 +16,17 @@ export function SeaCanvas({ kind }: { kind: SeaKind }) {
   return <canvas ref={ref} className="sea-canvas" data-sea={kind} aria-hidden="true" />;
 }
 
-export function SeaFooter() {
+export function SeaFooter({ children }: { children: ReactNode }) {
   return (
     <footer className="site-footer" role="contentinfo">
+      <svg className="sea-surface" aria-hidden="true" viewBox="0 0 1600 90" preserveAspectRatio="none">
+        <path className="sea-wave is-back" d="M-200 0H1800V44C1650 66 1500 24 1320 40S1010 74 800 50 460 22 260 44-60 62-200 40Z" />
+        <path className="sea-wave is-mid" d="M-200 0H1800V34C1620 12 1480 54 1290 36S980 8 780 30 470 60 250 34-70 20-200 36Z" />
+        <path className="sea-wave is-front" d="M-200 0H1800V20C1640 38 1490 8 1310 20S1000 40 790 22 450 6 240 22-80 34-200 18Z" />
+      </svg>
+      {children}
       <div className="sea-scene" aria-hidden="true">
         <SeaCanvas kind="footer" />
-        <svg className="sea-surface" viewBox="0 0 1600 90" preserveAspectRatio="none">
-          <path className="sea-wave is-back" d="M-200 0H1800V44C1650 66 1500 24 1320 40S1010 74 800 50 460 22 260 44-60 62-200 40Z" />
-          <path className="sea-wave is-mid" d="M-200 0H1800V34C1620 12 1480 54 1290 36S980 8 780 30 470 60 250 34-70 20-200 36Z" />
-          <path className="sea-wave is-front" d="M-200 0H1800V20C1640 38 1490 8 1310 20S1000 40 790 22 450 6 240 22-80 34-200 18Z" />
-        </svg>
         <div className="sea-floor" />
       </div>
       <div className="sea-credit">

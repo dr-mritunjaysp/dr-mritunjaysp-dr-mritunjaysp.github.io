@@ -13,7 +13,6 @@ import {
   Copy,
   Download,
   ExternalLink,
-  Eye,
   FileText,
   GraduationCap,
   Home,
@@ -44,7 +43,7 @@ import {
   SiWhatsapp,
   SiYoutube,
 } from "react-icons/si";
-import { FaLinkedinIn, FaEnvelope, FaFileLines } from "react-icons/fa6";
+import { FaLinkedinIn } from "react-icons/fa6";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SeaCanvas, SeaFooter } from "./Sea";
 import {
@@ -163,6 +162,22 @@ const moreMenuItems = [
   { label: "AI Canvas", href: "/ai-canvas/", key: "ai-canvas", newTab: true },
   { label: "Scholar Resume", href: "/ResumeBuilder/", key: "scholar-resume", newTab: true },
 ].sort((a, b) => a.label.localeCompare(b.label, "en"));
+
+const readingKeys = new Set<string>([
+  "award-fdp",
+  "bhagwatgita",
+  "blockchain",
+  "daily-mantra",
+  "motivations",
+  "poems",
+  "quantum-computation",
+  "ramayan",
+]);
+
+const moreMenuGroups = [
+  { title: "Apps and tools", items: moreMenuItems.filter((item) => !readingKeys.has(item.key)) },
+  { title: "Reading and awards", items: moreMenuItems.filter((item) => readingKeys.has(item.key)) },
+];
 
 const publications: Publication[] = [
   {
@@ -639,7 +654,7 @@ function Header({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [overSea, setOverSea] = useState(section === "home");
+  const [overSea, setOverSea] = useState(true);
 
   useEffect(() => {
     const updateProgress = () => {
@@ -679,11 +694,14 @@ function Header({
         aria-hidden="true"
       />
       <nav className="nav-pill" aria-label="Main navigation">
-        {section !== "home" && (
-          <Link className="desktop-page-brand" href="/" aria-label="Dr. Mritunjay Shall Peelam Home">
-            <strong>Dr. Mritunjay</strong>&nbsp;Shall Peelam
-          </Link>
-        )}
+        <Link
+          className={section === "home" ? "home-page-brand" : "desktop-page-brand"}
+          href="/"
+          aria-label="Dr. Mritunjay Shall Peelam Home"
+        >
+          <strong>Dr. Mritunjay</strong>&nbsp;Shall Peelam
+          <small>UPES Dehradun</small>
+        </Link>
         <Link className="mobile-page-brand" href="/" aria-label="Dr. Mritunjay Shall Peelam Home">
           <strong>Dr. Mritunjay</strong>&nbsp;Shall Peelam
         </Link>
@@ -737,32 +755,44 @@ function Header({
             </button>
             {moreOpen && (
               <div className="more-menu" role="menu">
-                {moreMenuItems.map((item) => {
-                  const MenuLink = item.newTab ? "a" : Link;
-                  return (
-                    <MenuLink
-                      href={item.newTab ? sitePublicPath(item.href) : item.href}
-                      key={item.key}
-                      role="menuitem"
-                      target={item.newTab ? "_blank" : undefined}
-                      rel={item.newTab ? "noopener noreferrer" : undefined}
-                      className={section === item.key ? "active" : ""}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setMoreOpen(false);
-                        setMobileOpen(false);
-                      }}
-                    >
-                      {item.label}
-                    </MenuLink>
-                  );
-                })}
+                {moreMenuGroups.map((group) => (
+                  <div className="more-group" role="group" aria-label={group.title} key={group.title}>
+                    <p aria-hidden="true">{group.title}</p>
+                    {group.items.map((item) => {
+                      const MenuLink = item.newTab ? "a" : Link;
+                      return (
+                        <MenuLink
+                          href={item.newTab ? sitePublicPath(item.href) : item.href}
+                          key={item.key}
+                          role="menuitem"
+                          target={item.newTab ? "_blank" : undefined}
+                          rel={item.newTab ? "noopener noreferrer" : undefined}
+                          className={section === item.key ? "active" : ""}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setMoreOpen(false);
+                            setMobileOpen(false);
+                          }}
+                        >
+                          {item.label}
+                        </MenuLink>
+                      );
+                    })}
+                  </div>
+                ))}
               </div>
             )}
           </div>
         </div>
 
         <div className="nav-actions">
+          <a
+            className="nav-cv"
+            href={sitePublicPath("/documents/Dr-Mritunjay-resume.pdf")}
+            download="Dr-Mritunjay-Shall-Peelam-Resume.pdf"
+          >
+            <Download size={16} aria-hidden="true" /> Download CV
+          </a>
           <button onClick={onSearch} aria-label="Search" className="search-button">
             <span>Search</span>
             <Search size={18} aria-hidden="true" />
@@ -1023,7 +1053,7 @@ function useScholarMetrics() {
   return metrics;
 }
 
-function SocialStrip() {
+function SiteFooter() {
   const [visitorTotal, setVisitorTotal] = useState<number>(14850);
   const scholar = useScholarMetrics();
 
@@ -1032,115 +1062,104 @@ function SocialStrip() {
     [],
   );
 
-  const socials = [
+  const profiles = [
     {
-      id: "cv",
-      label: "Download CV",
-      href: "/documents/Dr-Mritunjay-resume.pdf",
-      icon: FaFileLines,
-    },
-    {
-      id: "email",
-      label: "Email",
-      href: "mailto:mritunjay.peelam@ddn.upes.ac.in",
-      icon: FaEnvelope,
-    },
-    {
-      id: "scholar",
       label: "Google Scholar",
       href: "https://scholar.google.com/citations?user=MdGRPEIAAAAJ",
       icon: SiGooglescholar,
     },
     {
-      id: "orcid",
       label: "ORCID",
       href: "https://orcid.org/0000-0002-8022-3815",
       icon: SiOrcid,
     },
     {
-      id: "whatsapp",
       label: "WhatsApp",
       href: "https://wa.me/918745080986",
       icon: SiWhatsapp,
     },
     {
-      id: "linkedin",
       label: "LinkedIn",
       href: "https://www.linkedin.com/in/mritunjay-shall-peelam",
       icon: FaLinkedinIn,
     },
     {
-      id: "youtube",
       label: "YouTube",
       href: "https://youtube.com/@msptutorial7884",
       icon: SiYoutube,
     },
   ];
 
+  const record = [
+    ["Citations", scholar.total_citations],
+    ["h-index", scholar.h_index],
+    ["i10-index", scholar.i10_index],
+    ["Site visitors", visitorTotal],
+  ] as const;
+
   return (
-    <section className="social-panel" aria-label="Contact and research profiles">
-      <div className="social site-social-strip">
-        <div className="social-icons contact-icons">
-          {socials.map(({ id, label, href, icon: Icon }) => (
-            <a
-              href={sitePublicPath(href)}
-              key={label}
-              className={`social-icon-btn ${id}`}
-              aria-label={label}
-              title={label}
-              target={href.startsWith("http") ? "_blank" : undefined}
-              rel={href.startsWith("http") ? "noreferrer" : undefined}
-            >
-              <Icon />
-            </a>
-          ))}
-        </div>
-        <div className="visitor-counter">
-          <span className="visitor-counter-item">
-            <span className="visitor-counter-eye" aria-hidden="true">
-              <Eye size={18} />
-            </span>
-            <AnimatedCount
-              value={visitorTotal}
-              className="visitor-counter-value"
-            />
-          </span>
-          <span className="visitor-counter-text">
-            <span className="visitor-counter-separator" aria-hidden="true"> | </span>
-            <span className="visitor-counter-metric">
-              Citations :{" "}
-              <AnimatedCount
-                value={scholar.total_citations}
-                className="visitor-counter-metric-value"
-              />
-            </span>
-            <span className="visitor-counter-separator" aria-hidden="true"> | </span>
-            <span className="visitor-counter-metric">
-              H-index :{" "}
-              <AnimatedCount
-                value={scholar.h_index}
-                className="visitor-counter-metric-value"
-              />
-            </span>
-            <span className="visitor-counter-separator" aria-hidden="true"> | </span>
-            <span className="visitor-counter-metric">
-              i10-index :{" "}
-              <AnimatedCount
-                value={scholar.i10_index}
-                className="visitor-counter-metric-value"
-              />
-            </span>
-          </span>
-        </div>
-        <div className="contact-note">
-          The best way to reach me is via email at{" "}
-          <a href="mailto:mritunjay.peelam@ddn.upes.ac.in">
-            mritunjay.peelam@ddn.upes.ac.in
+    <SeaFooter>
+      <div className="footer-columns">
+        <section className="footer-about" aria-label="Contact">
+          <h2>Dr. Mritunjay Shall Peelam</h2>
+          <p>
+            Assistant Professor (Selection Grade) & Research Faculty
+            <br />
+            UPES Dehradun, Uttarakhand, India
+          </p>
+          <p>
+            The best way to reach me is via email:
+            <br />
+            <a href="mailto:mritunjay.peelam@ddn.upes.ac.in">mritunjay.peelam@ddn.upes.ac.in</a>
+          </p>
+          <a
+            className="footer-cv"
+            href={sitePublicPath("/documents/Dr-Mritunjay-resume.pdf")}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <FileText size={16} aria-hidden="true" /> View CV
           </a>
-          .
-        </div>
+        </section>
+        <nav aria-label="Footer">
+          <h3>Pages</h3>
+          <ul>
+            {[...primaryNav, { label: "Awards & FDP", href: "/award-fdp", key: "award-fdp" }, { label: "News", href: "/news", key: "news" }].map(
+              (item) => (
+                <li key={item.key}>
+                  <Link href={item.href}>{item.label}</Link>
+                </li>
+              ),
+            )}
+          </ul>
+        </nav>
+        <section aria-label="Research and social profiles">
+          <h3>Profiles</h3>
+          <ul>
+            {profiles.map(({ label, href, icon: Icon }) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noreferrer">
+                  <Icon aria-hidden="true" /> {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section aria-label="Research record">
+          <h3>Research record</h3>
+          <dl>
+            {record.map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>
+                  <AnimatedCount value={value} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       </div>
-    </section>
+    </SeaFooter>
   );
 }
 
@@ -4020,8 +4039,7 @@ export function PortfolioApp({ section = "home" }: { section?: string }) {
         onSearch={() => setSearchOpen(true)}
       />
       <main className="site-main" key={safeSection}>{content}</main>
-      <SocialStrip />
-      <SeaFooter />
+      <SiteFooter />
       {searchOpen && <SearchDialog onClose={() => setSearchOpen(false)} />}
     </div>
   );

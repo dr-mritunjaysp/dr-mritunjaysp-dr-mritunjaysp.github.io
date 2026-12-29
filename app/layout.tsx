@@ -6,6 +6,7 @@ import "./redesign.css";
 import "./sea.css";
 import "./charts.css";
 import "./apps.css";
+import "./frame.css";
 import { sitePublicPath } from "./site-public-path";
 
 const geistMono = Geist_Mono({
