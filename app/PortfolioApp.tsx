@@ -37,9 +37,13 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import {
+  SiDblp,
   SiGooglescholar,
   SiGithub,
+  SiIeee,
   SiOrcid,
+  SiResearchgate,
+  SiScopus,
   SiWhatsapp,
   SiYoutube,
 } from "react-icons/si";
@@ -48,9 +52,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { SeaCanvas, SeaFooter } from "./Sea";
 import {
   CitationGrowth,
-  CitationsByYear,
+  CitationRate,
+  CitationShare,
+  CitationsPerYear,
   CoauthorNetwork,
   HIndexChart,
+  MostCitedChart,
+  PaperTimeline,
   PapersPerYear,
   QuartileChart,
 } from "./charts";
@@ -755,7 +763,9 @@ function Header({
           aria-label="Dr. Mritunjay Shall Peelam Home"
         >
           <strong>Dr. Mritunjay</strong>&nbsp;Shall Peelam
-          <small>UPES Dehradun</small>
+          <small>
+            <span>Assistant Professor</span> <span>Senior Member, IEEE</span>
+          </small>
         </Link>
         <Link className="mobile-page-brand" href="/" aria-label="Dr. Mritunjay Shall Peelam Home">
           <strong>Dr. Mritunjay</strong>&nbsp;Shall Peelam
@@ -841,13 +851,6 @@ function Header({
         </div>
 
         <div className="nav-actions">
-          <a
-            className="nav-cv"
-            href={sitePublicPath("/documents/Dr-Mritunjay-resume.pdf")}
-            download="Dr-Mritunjay-Shall-Peelam-Resume.pdf"
-          >
-            <Download size={16} aria-hidden="true" /> Download CV
-          </a>
           <button onClick={onSearch} aria-label="Search" className="search-button">
             <span>Search</span>
             <Search size={18} aria-hidden="true" />
@@ -923,30 +926,47 @@ function generateBibTex(pub: Publication): string {
 
 /** Matched to Dr. Peelam by name with workplace or papers on December 29, 2026. */
 const researcherIds = [
-  { name: "ORCID", id: "0000-0002-8022-3815", href: "https://orcid.org/0000-0002-8022-3815" },
-  { name: "Scopus Author ID", id: "57263897400", href: "https://www.scopus.com/authid/detail.uri?authorId=57263897400" },
-  { name: "Vidwan ID", id: "415857", href: "https://vidwan.inflibnet.ac.in/profile/415857" },
-  { name: "Google Scholar", id: "MdGRPEIAAAAJ", href: "https://scholar.google.com/citations?user=MdGRPEIAAAAJ" },
-  { name: "IEEE Xplore Author", id: "558499634350032", href: "https://ieeexplore.ieee.org/author/558499634350032" },
-  { name: "dblp", id: "378/9900", href: "https://dblp.org/pid/378/9900.html" },
-  { name: "OpenAlex", id: "A5017615021", href: "https://openalex.org/A5017615021" },
-  { name: "Frontiers Loop", id: "2725038", href: "https://loop.frontiersin.org/people/2725038/overview" },
-  { name: "ResearchGate", id: "Mritunjay-Shall-Peelam-2", href: "https://www.researchgate.net/profile/Mritunjay-Shall-Peelam-2" },
+  { name: "ORCID", id: "0000-0002-8022-3815", href: "https://orcid.org/0000-0002-8022-3815", mark: <SiOrcid />, color: "#7fae1e" },
+  { name: "Scopus Author ID", id: "57263897400", href: "https://www.scopus.com/authid/detail.uri?authorId=57263897400", mark: <SiScopus />, color: "#e9711c" },
+  { name: "Vidwan ID", id: "415857", href: "https://vidwan.inflibnet.ac.in/profile/415857", mark: "Vi", color: "#0f7b8a" },
+  { name: "Google Scholar", id: "MdGRPEIAAAAJ", href: "https://scholar.google.com/citations?user=MdGRPEIAAAAJ", mark: <SiGooglescholar />, color: "#3b78e7" },
+  { name: "IEEE Xplore Author", id: "558499634350032", href: "https://ieeexplore.ieee.org/author/558499634350032", mark: <SiIeee />, color: "#00629b" },
+  { name: "dblp", id: "378/9900", href: "https://dblp.org/pid/378/9900.html", mark: <SiDblp />, color: "#3a6ea5" },
+  { name: "OpenAlex", id: "A5017615021", href: "https://openalex.org/A5017615021", mark: "OA", color: "#4b5563" },
+  { name: "Frontiers Loop", id: "2725038", href: "https://loop.frontiersin.org/people/2725038/overview", mark: "Lo", color: "#8b3fc7" },
+  { name: "ResearchGate", id: "Mritunjay-Shall-Peelam-2", href: "https://www.researchgate.net/profile/Mritunjay-Shall-Peelam-2", mark: <SiResearchgate />, color: "#00a08a" },
 ];
 
+/** motion.ts copies the ID when a data-copy button is pressed. */
 function ResearcherIds() {
   return (
     <ul className="researcher-ids">
-      {researcherIds.map(({ name, id, href }) => (
-        <li key={name}>
+      {researcherIds.map(({ name, id, href, mark, color }) => (
+        <li key={name} style={{ "--brand": color } as React.CSSProperties}>
+          <span className="id-mark" aria-hidden="true">
+            {mark}
+          </span>
           <a href={href} target="_blank" rel="noreferrer">
-            <span>{name}</span>
+            <span>
+              {name} <ExternalLink size={13} aria-hidden="true" />
+            </span>
             <strong>{id}</strong>
-            <ExternalLink size={15} aria-hidden="true" />
           </a>
+          <button type="button" className="copy-id" data-copy={id} aria-label={`Copy ${name}: ${id}`}>
+            <Copy size={15} aria-hidden="true" /> <span>Copy</span>
+          </button>
         </li>
       ))}
     </ul>
+  );
+}
+
+/** The counts below it come from Firebase, which the Scholar updater refreshes. */
+function LiveNote() {
+  return (
+    <p className="live-note">
+      <span className="firebase-live-dot" aria-hidden="true" /> Live citations from Google Scholar
+    </p>
   );
 }
 
@@ -1073,7 +1093,11 @@ function PublicationCard({
         rel="noreferrer"
         title="View this paper and its citations on Google Scholar"
       >
-        <strong>{citationsCount}</strong> {citationsCount === 1 ? "citation" : "citations"}
+        <AnimatedCount value={citationsCount} />
+        <small>
+          <span className="firebase-live-dot" aria-hidden="true" />
+          {citationsCount === 1 ? "citation" : "citations"}
+        </small>
       </a>
     </article>
   );
@@ -1117,7 +1141,7 @@ function useScholarMetrics() {
   return metrics;
 }
 
-function SiteFooter() {
+function SiteFooter({ krishna }: { krishna: boolean }) {
   const [visitorTotal, setVisitorTotal] = useState<number>(14850);
   const scholar = useScholarMetrics();
 
@@ -1162,7 +1186,7 @@ function SiteFooter() {
   ] as const;
 
   return (
-    <SeaFooter>
+    <SeaFooter krishna={krishna}>
       <div className="footer-columns">
         <section className="footer-about" aria-label="Contact">
           <h2>Dr. Mritunjay Shall Peelam</h2>
@@ -1277,32 +1301,25 @@ function HomePage() {
   }, []);
 
   const papers = chartPapers(liveCitationsMap);
-  const mostCited = publications
-    .map((publication) => ({
-      publication,
-      citations: getCitationCount(publication.title, liveCitationsMap, publication.citations),
-    }))
-    .sort((a, b) => b.citations - a.citations)
-    .slice(0, 6);
-
   return (
     <>
       <section className="home-hero">
         <SeaCanvas kind="hero" />
         <div className="home-hero-inner">
           <div className="home-hero-text">
-            <h1>
-              <span className="name-light">Dr. Mritunjay Shall Peelam</span>
-            </h1>
-            <p className="home-role">
-              Assistant Professor (Selection Grade) & Research Faculty at{" "}
-              <a href="https://www.upes.ac.in/">UPES Dehradun, Uttarakhand</a>
-            </p>
+            <div className="name-block">
+              <h1>
+                <span className="name-light">Dr. Mritunjay Shall Peelam</span>
+              </h1>
+              <p>
+                <span>Assistant Professor (Selection Grade)</span> <span>Senior Member, IEEE</span>
+              </p>
+              <p>
+                <a href="#recognition">World Top 1% Scholar, ScholarlyIndex 2026</a>{" "}
+                <a href="https://www.upes.ac.in/">UPES Dehradun</a>
+              </p>
+            </div>
             <ul className="home-credentials">
-              <li>
-                <a href="#recognition">World Top 1% Scholar, ScholarlyIndex 2026</a>
-              </li>
-              <li>Senior Member, IEEE</li>
               <li>
                 Ph.D. from <a href="https://www.bits-pilani.ac.in/">BITS Pilani, Pilani Campus</a>
               </li>
@@ -1345,6 +1362,9 @@ function HomePage() {
             </div>
           </div>
           <div className="home-portrait" data-portrait="">
+            <div className="home-globe">
+              <SeaCanvas kind="globe" />
+            </div>
             <div className="home-portrait-photo">
               <img
                 src={sitePublicPath("/media/profile.png")}
@@ -1408,12 +1428,12 @@ function HomePage() {
           <SectionTitle>News</SectionTitle>
           <div className="news-table">
             {news.map((item) => (
-              <div className="news-row" key={`${item.date}-${item.text}`}>
-                <time>{item.date}</time>
-                <p>
+              <div className={`news-row ${item.badge ? "is-new" : ""}`} key={`${item.date}-${item.text}`}>
+                <time>
+                  {item.date}
                   {item.badge && <span className="new-badge">{item.badge}</span>}
-                  {item.text}
-                </p>
+                </time>
+                <p>{item.text}</p>
               </div>
             ))}
           </div>
@@ -1461,6 +1481,7 @@ function HomePage() {
 
       <section className="home-section">
         <SectionTitle>Selected Publications</SectionTitle>
+        <LiveNote />
         <div className="publication-list">
           {selectedPublications.map((publication, index) => (
             <PublicationCard
@@ -1479,33 +1500,21 @@ function HomePage() {
         </Link>
       </section>
 
-      <section className="home-section" id="research-graphs">
+      <section className="home-section night-band" id="research-graphs">
         <SectionTitle>Research in Numbers</SectionTitle>
         <div className="chart-grid-layout">
           <CitationGrowth readings={citationReadings(metrics.total_citations)} />
+          <CitationsPerYear years={scholarSnapshot.citations_per_year} total={metrics.total_citations} />
           <PapersPerYear papers={papers} />
-          <CitationsByYear papers={papers} />
           <CoauthorNetwork papers={papers} />
         </div>
-      </section>
-
-      <section className="home-section">
-        <SectionTitle>Most Cited Papers</SectionTitle>
-        <ol className="cited-list">
-          {mostCited.map(({ publication, citations }) => (
-            <li key={publication.title}>
-              <a href={getScholarPaperUrl(publication.title)} target="_blank" rel="noreferrer">
-                {publication.title}
-              </a>
-              <strong>{citations}</strong>
-              <span
-                className="cited-bar"
-                data-bar=""
-                style={{ width: `${(100 * citations) / mostCited[0].citations}%` }}
-              />
-            </li>
-          ))}
-        </ol>
+        <h2 className="night-heading">Most Cited Papers</h2>
+        <div className="chart-grid-layout">
+          <MostCitedChart papers={papers} linkFor={getScholarPaperUrl} />
+          <CitationShare papers={papers} total={metrics.total_citations} />
+          <CitationRate papers={papers} />
+          <PaperTimeline papers={papers} />
+        </div>
       </section>
 
       <section className="home-section">
@@ -1594,6 +1603,16 @@ function getImpactFactor(tags: string[]): number {
   return 0;
 }
 
+const isFirstAuthor = (publication: Publication) => publication.authors.startsWith("Mritunjay Shall Peelam");
+
+const sortOptions = [
+  { key: "year-desc", label: "Year" },
+  { key: "impact-desc", label: "Impact factor" },
+  { key: "quartile", label: "Quartile" },
+  { key: "first-author", label: "First author" },
+  { key: "citations-desc", label: "Citations" },
+];
+
 const publicationYears = [...new Set(publications.map((publication) => publication.year))].sort((a, b) => b - a);
 
 function PublicationsPage() {
@@ -1626,6 +1645,8 @@ function PublicationsPage() {
       list = [...list].sort((a, b) => a.year - b.year);
     } else if (sortBy === "impact-desc") {
       list = [...list].sort((a, b) => getImpactFactor(b.tags) - getImpactFactor(a.tags));
+    } else if (sortBy === "first-author") {
+      list = [...list].sort((a, b) => Number(isFirstAuthor(b)) - Number(isFirstAuthor(a)) || b.year - a.year);
     } else if (sortBy === "citations-desc") {
       list = [...list].sort((a, b) => {
         const citA = getCitationCount(a.title, liveCitationsMap, a.citations);
@@ -1637,11 +1658,18 @@ function PublicationsPage() {
     return list;
   }, [query, year, sortBy, liveCitationsMap]);
 
-  // Sorted by year, the list gets one heading per year; other orders run straight through.
-  const groups: { year?: number; list: Publication[] }[] = sortBy.startsWith("year")
-    ? [...new Set(filteredAndSorted.map((publication) => publication.year))].map((value) => ({
-        year: value,
-        list: filteredAndSorted.filter((publication) => publication.year === value),
+  // Year, quartile and first author give the list headings; the other orders run straight through.
+  const groupOf: ((publication: Publication) => string) | null = sortBy.startsWith("year")
+    ? (publication) => String(publication.year)
+    : sortBy === "quartile"
+      ? (publication) => (getQuartileRank(publication.tags) < 5 ? `Q${getQuartileRank(publication.tags)}` : "Other")
+      : sortBy === "first-author"
+        ? (publication) => (isFirstAuthor(publication) ? "First author" : "Co-author")
+        : null;
+  const groups: { label?: string; list: Publication[] }[] = groupOf
+    ? [...new Set(filteredAndSorted.map(groupOf))].map((label) => ({
+        label,
+        list: filteredAndSorted.filter((publication) => groupOf(publication) === label),
       }))
     : [{ list: filteredAndSorted }];
 
@@ -1663,18 +1691,6 @@ function PublicationsPage() {
             aria-label="Search publications"
           />
         </label>
-        <select
-          value={sortBy}
-          onChange={(event) => setSortBy(event.target.value)}
-          aria-label="Sort by"
-          className="toolbar-sort-select"
-        >
-          <option value="year-desc">Newest first</option>
-          <option value="year-asc">Oldest first</option>
-          <option value="citations-desc">Most cited</option>
-          <option value="impact-desc">Highest impact factor</option>
-          <option value="quartile">Quartile (Q1 to Q4)</option>
-        </select>
         <div className="year-filter" role="group" aria-label="Filter by year">
           {["all", ...publicationYears].map((value) => (
             <button
@@ -1687,15 +1703,35 @@ function PublicationsPage() {
             </button>
           ))}
         </div>
+        <div className="sort-options" role="group" aria-label="Sort publications">
+          <span aria-hidden="true">Sort by</span>
+          {sortOptions.map(({ key, label }) => {
+            const pressed = sortBy === key || (key === "year-desc" && sortBy === "year-asc");
+            return (
+              <button
+                type="button"
+                key={key}
+                aria-pressed={pressed}
+                onClick={() => setSortBy(key === "year-desc" && sortBy === "year-desc" ? "year-asc" : key)}
+              >
+                {label}
+                {key === "year-desc" && pressed && (
+                  <i aria-label={sortBy === "year-asc" ? "oldest first" : "newest first"}>{sortBy === "year-asc" ? "↑" : "↓"}</i>
+                )}
+              </button>
+            );
+          })}
+        </div>
+        <LiveNote />
         <span className="result-count" role="status">
           Showing {filteredAndSorted.length} of {publications.length}
         </span>
       </div>
       {groups.map((group) => (
-        <section className={`publication-group ${group.year ? "" : "is-flat"}`} key={group.year ?? "all"}>
-          {group.year && (
+        <section className={`publication-group ${group.label ? "" : "is-flat"}`} key={group.label ?? "all"}>
+          {group.label && (
             <h2>
-              {group.year}
+              {group.label}
               <span>{group.list.length === 1 ? "1 paper" : `${group.list.length} papers`}</span>
             </h2>
           )}
@@ -1719,9 +1755,11 @@ function PublicationsPage() {
       {filteredAndSorted.length === 0 && (
         <p className="publication-empty">No publication matches this search. Try another word or choose All years.</p>
       )}
-      <div className="chart-grid-layout publication-charts">
+      <div className="night-band publication-charts">
+      <div className="chart-grid-layout">
         <HIndexChart papers={scholarSnapshot.papers} hIndex={scholarSnapshot.h_index} />
         <QuartileChart papers={chartPapers(liveCitationsMap)} />
+      </div>
       </div>
     </section>
   );
@@ -4123,7 +4161,7 @@ export function PortfolioApp({ section = "home" }: { section?: string }) {
         onSearch={() => setSearchOpen(true)}
       />
       <main className="site-main" key={safeSection}>{content}</main>
-      <SiteFooter />
+      <SiteFooter krishna={safeSection === "home"} />
       {searchOpen && <SearchDialog onClose={() => setSearchOpen(false)} />}
     </div>
   );

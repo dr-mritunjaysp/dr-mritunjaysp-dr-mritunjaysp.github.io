@@ -30,9 +30,42 @@ const GLOW_SELECTOR =
 
 const EASE_OUT = "cubic-bezier(.2,.8,.2,1)";
 
+/** Copies the text of a data-copy button and says so on the button for a moment. */
+function startCopy(): () => void {
+  const copy = async (event: MouseEvent) => {
+    const button = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-copy]") : null;
+    if (!button) return;
+    const text = button.dataset.copy ?? "";
+    let done = true;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // Older browsers and embedded pages: copy from a hidden field instead.
+      const field = document.createElement("textarea");
+      field.value = text;
+      field.style.cssText = "position:fixed;opacity:0";
+      document.body.append(field);
+      field.select();
+      done = document.execCommand("copy");
+      field.remove();
+    }
+    const label = button.querySelector("span");
+    if (!label) return;
+    label.textContent = done ? "Copied" : "Press Ctrl+C";
+    button.classList.add("is-copied");
+    window.setTimeout(() => {
+      label.textContent = "Copy";
+      button.classList.remove("is-copied");
+    }, 1800);
+  };
+  document.addEventListener("click", copy);
+  return () => document.removeEventListener("click", copy);
+}
+
 function countUp(element: HTMLElement) {
   const start = performance.now();
-  const duration = 1200;
+  const duration = 2200;
+  element.textContent = "0";
   const frame = (now: number) => {
     // Read the target each frame, because the live count can change meanwhile.
     const target = Number(element.dataset.count);
@@ -123,7 +156,12 @@ function startTooltips(): () => void {
 }
 
 export function startMotion(root: ParentNode): () => void {
-  const stopTooltips = startTooltips();
+  const stopTips = startTooltips();
+  const stopCopy = startCopy();
+  const stopTooltips = () => {
+    stopTips();
+    stopCopy();
+  };
   if (
     !("IntersectionObserver" in window) ||
     window.matchMedia("(prefers-reduced-motion: reduce)").matches

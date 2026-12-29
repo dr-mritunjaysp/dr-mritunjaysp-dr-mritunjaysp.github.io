@@ -26,7 +26,7 @@ float fbm(vec2 p) { return .5 * noise(p) + .3 * noise(p * 2.1 + 7.) + .2 * noise
 // Long flat troughs and narrow crests that lean the way they travel.
 float crest(float phase, float sharp) {
   float s = sin(phase * .5 + .22 * sin(phase));
-  return pow(1. - sqrt(s * s + .012), sharp);
+  return pow(max(0., 1. - sqrt(s * s + .012)), sharp);
 }
 float swell(float x, float row) {
   float go = t * (.62 + row * .13), at = x + row * 5.7;

@@ -7,6 +7,7 @@ import {
   buildFirebaseScholarUpdate,
   parseGoogleScholarProfileHtml,
   writeSnapshotIfChanged,
+  parseCitationsPerYear,
 } from "../scripts/update-google-scholar.mjs";
 
 const profileHtml = `
@@ -95,4 +96,17 @@ test("keeps one citation reading per day for the growth graph", async () => {
       ["2026-09-13", total + 2],
     ],
   );
+});
+
+test("reads citations per year as Google Scholar draws them, with empty years as zero", () => {
+  const html = `<div class="gsc_md_hist_b">
+    <span class="gsc_g_t" style="right:72px">2024</span><span class="gsc_g_t" style="right:40px">2025</span><span class="gsc_g_t" style="right:8px">2026</span>
+    <a href="javascript:void(0)" class="gsc_g_a" style="right:77px;height:12px;z-index:3"><span class="gsc_g_al">45</span></a>
+    <a href="javascript:void(0)" class="gsc_g_a" style="right:13px;height:90px;z-index:1"><span class="gsc_g_al">395</span></a>
+  </div>`;
+  assert.deepEqual(parseCitationsPerYear(html), [
+    { year: 2024, citations: 45 },
+    { year: 2025, citations: 0 },
+    { year: 2026, citations: 395 },
+  ]);
 });

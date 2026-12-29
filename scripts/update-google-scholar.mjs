@@ -77,6 +77,24 @@ function parseMetricValues(html) {
   ).filter(Number.isFinite);
 }
 
+/** The yearly bars beside a profile. Years without a citation have no bar, so bars are matched to years by place. */
+export function parseCitationsPerYear(html) {
+  const place = (style) => Number.parseInt(style.match(/right:\s*(-?\d+)px/)?.[1] ?? "", 10);
+  const chart = html.match(/<div\b[^>]*\bclass=["']gsc_md_hist_b["'][^>]*>([\s\S]*?)<\/div>/i)?.[1] ?? "";
+  const years = Array.from(
+    chart.matchAll(/<span\b[^>]*\bclass=["']gsc_g_t["'][^>]*\bstyle=["']([^"']*)["'][^>]*>(\d{4})<\/span>/gi),
+    (match) => ({ at: place(match[1]), year: Number(match[2]) }),
+  );
+  const bars = Array.from(
+    chart.matchAll(/<a\b[^>]*\bclass=["']gsc_g_a["'][^>]*\bstyle=["']([^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi),
+    (match) => ({ at: place(match[1]), citations: Number.parseInt(textContent(match[2]), 10) || 0 }),
+  );
+  return years.map(({ at, year }) => ({
+    year,
+    citations: bars.find((bar) => Math.abs(bar.at - at) < 12)?.citations ?? 0,
+  }));
+}
+
 function parsePapers(html) {
   const papers = [];
 
@@ -135,6 +153,7 @@ export function parseGoogleScholarProfileHtml(
     h_index: metrics[2],
     i10_index: metrics[4],
     papers,
+    citations_per_year: parseCitationsPerYear(html),
     profile_url: GOOGLE_SCHOLAR_PROFILE_URL,
     fetched_at: fetchedAt,
     source: "google-scholar",
@@ -167,6 +186,10 @@ export function withHistory(snapshot, previous) {
   const earlier = (previous?.history ?? []).filter((reading) => reading.date !== date);
   return {
     ...snapshot,
+    // Keep the last good yearly bars if a page came without them.
+    citations_per_year: snapshot.citations_per_year?.length
+      ? snapshot.citations_per_year
+      : previous?.citations_per_year ?? [],
     history: [
       ...earlier,
       { date, citations: snapshot.total_citations, h_index: snapshot.h_index },

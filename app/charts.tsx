@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { SeaCanvas } from "./Sea";
 
 /**
  * Graphs of the publication record. They are plain HTML and SVG, so they are
@@ -120,6 +121,20 @@ export function CitationGrowth({ readings }: { readings: Reading[] }) {
         ))}
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" data-draw="" aria-hidden="true">
           <polygon points={`0,100 ${line} 100,100`} />
+          <defs>
+            <linearGradient id="growth-stroke" x1="0" x2="1">
+              <stop offset="0" stopColor="#6d7dff" />
+              <stop offset="0.55" stopColor="#4cc3ff" />
+              <stop offset="1" stopColor="#7dffe0" />
+            </linearGradient>
+            <linearGradient id="growth-fill" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stopColor="#4cc3ff" stopOpacity="0.42" />
+              <stop offset="1" stopColor="#6d7dff" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <polyline points={line} />
+        </svg>
+        <svg className="growth-light" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <polyline points={line} />
         </svg>
         {months.map((date) => (
@@ -140,12 +155,14 @@ export function CitationGrowth({ readings }: { readings: Reading[] }) {
                   width: `${right - left}%`,
                   "--at": `${right > left ? (100 * (x(reading.date) - left)) / (right - left) : 0}%`,
                   "--y": `${y(reading.citations)}%`,
+                  "--when": `${(x(reading.date) * 0.045).toFixed(2)}s`,
                 } as CSSProperties
               }
               data-tip={`${reading.citations} citations|${LONG_DATE.format(time(reading.date))}`}
             />
           );
         })}
+        <strong className="growth-now">{last.citations}</strong>
       </div>
     </ChartCard>
   );
@@ -155,8 +172,8 @@ function Columns({ items, unit }: { items: { label: string; value: number }[]; u
   const most = Math.max(...items.map((item) => item.value));
   return (
     <div className="column-chart">
-      {items.map((item) => (
-        <div key={item.label} data-tip={`${item.value} ${unit}|${item.label}`} tabIndex={0}>
+      {items.map((item, index) => (
+        <div key={item.label} style={{ "--when": `${index * 0.35}s` } as CSSProperties} data-tip={`${item.value} ${unit}|${item.label}`} tabIndex={0}>
           <span className="column-space">
             <strong>{item.value}</strong>
             <span className="column" data-rise="" style={{ height: `${(82 * item.value) / most}%` }} />
@@ -195,17 +212,193 @@ export function PapersPerYear({ papers }: { papers: ChartPaper[] }) {
   );
 }
 
-export function CitationsByYear({ papers }: { papers: ChartPaper[] }) {
-  const items = byYear(papers, (paper) => paper.citations);
+/** The same years, bars and right-hand scale as the "Cited by" graph on Google Scholar. */
+export function CitationsPerYear({ years, total }: { years: { year: number; citations: number }[]; total: number }) {
+  const most = Math.max(...years.map((item) => item.citations));
+  const scale = ticks(0, most).filter((value, index, all) => !index || all[index - 1] < most);
+  const high = scale[scale.length - 1];
+  const sum = years.reduce((before, item) => before + item.citations, 0);
   return (
     <ChartCard
-      title="Citations by publication year"
-      note="All citations so far, grouped by the year each paper came out."
-      source="Google Scholar counts for the papers on this site."
-      columns={["Publication year", "Citations"]}
-      rows={items.map((item) => [item.label, item.value])}
+      title="Citations per year"
+      note={`Citations received in each year, as on Google Scholar. These years add up to ${sum}, and the profile total is ${total}.`}
+      source="the Cited by graph on the Google Scholar profile."
+      columns={["Year", "Citations received"]}
+      rows={years.map((item) => [item.year, item.citations])}
     >
-      <Columns items={items} unit="citations" />
+      <div className="scholar-chart">
+        {scale.map((value) => (
+          <span key={value} className="chart-grid" style={{ bottom: `${(100 * value) / high}%` }}>
+            <b>{value}</b>
+          </span>
+        ))}
+        {years.map((item, index) => (
+          <div
+            key={item.year}
+            style={{ "--when": `${index * 0.35}s` } as CSSProperties}
+            data-tip={`${item.citations} citations|received in ${item.year}`}
+            tabIndex={0}
+          >
+            <strong>{item.citations}</strong>
+            <span className="column" data-rise="" style={{ height: `${(100 * item.citations) / high}%` }} />
+            <span className="column-label">{item.year}</span>
+          </div>
+        ))}
+      </div>
+    </ChartCard>
+  );
+}
+
+const byCitations = (papers: ChartPaper[]) => [...papers].sort((a, b) => b.citations - a.citations);
+
+export function MostCitedChart({ papers, linkFor }: { papers: ChartPaper[]; linkFor: (title: string) => string }) {
+  const top = byCitations(papers).slice(0, 10);
+  return (
+    <ChartCard
+      wide
+      title="Top 10 papers"
+      note="Ranked by citations. Each title opens the paper on Google Scholar."
+      source="Google Scholar counts for the papers on this site."
+      columns={["Paper", "Year", "Citations"]}
+      rows={top.map((paper) => [paper.title, paper.year, paper.citations])}
+    >
+      <ol className="race-chart">
+        {top.map((paper, index) => (
+          <li key={paper.title} style={{ "--when": `${index * 0.18}s` } as CSSProperties}>
+            <b>{index + 1}</b>
+            <a href={linkFor(paper.title)} target="_blank" rel="noreferrer">
+              {paper.title}
+            </a>
+            <strong data-count={paper.citations}>{paper.citations}</strong>
+            <span className="race-track">
+              <span data-bar="" style={{ width: `${(100 * paper.citations) / top[0].citations}%` }} />
+            </span>
+          </li>
+        ))}
+      </ol>
+    </ChartCard>
+  );
+}
+
+export function CitationShare({ papers, total }: { papers: ChartPaper[]; total: number }) {
+  const top = byCitations(papers).slice(0, 5);
+  const sum = top.reduce((before, paper) => before + paper.citations, 0);
+  const share = Math.round((100 * sum) / total);
+  const around = 2 * Math.PI * 42;
+  return (
+    <ChartCard
+      title="Weight of the top five"
+      note={`The five most cited papers hold ${sum} of the ${total} citations.`}
+      source="Google Scholar profile."
+      columns={["Paper", "Citations"]}
+      rows={top.map((paper) => [paper.title, paper.citations])}
+    >
+      <div className="ring-chart" tabIndex={0} data-tip={`${share}%|${sum} of ${total} citations`}>
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="ring-stroke" x1="0" x2="1" y1="1" y2="0">
+              <stop offset="0" stopColor="#6d7dff" />
+              <stop offset="1" stopColor="#7dffe0" />
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="42" />
+          <circle className="ring-value" cx="50" cy="50" r="42" strokeDasharray={`${(around * share) / 100} ${around}`} />
+        </svg>
+        <span className="ring-light" aria-hidden="true" />
+        <p>
+          <strong>
+            <span data-count={share}>{share}</span>%
+          </strong>
+          of all citations
+        </p>
+      </div>
+    </ChartCard>
+  );
+}
+
+export function CitationRate({ papers }: { papers: ChartPaper[] }) {
+  // Counts the publication year itself, so a paper from this year has one year.
+  const now = 2026;
+  const items = papers
+    .filter((paper) => paper.year <= now)
+    .map((paper) => ({ ...paper, rate: paper.citations / (now - paper.year + 1) }))
+    .sort((a, b) => b.rate - a.rate)
+    .slice(0, 6);
+  return (
+    <ChartCard
+      title="Fastest growing"
+      note="Citations divided by years since publication, counted to 2026."
+      source="worked out from Google Scholar counts."
+      columns={["Paper", "Citations a year"]}
+      rows={items.map((item) => [item.title, item.rate.toFixed(1)])}
+    >
+      <ol className="rate-chart">
+        {items.map((item, index) => (
+          <li
+            key={item.title}
+            tabIndex={0}
+            style={{ "--when": `${index * 0.2}s` } as CSSProperties}
+            data-tip={`${item.rate.toFixed(1)} a year|${item.title}`}
+          >
+            <span>{item.title.split(/[:(]/)[0]}</span>
+            <strong>{Math.round(item.rate)}</strong>
+            <i>
+              <i data-bar="" style={{ width: `${(100 * item.rate) / items[0].rate}%` }} />
+            </i>
+          </li>
+        ))}
+      </ol>
+    </ChartCard>
+  );
+}
+
+export function PaperTimeline({ papers }: { papers: ChartPaper[] }) {
+  const years = papers.map((paper) => paper.year);
+  const first = Math.min(...years);
+  const last = Math.max(...years);
+  const scale = ticks(0, Math.max(...papers.map((paper) => paper.citations)));
+  const high = scale[scale.length - 1];
+  return (
+    <ChartCard
+      wide
+      title="Every paper by year and citations"
+      note={`Each light is one paper. Higher means more citations. ${papers.length} papers, ${first} to ${last}.`}
+      source="Google Scholar counts for the papers on this site."
+      columns={["Paper", "Year", "Citations"]}
+      rows={byCitations(papers).map((paper) => [paper.title, paper.year, paper.citations])}
+    >
+      <div className="star-chart">
+        {scale.map((value) => (
+          <span key={value} className="chart-grid" style={{ bottom: `${(100 * value) / high}%` }}>
+            <b>{value}</b>
+          </span>
+        ))}
+        {Array.from({ length: last - first + 1 }, (_, index) => {
+          const list = byCitations(papers.filter((paper) => paper.year === first + index));
+          return (
+            <div key={index}>
+              {list.map((paper, place) => (
+                <span
+                  key={paper.title}
+                  className="star"
+                  data-pop=""
+                  tabIndex={0}
+                  data-tip={`${paper.citations} citations|${paper.title}`}
+                  style={
+                    {
+                      // Side by side in rank order, so that equal counts do not cover each other.
+                      left: `${(100 * (place + 1)) / (list.length + 1)}%`,
+                      bottom: `${(100 * paper.citations) / high}%`,
+                      "--when": `${(index * 0.5 + place * 0.13).toFixed(2)}s`,
+                    } as CSSProperties
+                  }
+                />
+              ))}
+              <span className="column-label">{first + index}</span>
+            </div>
+          );
+        })}
+      </div>
     </ChartCard>
   );
 }
@@ -217,7 +410,7 @@ export function HIndexChart({ papers, hIndex }: { papers: { title: string; citat
     <ChartCard
       wide
       title={`Why the h-index is ${hIndex}`}
-      note={`${hIndex} papers have at least ${hIndex} citations each. They are the darker columns, above the dashed line.`}
+      note={`${hIndex} papers have at least ${hIndex} citations each. They are the bright columns that reach the dashed line.`}
       source="Google Scholar profile, papers ranked by citations."
       columns={["Rank", "Paper", "Citations"]}
       rows={ranked.map((paper, index) => [index + 1, paper.title, paper.citations])}
@@ -318,27 +511,9 @@ function coauthorGraph(papers: ChartPaper[]) {
     .filter(([name]) => name !== SELF)
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 
-  // Fixed places: the two most frequent authors in the middle, people with
-  // several shared papers around them, and everyone else on the outside.
-  const [closest, ...others] = people;
-  const inner = others.filter(([, papers]) => papers > 1);
-  const outer = others.filter(([, papers]) => papers === 1);
-  const left = Math.ceil(inner.length / 2);
-  const round = (value: number) => Math.round(value * 10) / 10;
   const nodes = [
-    { name: SELF, papers: counts.get(SELF) ?? 0, x: 50, y: 37 },
-    { name: closest[0], papers: closest[1], x: 50, y: 62 },
-    ...inner.map(([name, papers], index) => {
-      const onLeft = index % 2 === 0;
-      const size = onLeft ? left : inner.length - left;
-      const y = (100 * (Math.floor(index / 2) + 0.5)) / size;
-      const bend = Math.abs(y - 50) / 50;
-      return { name, papers, x: round(onLeft ? 21 + 11 * bend : 79 - 11 * bend), y: round(14 + 0.7 * y) };
-    }),
-    ...outer.map(([name, papers], index) => {
-      const angle = (2 * Math.PI * (index + 0.5)) / outer.length - Math.PI / 2;
-      return { name, papers, x: round(50 + 47 * Math.cos(angle)), y: round(48 + 45 * Math.sin(angle)) };
-    }),
+    { name: SELF, papers: counts.get(SELF) ?? 0 },
+    ...people.map(([name, papers]) => ({ name, papers })),
   ];
   const at = new Map(nodes.map((node, index) => [node.name, index]));
   const edges = [...links].map(([key, papers]) => {
@@ -354,44 +529,17 @@ export function CoauthorNetwork({ papers }: { papers: ChartPaper[] }) {
     <ChartCard
       wide
       title="Research network"
-      note={`${nodes.length - 1} named co-authors. A bigger circle means more papers together, and a line joins people who share a paper.`}
+      note={`${nodes.length - 1} named co-authors. Bigger and closer means more papers together. Drag to turn it, or point at a name to see its links.`}
       source="author names in the publication list on this site."
       columns={["Co-author", "Papers together"]}
       rows={nodes.slice(1).map((node) => [node.name, node.papers])}
     >
       <div className="network-chart">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          {edges.map(({ a, b, papers: shared }) => (
-            <line
-              key={`${a}-${b}`}
-              x1={nodes[a].x}
-              y1={nodes[a].y}
-              x2={nodes[b].x}
-              y2={nodes[b].y}
-              style={{ strokeWidth: Math.min(5, 0.8 + shared * 0.3) }}
-              data-a={a}
-              data-b={b}
-              className={a && b ? "" : "is-own"}
-            />
-          ))}
-        </svg>
-        {nodes.map((node, index) => {
-          const size = index ? 14 + Math.sqrt(node.papers) * 9 : 74;
-          return (
-            <span
-              key={node.name}
-              className={`network-node ${index ? "" : "is-self"} ${node.papers < 2 ? "is-small" : ""}`}
-              data-node={index}
-              data-pop=""
-              tabIndex={0}
-              data-tip={index ? `${node.papers} ${node.papers === 1 ? "paper" : "papers"} together|${node.name}` : `${papers.length} papers|${node.name}`}
-              style={{ left: `${node.x}%`, top: `${node.y}%`, "--size": `${size}px`, "--beat": `${5 + (index % 5)}s` } as CSSProperties}
-            >
-              <i />
-              <b>{node.name}</b>
-            </span>
-          );
-        })}
+        <SeaCanvas
+          kind="network"
+          graph={JSON.stringify({ nodes, edges })}
+          label={`Network of ${SELF} and ${nodes.length - 1} co-authors`}
+        />
       </div>
     </ChartCard>
   );

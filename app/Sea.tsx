@@ -5,7 +5,7 @@ import { seaPhotoCredits } from "./sea-credits";
 import { startSea, type SeaKind } from "./sea-scene";
 import { sitePublicPath } from "./site-public-path";
 
-export function SeaCanvas({ kind }: { kind: SeaKind }) {
+export function SeaCanvas({ kind, graph, label }: { kind: SeaKind; graph?: string; label?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -13,12 +13,36 @@ export function SeaCanvas({ kind }: { kind: SeaKind }) {
     return startSea(ref.current, kind, (name) => sitePublicPath(`/media/sea/${name}.webp`));
   }, [kind]);
 
-  return <canvas ref={ref} className="sea-canvas" data-sea={kind} aria-hidden="true" />;
+  return <canvas ref={ref} className="sea-canvas" data-sea={kind} data-graph={graph} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"} />;
 }
 
-export function SeaFooter({ children }: { children: ReactNode }) {
+/** Sunrise over the open sea, with Krishna playing the flute on a lotus. */
+function KrishnaScene() {
   return (
-    <footer className="site-footer" role="contentinfo">
+    <div className="krishna-scene">
+      <div className="krishna-rays" aria-hidden="true" />
+      <div className="krishna-float">
+        <span className="krishna-halo" aria-hidden="true" />
+        <img
+          src={sitePublicPath("/media/krishna-flute.webp")}
+          alt="Lord Krishna playing the flute, seated on a lotus in the middle of the ocean"
+          width={640}
+          height={863}
+        />
+      </div>
+      <div className="krishna-notes" aria-hidden="true">
+        {Array.from({ length: 12 }, (_, index) => (
+          <i key={index} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function SeaFooter({ children, krishna = false }: { children: ReactNode; krishna?: boolean }) {
+  return (
+    <footer className={krishna ? "site-footer has-krishna" : "site-footer"} role="contentinfo">
+      {krishna && <KrishnaScene />}
       <div className="sea-surface" aria-hidden="true">
         <SeaCanvas kind="waves" />
       </div>
@@ -28,7 +52,10 @@ export function SeaFooter({ children }: { children: ReactNode }) {
         <div className="sea-floor" />
       </div>
       <div className="sea-credit">
-        <p>© Copyright 2026 Dr. Mritunjay Shall Peelam. Last updated: December 29, 2026.</p>
+        <p>
+          © Copyright 2026 <strong>Dr. Mritunjay Shall Peelam</strong>
+          <span>Last updated: December 29, 2026</span>
+        </p>
         <details>
           <summary>Sea photo credits</summary>
           <p>
@@ -43,6 +70,9 @@ export function SeaFooter({ children }: { children: ReactNode }) {
             ))}
           </ul>
         </details>
+        <a className="back-to-top" href="#top">
+          Back to top <span aria-hidden="true">↑</span>
+        </a>
       </div>
     </footer>
   );

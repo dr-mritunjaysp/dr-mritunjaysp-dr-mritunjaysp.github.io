@@ -1,5 +1,5 @@
 {
-  "total_citations": 771,
+  "total_citations": 772,
   "h_index": 16,
   "i10_index": 17,
   "papers": [
@@ -96,7 +96,7 @@
     },
     {
       "title": "Machine learning techniques for Wi-Fi CSI-based recognition and sensing: A comprehensive review",
-      "citations": 18,
+      "citations": 19,
       "year": "2026",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:9ZlFYXVOiuMC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=5709288465619362501"
@@ -159,8 +159,30 @@
     }
   ],
   "profile_url": "https://scholar.google.com/citations?user=MdGRPEIAAAAJ&hl=en",
-  "fetched_at": "2026-12-27T14:36:39.839Z",
+  "fetched_at": "2026-12-29T09:57:00.000Z",
   "source": "google-scholar",
+  "citations_per_year": [
+    {
+      "year": 2022,
+      "citations": 2
+    },
+    {
+      "year": 2023,
+      "citations": 2
+    },
+    {
+      "year": 2024,
+      "citations": 45
+    },
+    {
+      "year": 2025,
+      "citations": 292
+    },
+    {
+      "year": 2026,
+      "citations": 395
+    }
+  ],
   "history": [
     {
       "date": "2026-09-12",
@@ -355,6 +377,11 @@
     {
       "date": "2026-12-27",
       "citations": 771,
+      "h_index": 16
+    },
+    {
+      "date": "2026-12-29",
+      "citations": 772,
       "h_index": 16
     }
   ]
