@@ -580,7 +580,7 @@ html {
   animation: none;
 }
 
-/* Contact strip and footer */
+/* Contact strip */
 :root:root .social-panel {
   margin-top: 56px;
   border: 0;
@@ -627,19 +627,6 @@ html {
   text-shadow: none;
   -webkit-text-fill-color: currentColor;
   animation: none;
-}
-
-.site-footer {
-  margin-top: 32px;
-  padding: 22px 18px 26px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.95rem;
-  text-align: center;
-}
-
-.site-footer p {
-  margin: 0;
 }
 
 @media (max-width: 760px) {

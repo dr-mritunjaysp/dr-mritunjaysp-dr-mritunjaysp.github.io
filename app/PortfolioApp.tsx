@@ -46,7 +46,7 @@ import {
 } from "react-icons/si";
 import { FaLinkedinIn, FaEnvelope, FaFileLines } from "react-icons/fa6";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { LottieIcon } from "./LottieIcon";
+import { SeaFooter } from "./SeaFooter";
 import { startMotion } from "./motion";
 import scholarSnapshot from "../public/data/google-scholar.json";
 import { CoursePdfViewer } from "./CoursePdfViewer";
@@ -3776,14 +3776,6 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
   );
 }
 
-function Footer() {
-  return (
-    <footer className="site-footer" role="contentinfo">
-      <p>© Copyright 2026 Dr. Mritunjay Shall Peelam. Last updated: December 29, 2026.</p>
-    </footer>
-  );
-}
-
 export function PortfolioApp({ section = "home" }: { section?: string }) {
   const validSections = [
     "home",
@@ -3975,7 +3967,7 @@ export function PortfolioApp({ section = "home" }: { section?: string }) {
       />
       <main className="site-main">{content}</main>
       <SocialStrip />
-      <Footer />
+      <SeaFooter />
       {searchOpen && <SearchDialog onClose={() => setSearchOpen(false)} />}
     </div>
   );
