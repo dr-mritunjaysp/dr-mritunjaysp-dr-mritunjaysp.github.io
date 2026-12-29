@@ -1074,21 +1074,24 @@
 /* ---------- Krishna on the ocean ---------- */
 .site-footer.has-krishna {
   --scene: clamp(320px, 34vw, 450px);
-  margin-top: 72px;
-  background-position: 0 calc(var(--scene) - 2px);
-  background-size: 100% calc(100% - var(--scene) + 2px);
+  /* Open sky above the crown, where the scene fades into the page. */
+  --sky: clamp(130px, 15vw, 210px);
+  margin-top: 0;
+  background-position: 0 calc(var(--scene) + var(--sky) - 2px);
+  background-size: 100% calc(100% - var(--scene) - var(--sky) + 2px);
 }
 
 .krishna-scene {
   position: relative;
   overflow: hidden;
-  height: var(--scene);
+  height: calc(var(--scene) + var(--sky));
   margin-bottom: calc(-1 * var(--waves));
-  background: linear-gradient(var(--bg), #d9ecff 22%, #ffe3c2 62%, #ffc98f 84%, #8fc7e6);
+  background: linear-gradient(#d9ecff 38%, #ffe3c2 70%, #ffc98f 88%, #8fc7e6);
+  mask: linear-gradient(transparent, rgba(0, 0, 0, 0.12) calc(var(--sky) * 0.35), rgba(0, 0, 0, 0.55) calc(var(--sky) * 0.72), #000 calc(var(--sky) + 24px));
 }
 
 :root[data-theme="dark"] .krishna-scene {
-  background: linear-gradient(transparent, #16225a 26%, #5a2d7a 58%, #e08a5a 86%, #1b6f9f);
+  background: linear-gradient(#0d1740, #16225a 38%, #5a2d7a 66%, #e08a5a 89%, #1b6f9f);
 }
 
 .krishna-scene + .sea-surface {
@@ -1097,12 +1100,13 @@
 
 .krishna-rays {
   position: absolute;
-  top: 38%;
+  top: calc(var(--sky) + var(--scene) * 0.38);
   left: 50%;
-  width: 1500px;
-  background: repeating-conic-gradient(from 0deg, rgba(255, 246, 214, 0.95) 0deg 3deg, transparent 8deg 15deg);
+  width: max(1500px, 125vw);
+  /* Both sides of a ray are soft, so that no jagged line shows. */
+  background: repeating-conic-gradient(from 0deg, transparent 0deg, rgba(255, 246, 214, 0.95) 4deg 5.5deg, transparent 10deg 15deg);
   aspect-ratio: 1;
-  mask: radial-gradient(closest-side, #000 12%, transparent 72%);
+  mask: radial-gradient(closest-side, #000 12%, rgba(0, 0, 0, 0.45) 40%, transparent 78%);
   opacity: 0.6;
   translate: -50% -50%;
   animation: rays-turn 90s linear infinite;
