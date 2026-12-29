@@ -1,0 +1,92 @@
+/** Where each part of the Ramcharitmanas begins and ends, by kand and doha number, and the picture that goes with it. */
+
+export type SceneName =
+  | "tulsi" | "kailash" | "birth" | "forest" | "bow" | "wedding" | "exile" | "boat" | "bharat" | "deer" | "jatayu"
+  | "shabari" | "hanuman" | "leap" | "vatika" | "lanka" | "setu" | "war" | "pushpak" | "darbar" | "crow";
+
+export type Part = { kand: number; from: number; to: number; hi: string; en: string; scene: SceneName };
+
+export const kands = [
+  { hi: "बाल काण्ड", en: "Bal Kand" },
+  { hi: "अयोध्या काण्ड", en: "Ayodhya Kand" },
+  { hi: "अरण्य काण्ड", en: "Aranya Kand" },
+  { hi: "किष्किन्धा काण्ड", en: "Kishkindha Kand" },
+  { hi: "सुन्दर काण्ड", en: "Sundar Kand" },
+  { hi: "लंका काण्ड", en: "Lanka Kand" },
+  { hi: "उत्तर काण्ड", en: "Uttar Kand" },
+] as const;
+
+const part = (kand: number, from: number, to: number, scene: SceneName, hi: string, en: string): Part => ({ kand, from, to, hi, en, scene });
+
+export const parts: Part[] = [
+  part(1, 1, 47, "tulsi", "मंगलाचरण और राम नाम की महिमा", "Opening prayers and the glory of Ram's name"),
+  part(1, 48, 103, "kailash", "सती की कथा और शिव-पार्वती विवाह", "Sati, and the wedding of Shiva and Parvati"),
+  part(1, 104, 187, "kailash", "शिव-पार्वती संवाद और अवतार के कारण", "Shiva tells Parvati why Ram was born"),
+  part(1, 188, 205, "birth", "श्रीराम का जन्म और बाल लीला", "Ram's birth and childhood"),
+  part(1, 206, 211, "forest", "विश्वामित्र की यज्ञ रक्षा और अहल्या उद्धार", "With Vishwamitra, and Ahalya set free"),
+  part(1, 212, 239, "forest", "जनकपुर दर्शन और पुष्प वाटिका", "Janakpur and the flower garden"),
+  part(1, 240, 267, "bow", "सीता स्वयंवर और धनुष भंग", "Sita's swayamvar and the breaking of the bow"),
+  part(1, 268, 285, "bow", "परशुराम संवाद", "The meeting with Parashuram"),
+  part(1, 286, 361, "wedding", "श्रीराम और सीता का विवाह", "The wedding of Ram and Sita"),
+  part(2, 1, 11, "wedding", "राज्याभिषेक की तैयारी", "Ayodhya prepares to crown Ram"),
+  part(2, 12, 99, "exile", "कैकेयी के वरदान और वन गमन", "Kaikeyi's boons and the exile"),
+  part(2, 100, 113, "boat", "केवट प्रसंग और गंगा पार", "Kevat takes them across the Ganga"),
+  part(2, 114, 141, "boat", "वन मार्ग और चित्रकूट निवास", "The forest road to Chitrakoot"),
+  part(2, 142, 156, "exile", "सुमंत्र की वापसी और दशरथ का देह त्याग", "Sumantra returns, and Dasharatha dies"),
+  part(2, 157, 237, "exile", "भरत का आगमन और चित्रकूट की यात्रा", "Bharat returns and sets out for Chitrakoot"),
+  part(2, 238, 326, "bharat", "भरत मिलाप और चरण पादुका", "Bharat meets Ram and takes his sandals"),
+  part(3, 1, 16, "deer", "ऋषियों से भेंट और पंचवटी निवास", "The sages, and life at Panchavati"),
+  part(3, 17, 22, "deer", "शूर्पणखा और खर-दूषण", "Shurpanakha, Khar and Dushan"),
+  part(3, 23, 27, "deer", "मारीच और सोने का मृग", "Marich and the golden deer"),
+  part(3, 28, 33, "jatayu", "सीता हरण और जटायु", "Sita is taken, and Jatayu fights"),
+  part(3, 34, 46, "shabari", "शबरी की भक्ति और पंपा सरोवर", "Shabari's devotion and Pampa lake"),
+  part(4, 1, 11, "hanuman", "हनुमान मिलन, सुग्रीव से मित्रता और बालि", "Hanuman, Sugriva and Bali"),
+  part(4, 12, 17, "hanuman", "वर्षा और शरद ऋतु का वर्णन", "The rains and the autumn"),
+  part(4, 18, 30, "hanuman", "सीता की खोज", "The search for Sita"),
+  part(5, 1, 5, "leap", "हनुमान का समुद्र लाँघना और लंका प्रवेश", "Hanuman crosses the ocean to Lanka"),
+  part(5, 6, 17, "vatika", "विभीषण से भेंट और अशोक वाटिका", "Vibhishan, and Sita in the Ashok garden"),
+  part(5, 18, 26, "lanka", "रावण की सभा और लंका दहन", "Ravana's court and the burning of Lanka"),
+  part(5, 27, 35, "hanuman", "सीता का संदेश लेकर वापसी", "Hanuman returns with Sita's message"),
+  part(5, 36, 60, "setu", "विभीषण की शरणागति और समुद्र से विनय", "Vibhishan finds refuge, and Ram at the sea"),
+  part(6, 1, 16, "setu", "सेतु निर्माण और लंका में प्रवेश", "The bridge to Lanka"),
+  part(6, 17, 38, "war", "अंगद-रावण संवाद", "Angad in Ravana's court"),
+  part(6, 39, 61, "war", "युद्ध का आरंभ, लक्ष्मण मूर्छा और संजीवनी", "War begins; Lakshman falls and is healed"),
+  part(6, 62, 78, "war", "कुंभकर्ण और मेघनाद का वध", "The fall of Kumbhakarna and Meghnad"),
+  part(6, 79, 105, "war", "राम-रावण युद्ध", "The battle of Ram and Ravana"),
+  part(6, 106, 121, "pushpak", "सीता मिलन और पुष्पक विमान से वापसी", "Sita returns, and the flight home"),
+  part(7, 1, 10, "pushpak", "भरत से मिलन और अयोध्या में स्वागत", "Ayodhya welcomes Ram home"),
+  part(7, 11, 52, "darbar", "राज्याभिषेक और राम राज्य", "The coronation and Ram Rajya"),
+  part(7, 53, 96, "crow", "गरुड़ और काकभुशुण्डि संवाद", "Garuda and Kakabhushundi"),
+  part(7, 97, 130, "crow", "कलियुग वर्णन, ज्ञान और भक्ति", "Kaliyug, knowledge and devotion"),
+];
+
+export function partAt(kand: number, doha: number): Part | undefined {
+  return parts.find((item) => item.kand === kand && doha >= item.from && doha <= item.to);
+}
+
+type Weather = "petals" | "embers" | "snow" | "rain" | "fireflies" | "lamps" | "motes";
+
+/** How each picture moves. Water and sky come from the picture's own mask; focus is the part to keep in view on a phone. */
+export const sceneMotion: Record<SceneName, { weather: Weather; fire?: number; storm?: boolean; focus?: number; alt: string }> = {
+  tulsi: { weather: "lamps", focus: 0.3, alt: "Tulsidas writing beside the Ganga at dawn" },
+  kailash: { weather: "snow", focus: 0.36, alt: "Shiva and Parvati on Mount Kailash" },
+  birth: { weather: "petals", alt: "Dasharatha and Kausalya beside baby Ram's cradle" },
+  forest: { weather: "motes", focus: 0.45, alt: "Ram and Lakshman walking with Vishwamitra through the forest" },
+  bow: { weather: "motes", alt: "Ram lifting the bow of Shiva in Janaka's court" },
+  wedding: { weather: "petals", alt: "The wedding of Ram and Sita" },
+  exile: { weather: "motes", alt: "Ram, Sita and Lakshman leaving Ayodhya" },
+  boat: { weather: "motes", alt: "Kevat rowing Ram, Sita and Lakshman across the Ganga" },
+  bharat: { weather: "petals", alt: "Bharat receiving Ram's sandals at Chitrakoot" },
+  deer: { weather: "fireflies", alt: "The golden deer at Panchavati" },
+  jatayu: { weather: "rain", storm: true, alt: "Jatayu stopping Ravana's chariot" },
+  shabari: { weather: "petals", alt: "Shabari offering berries to Ram" },
+  hanuman: { weather: "rain", alt: "Hanuman meeting Ram and Lakshman" },
+  leap: { weather: "motes", focus: 0.62, alt: "Hanuman leaping across the ocean to Lanka" },
+  vatika: { weather: "fireflies", alt: "Hanuman giving Ram's ring to Sita in the Ashok garden" },
+  lanka: { weather: "embers", fire: 1, alt: "Hanuman over burning Lanka" },
+  setu: { weather: "motes", alt: "The vanaras building the bridge to Lanka" },
+  war: { weather: "embers", storm: true, alt: "Ram and Ravana in battle" },
+  pushpak: { weather: "lamps", alt: "The Pushpak Vimana arriving over Ayodhya" },
+  darbar: { weather: "petals", alt: "Ram and Sita on the throne of Ayodhya" },
+  crow: { weather: "motes", alt: "Kakabhushundi telling the story to Garuda" },
+};

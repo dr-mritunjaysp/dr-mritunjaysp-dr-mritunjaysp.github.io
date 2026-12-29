@@ -17,6 +17,12 @@ export function generateMetadata({ params }: { params: Promise<{ section: string
     if (section === "flip-clock") {
       return { title: "Flip Clock for Windows", description: "A native, customizable Windows flip clock screensaver. Explore its features and download the self-contained setup." };
     }
+    if (section === "ramayan") {
+      return {
+        title: "Ramayan · Ramcharitmanas with Hindi captions",
+        description: "Listen to the complete Ramcharitmanas by All India Radio, with the verses in Hindi as they are sung and a moving picture for each part of the story.",
+      };
+    }
     if (section === "posture-coach") {
       return {
         title: "Posture Coach · Private AI Exercise Form Tracking",

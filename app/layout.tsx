@@ -9,6 +9,7 @@ import "./apps.css";
 import "./frame.css";
 import "./publications.css";
 import "./live.css";
+import "./ramayan/ramayan.css";
 import { sitePublicPath } from "./site-public-path";
 
 const geistMono = Geist_Mono({

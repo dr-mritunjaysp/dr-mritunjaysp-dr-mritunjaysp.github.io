@@ -81,6 +81,7 @@ import { FilterVerseShell } from "./filterverse/FilterVerseShell";
 import { FingerCounterPage } from "./finger-counter/FingerCounterPage";
 import { PostureCoachApp } from "./posture-coach/PostureCoachApp";
 import { FlipClockPage } from "./flip-clock/FlipClockPage";
+import { RamayanPage } from "./ramayan/RamayanPage";
 import { sitePublicPath, stripSiteBasePath } from "./site-public-path";
 
 type SectionKey =
@@ -4134,7 +4135,7 @@ export function PortfolioApp({ section = "home" }: { section?: string }) {
       content = <ComingSoonPage kind="Bhagwatgita" />;
       break;
     case "ramayan":
-      content = <ComingSoonPage kind="Ramayan" />;
+      content = <RamayanPage />;
       break;
     case "quantum-computation":
       content = <ComingSoonPage kind="Quantum Computing" />;
