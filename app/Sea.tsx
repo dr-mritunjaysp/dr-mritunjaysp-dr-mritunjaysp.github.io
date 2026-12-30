@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { seaPhotoCredits } from "./sea-credits";
 import { startSea, type SeaKind } from "./sea-scene";
 import { sitePublicPath } from "./site-public-path";
+import { LotusStem } from "./LotusStem";
 import { RamScene } from "./ramayan/RamScene";
 
 export function SeaCanvas({ kind, graph, label }: { kind: SeaKind; graph?: string; label?: string }) {
@@ -51,18 +52,7 @@ function KrishnaScene() {
         height={160}
       />
       <div className="krishna-float">
-        <svg className="lotus-stem" viewBox="0 0 40 200" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="stem-green">
-              <stop offset="0" stopColor="#3f7f2c" />
-              <stop offset=".35" stopColor="#c4e88a" />
-              <stop offset=".6" stopColor="#7fbb4c" />
-              <stop offset="1" stopColor="#2c6424" />
-            </linearGradient>
-          </defs>
-          <path d="M8 0C10 60 15 90 12 200H29C31 100 29 60 33 0Z" fill="url(#stem-green)" />
-          <path d="m11 62-6-4 7 10ZM30 44l6-5-6 11ZM13 104l-7-4 7 10ZM30 88l6-5-6 11Z" fill="#3c7a2b" />
-        </svg>
+        <LotusStem />
         <span className="krishna-halo" aria-hidden="true" />
         <img
           src={sitePublicPath("/media/krishna-flute.webp")}
