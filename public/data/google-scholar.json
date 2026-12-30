@@ -1,5 +1,5 @@
 {
-  "total_citations": 772,
+  "total_citations": 774,
   "h_index": 16,
   "i10_index": 17,
   "papers": [
@@ -26,10 +26,17 @@
     },
     {
       "title": "A review on emergency vehicle management for intelligent transportation systems",
-      "citations": 71,
+      "citations": 72,
       "year": "2024",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:_FxGoFyzp5QC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13729872689521760260"
+    },
+    {
+      "title": "Future of connectivity: A comprehensive review of innovations and challenges in 7g smart networks",
+      "citations": 62,
+      "year": "2025",
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:KlAtU1dfN6UC",
+      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=7172045923725479815"
     },
     {
       "title": "Unlocking the potential of interconnected blockchains: A comprehensive study of cosmos blockchain interoperability",
@@ -37,13 +44,6 @@
       "year": "2024",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:roLk4NBRz8UC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=466942265117435416"
-    },
-    {
-      "title": "Future of connectivity: A comprehensive review of innovations and challenges in 7g smart networks",
-      "citations": 61,
-      "year": "2025",
-      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:KlAtU1dfN6UC",
-      "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=7172045923725479815"
     },
     {
       "title": "Enhancing security using quantum blockchain in consumer IoT networks",
@@ -177,17 +177,17 @@
     },
     {
       "year": 2026,
-      "citations": 395
+      "citations": 396
     }
   ],
   "since": {
     "year": 2021,
-    "total_citations": 769,
+    "total_citations": 771,
     "h_index": 16,
     "i10_index": 17
   },
   "profile_url": "https://scholar.google.com/citations?user=MdGRPEIAAAAJ&hl=en",
-  "fetched_at": "2026-12-29T12:55:10.384Z",
+  "fetched_at": "2026-12-29T23:37:35.881Z",
   "source": "google-scholar",
   "history": [
     {
@@ -387,7 +387,7 @@
     },
     {
       "date": "2026-12-29",
-      "citations": 772,
+      "citations": 774,
       "h_index": 16
     }
   ]
