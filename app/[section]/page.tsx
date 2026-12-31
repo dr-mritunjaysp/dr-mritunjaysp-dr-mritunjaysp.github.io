@@ -25,7 +25,7 @@ export function generateMetadata({ params }: { params: Promise<{ section: string
     }
     if (section === "blockchain") {
       return {
-        title: "Blockchain tutorial with live demos · Dr. Mritunjay Shall Peelam",
+        title: "Blockchain tutorial with live demos",
         description: "Learn blockchain by using it: hashing, signatures, mining, consensus, smart contracts, zero-knowledge proofs and quantum safety, with live demos and animated figures.",
       };
     }
