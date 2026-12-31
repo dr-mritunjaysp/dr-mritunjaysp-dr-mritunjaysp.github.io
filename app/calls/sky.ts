@@ -48,7 +48,7 @@ export function chart(calls: Call[], kinds: Kind[], now: number, width: number, 
     const from = lane.top + (small ? 26 : 10);
     const room = lane.height - (small ? 32 : 20);
     for (const call of shown.filter((item) => item.kind === lane.kind)) {
-      const r = (small ? 1.7 : 2.1) + weight(call) * (small ? 3 : 4.4);
+      const r = (small ? 1.7 : 2.1) + weight(call) * (small ? 2.6 : 3.6);
       const x = left + across((Date.parse(call.ends!) - now) / DAY + steady(call.id, 1) * 0.9) * (right - left);
       let best = { y: from, gap: -1 };
       for (let go = 0; go < 14; go += 1) {

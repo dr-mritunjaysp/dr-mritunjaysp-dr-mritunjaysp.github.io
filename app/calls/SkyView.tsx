@@ -120,7 +120,7 @@ export function Sky({ calls, lit, now }: { calls: Call[]; lit?: Set<string>; now
         const reach = star.r * 3.7;
         pen.globalAlpha = bright * Math.min(1, part * 3);
         pen.drawImage(stamps[star.call.kind], x - reach, y - reach, reach * 2, reach * 2);
-        if (star.r > 5.6) {
+        if (star.r > 5.1) {
           pen.fillStyle = `rgba(${inks[star.call.kind]},.5)`;
           pen.fillRect(x - reach * 0.8, y - 0.5, reach * 1.6, 1);
           pen.fillRect(x - 0.5, y - reach * 0.8, 1, reach * 1.6);
