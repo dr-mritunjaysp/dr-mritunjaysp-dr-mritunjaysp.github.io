@@ -1,6 +1,28 @@
 {
- "updated": "2026-12-31T17:13:57.471Z",
+ "updated": "2026-12-31T18:14:34.744Z",
  "checks": [
+  {
+   "at": "2026-12-31T18:14:39.413Z",
+   "read": [
+    "IndiaBioscience"
+   ],
+   "failed": [],
+   "added": 4
+  },
+  {
+   "at": "2026-12-31T18:13:23.423Z",
+   "read": [
+    "IEEE Computer Society",
+    "AcademicJobsOnline",
+    "CCF Deadlines (conference dates and CORE ranks)",
+    "IndiaBioscience",
+    "Nature Careers",
+    "IEEE Communications Society",
+    "Springer journals"
+   ],
+   "failed": [],
+   "added": 6
+  },
   {
    "at": "2026-12-31T17:14:38.818Z",
    "read": [
@@ -111,15 +133,15 @@
    "name": "IEEE Computer Society",
    "url": "https://www.computer.org/publications/author-resources/calls-for-papers",
    "ok": true,
-   "checked": "2026-12-31T16:52:16.204Z",
-   "count": 40
+   "checked": "2026-12-31T18:11:32.234Z",
+   "count": 41
   },
   {
    "id": "comsoc",
    "name": "IEEE Communications Society",
    "url": "https://www.comsoc.org/publications/journals",
    "ok": true,
-   "checked": "2026-12-31T17:13:57.471Z",
+   "checked": "2026-12-31T18:11:32.234Z",
    "count": 41
   },
   {
@@ -127,7 +149,7 @@
    "name": "Springer journals",
    "url": "https://link.springer.com/",
    "ok": true,
-   "checked": "2026-12-31T14:50:14.215Z",
+   "checked": "2026-12-31T18:11:32.234Z",
    "count": 248
   },
   {
@@ -135,15 +157,15 @@
    "name": "CCF Deadlines (conference dates and CORE ranks)",
    "url": "https://github.com/ccfddl/ccf-deadlines",
    "ok": true,
-   "checked": "2026-12-31T16:54:51.393Z",
-   "count": 196
+   "checked": "2026-12-31T18:11:32.234Z",
+   "count": 199
   },
   {
    "id": "ajo",
    "name": "AcademicJobsOnline",
    "url": "https://academicjobsonline.org/ajo/cs",
    "ok": true,
-   "checked": "2026-12-31T15:49:40.402Z",
+   "checked": "2026-12-31T18:11:32.234Z",
    "count": 84
   },
   {
@@ -151,15 +173,15 @@
    "name": "Nature Careers",
    "url": "https://www.nature.com/naturecareers/jobs/computing/",
    "ok": true,
-   "checked": "2026-12-31T15:49:40.402Z",
+   "checked": "2026-12-31T18:11:32.234Z",
    "count": 46
   },
   {
    "id": "ibs",
    "name": "IndiaBioscience",
    "url": "https://indiabioscience.org/jobs",
-   "ok": false,
-   "checked": "2026-12-31T15:24:48.533Z",
+   "ok": true,
+   "checked": "2026-12-31T18:14:34.744Z",
    "count": 8
   },
   {
@@ -183,8 +205,8 @@
    "name": "official pages of conferences, institutes and funding agencies",
    "url": "https://dr-mritunjaysp.com/research-calls/#conferences/india",
    "ok": true,
-   "checked": "2026-12-31T00:00:00.000Z",
-   "count": 55
+   "checked": "2026-12-31T18:13:45.760Z",
+   "count": 59
   }
  ],
  "items": [
@@ -1669,8 +1691,8 @@
    "rank": "A",
    "place": "Cancún, Mexico",
    "when": "September 6 - 9, 2027",
-   "date": "2027-01-15",
-   "ends": "2027-01-16T11:59:59.000Z",
+   "date": "2027-02-15",
+   "ends": "2027-02-16T11:59:59.000Z",
    "dates": [
     [
      "Paper (Schedule for TCHES Volume 2027/1)",
@@ -1681,12 +1703,8 @@
      "2026-10-15"
     ],
     [
-     "Paper (Schedule for TCHES Volume 2027/3)",
-     "2027-01-15"
-    ],
-    [
-     "Paper (Schedule for TCHES Volume 2027/4)",
-     "2027-04-15"
+     "Paper (Schedule for TCHES Volume 2027/3 (final regular issue; Issue 4 submission cancelled; other dates tentative))",
+     "2027-02-15"
     ]
    ],
    "url": "https://ches.iacr.org/2027/",
@@ -1719,6 +1737,22 @@
    "date": "2027-05-18",
    "ends": "2027-05-19T11:59:59.000Z",
    "url": "https://clef2027.clef-initiative.eu/",
+   "source": "ccf"
+  },
+  {
+   "id": "ccf-cloud27",
+   "kind": "conferences",
+   "groups": [
+    "b"
+   ],
+   "title": "Cloud 2027",
+   "org": "IEEE International Conference on Cloud Computing",
+   "rank": "B",
+   "place": "Abu Dhabi, UAE",
+   "when": "July 5-9, 2027",
+   "date": "2027-03-03",
+   "ends": "2027-03-04T11:59:59.000Z",
+   "url": "https://services.conferences.computer.org/2027/cloud-2027/",
    "source": "ccf"
   },
   {
@@ -3404,6 +3438,22 @@
    "source": "ccf"
   },
   {
+   "id": "ccf-icws27",
+   "kind": "conferences",
+   "groups": [
+    "a"
+   ],
+   "title": "ICWS 2027",
+   "org": "IEEE International Conference on Web Services (Research Track)",
+   "rank": "A",
+   "place": "Abu Dhabi, UAE",
+   "when": "July 5-9, 2027",
+   "date": "2027-03-03",
+   "ends": "2027-03-04T11:59:59.000Z",
+   "url": "https://services.conferences.computer.org/2027/icws-2027/",
+   "source": "ccf"
+  },
+  {
    "id": "ccf-icwsm2027",
    "kind": "conferences",
    "groups": [
@@ -3852,31 +3902,6 @@
     ]
    ],
    "url": "https://iwqos2027.ieee-iwqos.org/",
-   "source": "ccf"
-  },
-  {
-   "id": "ccf-jcc2027",
-   "kind": "conferences",
-   "groups": [
-    "more"
-   ],
-   "title": "JCC 2027",
-   "org": "International Conference on JointCloud Computing",
-   "place": "Oxford Brookes University, Oxford, UK",
-   "when": "June 8-11, 2027",
-   "date": "2027-02-01",
-   "ends": "2027-02-02T11:59:59.000Z",
-   "dates": [
-    [
-     "Abstract (Regular research papers)",
-     "2027-01-25"
-    ],
-    [
-     "Paper (Regular research papers)",
-     "2027-02-01"
-    ]
-   ],
-   "url": "https://ieee-cisose-congress.org/2027/jcc/",
    "source": "ccf"
   },
   {
@@ -4420,6 +4445,32 @@
    "source": "ccf"
   },
   {
+   "id": "ccf-podc27",
+   "kind": "conferences",
+   "groups": [
+    "astar"
+   ],
+   "title": "PODC 2027",
+   "org": "ACM Symposium on Principles of Distributed Computing",
+   "rank": "A*",
+   "place": "Reykjavik University, Reykjavik, Iceland",
+   "when": "June 21-25, 2027",
+   "date": "2027-02-08",
+   "ends": "2027-02-09T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-02-02"
+    ],
+    [
+     "Paper",
+     "2027-02-08"
+    ]
+   ],
+   "url": "https://www.podc.org/podc2027/",
+   "source": "ccf"
+  },
+  {
    "id": "ccf-pods27",
    "kind": "conferences",
    "groups": [
@@ -4500,6 +4551,32 @@
    "date": "2027-06-10",
    "ends": "2027-06-10T15:59:59.000Z",
    "url": "https://www.prcv.cn/",
+   "source": "ccf"
+  },
+  {
+   "id": "ccf-qrs27",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "QRS 2027",
+   "org": "IEEE International Conference on Software Quality, Reliability and Security",
+   "rank": "C",
+   "place": "Paris, France",
+   "when": "July 20-22, 2027",
+   "date": "2027-04-20",
+   "ends": "2027-04-21T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-04-06"
+    ],
+    [
+     "Paper",
+     "2027-04-20"
+    ]
+   ],
+   "url": "https://qrs27.techconf.org/",
    "source": "ccf"
   },
   {
@@ -4732,18 +4809,15 @@
    "source": "ccf"
   },
   {
-   "id": "ccf-sec27",
+   "id": "ccf-sec2027",
    "kind": "conferences",
    "groups": [
     "more"
    ],
    "title": "SEC 2027",
-   "org": "IFIP International Information Security Conference",
-   "place": "Linköping University, Linköping, Sweden",
-   "when": "June 14-16, 2027",
-   "date": "2026-12-15",
-   "ends": "2026-12-16T11:59:59.000Z",
-   "url": "https://ifipsec.org/",
+   "org": "ACM/IEEE Symposium on Edge Computing",
+   "place": "Duke University, Durham, North Carolina, USA",
+   "url": "https://www.acm-ieee-sec.org/2027/",
    "source": "ccf"
   },
   {
@@ -6202,6 +6276,21 @@
    "source": "comsoc"
   },
   {
+   "id": "conf-bcra27",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "BCRA 2027",
+   "org": "International Conference on Blockchain Research and Applications",
+   "place": "Guangzhou, China",
+   "when": "9-13 July 2027",
+   "date": "2027-01-31",
+   "url": "https://easychair.org/cfp/BCRA-2027",
+   "ends": "2027-02-01T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
    "id": "conf-cint27",
    "kind": "conferences",
    "groups": [
@@ -6245,6 +6334,37 @@
    "date": "2027-01-22",
    "url": "https://www.eucnc.eu/",
    "ends": "2027-01-23T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "conf-icps27",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE ICPS 2027",
+   "org": "IEEE International Conference on Industrial Cyber-Physical Systems",
+   "place": "Lisbon, Portugal",
+   "when": "10-14 May 2027",
+   "date": "2027-01-12",
+   "url": "https://icps2027.ieee-ies.org/for_authors/index.html",
+   "ends": "2027-01-13T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "conf-iwcmc27",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IWCMC 2027",
+   "org": "International Wireless Communications and Mobile Computing Conference",
+   "place": "Barcelona, Spain",
+   "when": "13-18 June 2027",
+   "date": "2027-01-15",
+   "url": "http://iwcmc.org/2027/",
+   "note": "Technical sponsor: IEEE",
+   "ends": "2027-01-16T11:59:59.000Z",
    "source": "hand"
   },
   {
@@ -7950,6 +8070,22 @@
    "source": "ieee-cs"
   },
   {
+   "id": "ieee-cs-cfp-ieee-jcc",
+   "publisher": "IEEE",
+   "date": "2027-01-25",
+   "ends": "2027-01-26T11:59:59.000Z",
+   "url": "https://www.computer.org/conferences/cfp-ieee-jcc",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE JCC",
+   "org": "IEEE Computer Society",
+   "when": "8-11 June 2027",
+   "place": "Oxford Brookes University, Oxford, United Kingdom",
+   "source": "ieee-cs"
+  },
+  {
    "id": "ieee-cs-cfp-ieee-smartcomp",
    "publisher": "IEEE",
    "date": "2027-01-25",
@@ -8498,6 +8634,22 @@
    "date": "2026-12-31",
    "url": "https://iiitr.ac.in/admission/phd",
    "ends": "2027-01-01T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "india-iitbhu-jrf-quantum",
+   "kind": "openings",
+   "groups": [
+    "india",
+    "jobs"
+   ],
+   "title": "Junior Research Fellow, project Qu-GEN: quantum neural networks for image analysis",
+   "org": "IIT (BHU) Varanasi, Computer Science and Engineering",
+   "place": "Varanasi, Uttar Pradesh, India",
+   "date": "2027-01-13",
+   "url": "https://iitbhu.ac.in/contents/institute/2026/project/project_jrf_cse_quantum.pdf",
+   "note": "₹37,000 a month and 20% HRA. Apply within 21 days of 23 December 2026",
+   "ends": "2027-01-14T11:59:59.000Z",
    "source": "hand"
   },
   {

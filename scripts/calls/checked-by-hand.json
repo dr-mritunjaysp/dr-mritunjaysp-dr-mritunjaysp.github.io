@@ -1,7 +1,7 @@
 {
  "checked": {
   "elsevier": "2026-12-31",
-  "india": "2026-12-31"
+  "india": "2026-12-31T18:13:45.760Z"
  },
  "items": [
   {
@@ -70,7 +70,7 @@
    "org": "Future Generation Computer Systems",
    "publisher": "Elsevier",
    "impactFactor": 5.9,
-   "citeScore": 17.0,
+   "citeScore": 17,
    "date": "2027-02-26",
    "url": "https://www.sciencedirect.com/special-issue/340218"
   },
@@ -84,7 +84,7 @@
    "org": "Future Generation Computer Systems",
    "publisher": "Elsevier",
    "impactFactor": 5.9,
-   "citeScore": 17.0,
+   "citeScore": 17,
    "date": "2027-02-15",
    "url": "https://www.sciencedirect.com/special-issue/340219"
   },
@@ -140,7 +140,7 @@
    "org": "Future Generation Computer Systems",
    "publisher": "Elsevier",
    "impactFactor": 5.9,
-   "citeScore": 17.0,
+   "citeScore": 17,
    "date": "2027-05-17",
    "url": "https://www.sciencedirect.com/special-issue/339083"
   },
@@ -153,7 +153,7 @@
    "title": "AI-enabled Digital Twins for Sustainable Energy Systems: Batteries, Electric Vehicles, Renewable Energy, and Smart Grids",
    "org": "Engineering Applications of Artificial Intelligence",
    "publisher": "Elsevier",
-   "impactFactor": 9.0,
+   "impactFactor": 9,
    "citeScore": 11.7,
    "date": "2027-06-30",
    "url": "https://www.sciencedirect.com/special-issue/338859"
@@ -210,7 +210,7 @@
    "org": "Future Generation Computer Systems",
    "publisher": "Elsevier",
    "impactFactor": 5.9,
-   "citeScore": 17.0,
+   "citeScore": 17,
    "date": "2027-01-31",
    "url": "https://www.sciencedirect.com/special-issue/337966"
   },
@@ -223,7 +223,7 @@
    "title": "IoT in Disaster Management",
    "org": "Engineering Applications of Artificial Intelligence",
    "publisher": "Elsevier",
-   "impactFactor": 9.0,
+   "impactFactor": 9,
    "citeScore": 11.7,
    "date": "2027-06-15",
    "url": "https://www.sciencedirect.com/special-issue/337512"
@@ -293,7 +293,7 @@
    "title": "Intelligent Systems and Control for Applied Robotic Cases",
    "org": "Engineering Applications of Artificial Intelligence",
    "publisher": "Elsevier",
-   "impactFactor": 9.0,
+   "impactFactor": 9,
    "citeScore": 11.7,
    "date": "2027-01-31",
    "url": "https://www.sciencedirect.com/special-issue/336385"
@@ -307,7 +307,7 @@
    "title": "Human-Centered and Trustworthy AI for Cybersecurity in Cyber-Physical Systems",
    "org": "Engineering Applications of Artificial Intelligence",
    "publisher": "Elsevier",
-   "impactFactor": 9.0,
+   "impactFactor": 9,
    "citeScore": 11.7,
    "date": "2027-01-31",
    "url": "https://www.sciencedirect.com/special-issue/335890"
@@ -364,7 +364,7 @@
    "org": "Future Generation Computer Systems",
    "publisher": "Elsevier",
    "impactFactor": 5.9,
-   "citeScore": 17.0,
+   "citeScore": 17,
    "date": "2027-04-30",
    "url": "https://www.sciencedirect.com/special-issue/334993"
   },
@@ -392,7 +392,7 @@
    "org": "Future Generation Computer Systems",
    "publisher": "Elsevier",
    "impactFactor": 5.9,
-   "citeScore": 17.0,
+   "citeScore": 17,
    "date": "2027-02-28",
    "url": "https://www.sciencedirect.com/special-issue/334718"
   },
@@ -434,7 +434,7 @@
    "org": "Future Generation Computer Systems",
    "publisher": "Elsevier",
    "impactFactor": 5.9,
-   "citeScore": 17.0,
+   "citeScore": 17,
    "date": "2027-02-01",
    "url": "https://www.sciencedirect.com/special-issue/334600"
   },
@@ -1264,6 +1264,60 @@
    "when": "7-9 May 2027",
    "date": "2027-02-15",
    "url": "https://easychair.org/cfp/cint2027"
+  },
+  {
+   "id": "conf-iwcmc27",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IWCMC 2027",
+   "org": "International Wireless Communications and Mobile Computing Conference",
+   "place": "Barcelona, Spain",
+   "when": "13-18 June 2027",
+   "date": "2027-01-15",
+   "url": "http://iwcmc.org/2027/",
+   "note": "Technical sponsor: IEEE"
+  },
+  {
+   "id": "conf-icps27",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE ICPS 2027",
+   "org": "IEEE International Conference on Industrial Cyber-Physical Systems",
+   "place": "Lisbon, Portugal",
+   "when": "10-14 May 2027",
+   "date": "2027-01-12",
+   "url": "https://icps2027.ieee-ies.org/for_authors/index.html"
+  },
+  {
+   "id": "conf-bcra27",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "BCRA 2027",
+   "org": "International Conference on Blockchain Research and Applications",
+   "place": "Guangzhou, China",
+   "when": "9-13 July 2027",
+   "date": "2027-01-31",
+   "url": "https://easychair.org/cfp/BCRA-2027"
+  },
+  {
+   "id": "india-iitbhu-jrf-quantum",
+   "kind": "openings",
+   "groups": [
+    "india",
+    "jobs"
+   ],
+   "title": "Junior Research Fellow, project Qu-GEN: quantum neural networks for image analysis",
+   "org": "IIT (BHU) Varanasi, Computer Science and Engineering",
+   "place": "Varanasi, Uttar Pradesh, India",
+   "date": "2027-01-13",
+   "url": "https://iitbhu.ac.in/contents/institute/2026/project/project_jrf_cse_quantum.pdf",
+   "note": "₹37,000 a month and 20% HRA. Apply within 21 days of 23 December 2026"
   }
  ]
 }
