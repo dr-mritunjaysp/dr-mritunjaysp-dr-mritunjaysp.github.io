@@ -159,3 +159,29 @@ test("Grants.gov answers are read", () => {
   assert.equal(more.length, 0);
   assert.deepEqual([call.date, call.title, call.url], ["2027-02-03", "Cyber Infrastructure & Security", "https://www.grants.gov/search-results-detail/7"]);
 });
+
+test("the sky holds every open call of the coming year inside its lane, and nothing closed", async () => {
+  const { chart } = await import("../app/calls/sky.ts");
+  const now = Date.parse("2027-01-01T00:00:00Z");
+  const call = (id, kind, days) => ({ id, kind, groups: [], title: id, url: "", source: "", ends: new Date(now + days * 86_400_000).toISOString() });
+  const calls = [call("near", "issues", 2), call("far", "issues", 200), call("gone", "issues", -1), call("later", "funding", 500), call("grant", "funding", 30)];
+  for (const width of [350, 900]) {
+    const field = chart(calls, ["issues", "funding"], now, width, 380);
+    assert.deepEqual(field.stars.map((star) => star.call.id), ["near", "far", "grant"]);
+    assert.ok(field.stars[0].x < field.stars[1].x);
+    for (const star of field.stars) {
+      const lane = field.lanes.find((item) => item.kind === star.call.kind);
+      assert.ok(star.y >= lane.top && star.y <= lane.top + lane.height && star.x >= field.left && star.x <= field.right);
+    }
+  }
+});
+
+test("a visitor's list becomes a calendar file with whole days", async () => {
+  const { calendarFile } = await import("../app/calls/saved.ts");
+  const title = "Edge, cloud; and a very long title that does not fit on one line of the calendar format";
+  const file = calendarFile([{ id: "a", kind: "issues", groups: [], title, url: "https://example.org", source: "x", date: "2027-01-31" }, { id: "b", title: "No date" }], new Date("2027-01-01T10:00:00Z"));
+  assert.match(file, /DTSTART;VALUE=DATE:20270131\r\nDTEND;VALUE=DATE:20270201/);
+  assert.match(file.replace(/\r\n /g, ""), /SUMMARY:Closes: Edge\\, cloud\\; and/);
+  assert.equal(file.match(/BEGIN:VEVENT/g).length, 1);
+  assert.ok(file.split("\r\n").every((line) => line.length <= 75));
+});

@@ -82,7 +82,7 @@ export const sections: { kind: Kind; name: string; rows: { id: string; name: str
 
 const DAY = 86_400_000;
 
-const leafDay = (date: string) => new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+export const leafDay = (date: string) => new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 export type State = { state: "open" | "closed" | "unknown"; label: string };
 
