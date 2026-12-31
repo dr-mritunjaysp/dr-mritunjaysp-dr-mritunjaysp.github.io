@@ -26,12 +26,12 @@ async function read<T>(url: string): Promise<T> {
   return (await answer.json()) as T;
 }
 
-const both = async <T,>(file: string, mark = "") =>
-  (await Promise.allSettled([read<T>(FRESH + file + mark), read<T>(sitePublicPath(file))])).flatMap((copy) => (copy.status === "fulfilled" ? [copy.value] : []));
+const both = async <T,>(file: string) =>
+  (await Promise.allSettled([read<T>(FRESH + file), read<T>(sitePublicPath(file))])).flatMap((copy) => (copy.status === "fulfilled" ? [copy.value] : []));
 
-/** The newer of the two copies; either one is enough. After a check, its number asks GitHub for the new file. */
-async function readCalls(check?: number): Promise<Calls> {
-  const good = (await both<Calls>(LIST, check ? `?check=${check}` : "")).filter((copy) => Array.isArray(copy.items));
+/** The newer of the two copies; either one is enough. */
+async function readCalls(): Promise<Calls> {
+  const good = (await both<Calls>(LIST)).filter((copy) => Array.isArray(copy.items));
   if (!good.length) throw new Error("No copy could be read");
   return good.sort((a, b) => b.updated.localeCompare(a.updated))[0];
 }
@@ -233,7 +233,8 @@ export function CallsPage() {
 
   /** Loads the newest saved list and gives back when it was made. */
   const refresh = useCallback(async (check: number) => {
-    const calls = await readCalls(check);
+    // Only GitHub has a newer list; the copy of the website would be an older one.
+    const calls = await read<Calls>(`${FRESH}${LIST}?check=${check}`);
     setNow(Date.now());
     setData(calls);
     asked.current = false;

@@ -257,7 +257,10 @@
 .sn .rc-check:not(.is-live) .rc-check-title { max-width: 260px; color: var(--muted); font-size: max(12px, 0.9rem); font-weight: 400; }
 .rc-check-buttons { flex-wrap: nowrap; }
 .rc-check-buttons button, .rc-owner button { display: inline-flex; min-height: 42px; align-items: center; padding: 0 14px; border: 1px solid var(--edge); border-radius: 8px; background: none; font-weight: 700; gap: 7px; white-space: nowrap; }
-.rc-check-buttons button:hover { background: var(--soft); }
+@media (hover: hover) {
+  .rc-check-buttons button:not(.is-main):hover { background: var(--soft); }
+  .rc-check-buttons .is-main:hover { background: color-mix(in srgb, var(--accent) 86%, #000); }
+}
 .sn .rc-check:not(:has(.rc-record)) .rc-check-buttons button:not(.is-main) { overflow: hidden; width: 42px; padding: 0 12px; border-color: transparent; gap: 16px; }
 .rc-check-buttons svg { flex: none; }
 
@@ -482,7 +485,6 @@
   .sn-galaxy .nova-emblem { width: 60px; }
   :root:root .sn .sn-galaxy h1 { font-size: 1.76rem !important; }
   :root:root .sn .sn-galaxy p { font-size: max(12.5px, 1rem); }
-  .sn .rc-check:not(.is-live, :has(.rc-record, .rc-owner, .rc-problem)) .is-main { overflow: hidden; width: 42px; padding: 0 12px; gap: 16px; }
   .sn .rc-check:not(:has(.rc-record)) .rc-check-buttons button:not(.is-main) { display: none; }
   .rc-check-top { gap: 10px; }
   .sn .rc-check:has(.rc-record) .rc-check-top { flex-wrap: wrap; }
