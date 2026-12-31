@@ -13,8 +13,16 @@ export const journals = [
 ];
 
 /** Springer sets a cookie before it shows a page, which fetch() cannot keep; curl can. */
-const page = async (path) =>
-  (await run("curl", ["-sSfL", "--max-time", "60", "-b", "", "-A", AGENT, HOST + path], { maxBuffer: 20_000_000 })).stdout;
+const page = async (path) => {
+  const html = (await run("curl", ["-sSfL", "--max-time", "60", "-b", "", "-A", AGENT, HOST + path], { maxBuffer: 20_000_000 })).stdout;
+  if (isChallenge(html)) throw new Challenge("Springer asks this computer to prove it is a browser, so its pages were not read");
+  return html;
+};
+
+class Challenge extends Error {}
+
+/** Springer shows this page to some networks, GitHub's among them. It is respected: reading stops at once. */
+export const isChallenge = (html) => /<title>\s*Client Challenge/i.test(html);
 
 export function readCollections(html) {
   return html.split('<article class="app-card-collection">').slice(1).flatMap((card) => {
@@ -57,6 +65,10 @@ export async function springer() {
         calls.push(...found.map((call) => ({ ...call, ...about })));
         await pause(1000);
       } catch (error) {
+        if (error instanceof Challenge) {
+          left.length = 0;
+          throw error;
+        }
         failed += 1;
         console.warn(`Springer journal ${journal}: ${error.message.split("\n")[0]}`);
       }

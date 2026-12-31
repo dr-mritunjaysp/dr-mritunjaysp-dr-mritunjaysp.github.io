@@ -6,7 +6,7 @@ import { moment, readSeries } from "../scripts/calls/ccf.mjs";
 import { readComputerSociety, readComSoc } from "../scripts/calls/ieee.mjs";
 import { readAcademicJobs, sortOf } from "../scripts/calls/openings.mjs";
 import { day, inIndia } from "../scripts/calls/shared.mjs";
-import { readCollections, readJournal } from "../scripts/calls/springer.mjs";
+import { isChallenge, readCollections, readJournal } from "../scripts/calls/springer.mjs";
 import { collect, tidy } from "../scripts/update-research-calls.mjs";
 
 const now = Date.parse("2027-01-10T12:00:00Z");
@@ -99,4 +99,9 @@ test("the saved list fits the page", () => {
     assert.match(call.url, /^https?:\/\//);
     assert.ok(call.title, call.id);
   }
+});
+
+test("a Springer browser check is recognised, not read as an empty list", () => {
+  assert.equal(isChallenge("<html><head><title>Client Challenge</title>"), true);
+  assert.equal(isChallenge("<title>Home | Cluster Computing | Springer Nature Link</title>"), false);
 });
