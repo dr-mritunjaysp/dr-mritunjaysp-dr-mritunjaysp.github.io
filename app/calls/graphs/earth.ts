@@ -3,46 +3,59 @@ import { program } from "../../gl";
 const corner = `#version 300 es
 in vec2 a; out vec2 p; void main() { p = a; gl_Position = vec4(a, 0., 1.); }`;
 
-/** A ball seen straight on, wrapped in NASA's pictures: daylight on one side, city lights on the other. */
+/** A ball seen straight on: NASA's real Earth at night in violet light, its land set with points of light, its edge glowing. */
 const surface = `#version 300 es
 precision highp float;
 in vec2 p; out vec4 ink;
 uniform sampler2D day, lights;
 uniform mat3 view;
 uniform float reach, time, detail, soft;
-const float PI = 3.14159265;
+const float PI = 3.14159265, ROWS = 96.;
 float grain(vec2 q) { return fract(sin(dot(q, vec2(41.3, 289.1))) * 43758.5); }
+vec2 onMap(float lon, float lat) { return vec2(lon / (2. * PI) + .5, .5 - lat / PI); }
+float isLand(vec3 c) { return smoothstep(0., .05, max(c.r, c.g) - c.b * .8 - .015); }
 void main() {
   vec2 at = p * reach;
   float r = length(at);
-  vec3 sun = normalize(vec3(-.86, .2, .3));
-  // The air: a thin bright rim that fades outwards, stronger towards the sun.
-  float side = .5 + .5 * dot(at / max(r, .001), normalize(sun.xy));
-  vec3 airy = mix(vec3(.16, .3, 1.), vec3(.35, .72, 1.), side);
-  float halo = exp(-max(r - 1., 0.) * 7.) * (.25 + .6 * side) * smoothstep(1.18, 1., r);
-  vec4 outside = vec4(airy * halo, halo * .55);
+  // The brightest part of the edge travels round slowly.
+  float head = 1.9 + time * .35;
+  float beam = pow(.5 + .5 * cos(atan(at.y, at.x) - head), 3.);
+  vec3 violet = mix(vec3(.45, .27, 1.), vec3(.78, .6, 1.), beam);
+  float off = max(r - 1., 0.);
+  float halo = (exp(-off * 13.) * (.34 + .4 * beam) + exp(-off * 55.) * (.4 + .6 * beam)) * smoothstep(1.18, 1.02, r);
+  vec4 outside = vec4(mix(violet, vec3(1.), exp(-off * 90.) * beam) * halo, halo * .6);
   if (r >= 1. + soft) { ink = outside; return; }
 
   vec3 n = vec3(at, sqrt(max(0., 1. - r * r)));
   vec3 g = view * n;
-  vec2 uv = vec2(atan(g.y, g.x) / (2. * PI) + .5, .5 - asin(clamp(g.z, -1., 1.)) / PI);
-  vec3 land = textureLod(day, uv, detail).rgb;
-  float water = smoothstep(.02, .14, land.b - land.r) * (1. - smoothstep(.5, .8, land.r));
-  float height = dot(n, sun);
-  float light = smoothstep(-.12, .42, height);
-  vec3 daylight = pow(land, vec3(.82)) * vec3(1.18, 1.13, 1.08) + water * vec3(.0, .035, .09);
-  float shine = pow(max(0., dot(reflect(-sun, n), vec3(0., 0., 1.))), 26.) * water;
-  vec3 colour = daylight * light + vec3(1., .86, .66) * shine * .5;
-  colour += land * vec3(.13, .2, .42) * (1. - light) + vec3(.008, .018, .06) * (1. - light);
-  // A warm line where day turns to night.
-  colour += vec3(.5, .2, .08) * exp(-pow((height - .02) * 9., 2.)) * .09;
+  float lat = asin(clamp(g.z, -1., 1.)), lon = atan(g.y, g.x);
+  vec2 uv = onMap(lon, lat);
+  vec3 ground = textureLod(day, uv, detail).rgb;
+  float land = isLand(ground);
+  float lit = .55 + .45 * clamp(dot(n, normalize(vec3(-.5, .65, .6))), 0., 1.);
+  vec3 colour = mix(vec3(.028, .03, .1), vec3(.06, .035, .17), r * r);
+  colour += ground * mix(vec3(.12, .16, .5), vec3(.62, .56, .95), land) * lit;
+
+  // One point of light for each step of a grid that keeps its spacing towards the poles.
+  float row = floor(lat / PI * ROWS) + .5;
+  float middle = row * PI / ROWS;
+  float around = max(3., floor(2. * ROWS * cos(middle)));
+  float place = floor((lon / (2. * PI) + .5) * around) + .5;
+  float across = (place / around - .5) * 2. * PI;
+  float gap = length(vec2((lon - across) * cos(middle), lat - middle)) * ROWS / PI;
+  float blur = clamp(soft * ROWS / PI / max(n.z, .25), .04, .5);
+  float point = 1. - smoothstep(.24 - blur * .5, .24 + blur, gap);
+  float shimmer = .55 + .45 * sin(time * (1. + grain(vec2(row, place))) + grain(vec2(place, row)) * 6.28);
+  float onLand = isLand(textureLod(day, onMap(across, middle), 2.).rgb);
+  colour += mix(vec3(.55, .45, 1.), vec3(.86, .76, 1.), shimmer) * point * onLand * (.3 + .6 * shimmer) * smoothstep(0., .35, n.z);
+
   float town = textureLod(lights, uv, detail).r;
-  float blink = .82 + .36 * grain(floor(uv * vec2(1024., 512.)) + floor(time * 1.5)) ;
-  colour += (vec3(1., .68, .3) * town * 1.5 + vec3(1., .95, .8) * pow(town, 3.)) * blink * (1. - smoothstep(-.05, .45, height));
-  float rim = pow(1. - n.z, 2.6);
-  colour = mix(colour, airy, rim * (.25 + .6 * side));
+  colour += (vec3(1., .72, .42) * town + vec3(1., .94, .86) * pow(town, 3.)) * (.85 + .15 * shimmer);
+
+  float rim = 1. - n.z;
+  colour += violet * (pow(rim, 2.2) * (.3 + .5 * beam) + pow(rim, 9.) * (.5 + .9 * beam));
   float edge = 1. - smoothstep(1. - soft, 1. + soft, r);
-  ink = mix(outside, vec4(colour, 1.), edge);
+  ink = mix(outside, vec4(min(colour, 1.), 1.), edge);
 }`;
 
 /** The canvas holds this many globe radiuses from its middle to its side. */

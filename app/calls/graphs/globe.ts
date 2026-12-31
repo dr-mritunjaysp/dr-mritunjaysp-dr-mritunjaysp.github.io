@@ -21,16 +21,16 @@ export function globe(live: { current: Live }, land: GeoPermissibleObjects, calm
   const drawn = (pen: Pen, cx: number, cy: number, r: number) => {
     const disc = (size: number, fill: CanvasGradient) => { pen.fillStyle = fill; pen.beginPath(); pen.arc(cx, cy, size, 0, 7); pen.fill(); };
     const air = pen.createRadialGradient(cx, cy, r * 0.9, cx, cy, r * 1.25);
-    air.addColorStop(0, "#4d9bf588");
-    air.addColorStop(1, "#4d9bf500");
+    air.addColorStop(0, "#8f5cff88");
+    air.addColorStop(1, "#8f5cff00");
     disc(r * 1.25, air);
     const sea = pen.createRadialGradient(cx - r * 0.4, cy - r * 0.5, r * 0.1, cx, cy, r);
-    sea.addColorStop(0, "#1f4a94");
-    sea.addColorStop(1, "#0a1a47");
+    sea.addColorStop(0, "#241a5c");
+    sea.addColorStop(1, "#100c30");
     disc(r, sea);
     const path = geoPath(sphere, pen);
     pen.beginPath(); path(net); pen.strokeStyle = "#8fb4ff22"; pen.lineWidth = 1; pen.stroke();
-    pen.beginPath(); path(land); pen.fillStyle = "#5f86c9"; pen.fill();
+    pen.beginPath(); path(land); pen.fillStyle = "#6f62c4"; pen.fill();
   };
   /** A point above the ground on the way between two places, and whether the globe hides it. */
   const above = (spot: [number, number], lift: number, cx: number, cy: number, r: number) => {
@@ -107,11 +107,20 @@ export function globe(live: { current: Live }, land: GeoPermissibleObjects, calm
           if (!from.hidden && !to.hidden) {
             const tail = head - part;
             const glow = tail >= 0 && tail < 0.4 ? 1 - tail / 0.4 : 0;
-            pen.strokeStyle = `hsla(${190 + part * 130}, 100%, ${68 + glow * 20}%, ${0.22 + 0.78 * glow})`;
+            pen.strokeStyle = `hsla(${205 + part * 95}, 100%, ${68 + glow * 20}%, ${0.22 + 0.78 * glow})`;
             pen.lineWidth = 1 + 1.8 * glow;
             pen.beginPath(); pen.moveTo(from.x, from.y); pen.lineTo(to.x, to.y); pen.stroke();
           }
           from = to;
+        }
+        const tip = head < 1 ? above(way(head), 1 + lift * Math.sin(head * Math.PI), cx, cy, r) : undefined;
+        if (tip && !tip.hidden) {
+          const spark = pen.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, 9);
+          spark.addColorStop(0, "#ffffff");
+          spark.addColorStop(0.25, "#c3b0ffcc");
+          spark.addColorStop(1, "#8f7bff00");
+          pen.fillStyle = spark;
+          pen.beginPath(); pen.arc(tip.x, tip.y, 9, 0, 7); pen.fill();
         }
       }
       pen.lineCap = "butt";
