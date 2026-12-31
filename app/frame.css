@@ -286,9 +286,9 @@
   padding-top: 118px;
   padding-bottom: 40px;
   background:
-    linear-gradient(90deg, #0e5f95 30%, rgba(14, 95, 149, 0.8) 58%, rgba(20, 120, 180, 0.45)),
-    url("/media/sea/deep.webp") 72% 40% / cover,
-    #0e5f95;
+    linear-gradient(90deg, rgba(5, 10, 32, 0.6), rgba(5, 10, 32, 0) 60%),
+    url("/media/space/milky-way.webp") 50% 50% / cover,
+    var(--space);
   animation: none;
 }
 
@@ -312,7 +312,7 @@
 .home-hero::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(12, 86, 136, 0.94) 25%, rgba(12, 86, 136, 0.55) 55%, rgba(12, 86, 136, 0) 85%);
+  background: linear-gradient(90deg, rgba(5, 9, 32, 0.6) 22%, rgba(5, 9, 32, 0.32) 52%, rgba(5, 9, 32, 0) 72%);
   content: "";
   pointer-events: none;
 }
@@ -388,7 +388,7 @@
 
 @media (max-width: 860px) {
   .home-hero::after {
-    background: rgba(12, 86, 136, 0.66);
+    background: rgba(5, 9, 32, 0.5);
   }
 
   .home-hero-inner {

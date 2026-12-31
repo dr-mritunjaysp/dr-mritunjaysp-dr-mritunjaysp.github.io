@@ -3,8 +3,10 @@
  * WebGL shader so that fish swim, jellyfish pulse and plants sway. Each picture
  * is drawn twice, first as a soft light around it and then as itself.
  */
+import { program } from "./gl";
 import { startGlobe, startNetwork } from "./orbit";
 import { startWaves } from "./sea-waves";
+import { startSpace } from "./space-scene";
 
 export type SeaKind = "hero" | "banner" | "footer" | "waves" | "globe" | "network";
 
@@ -38,7 +40,7 @@ const TEAL: [number, number, number] = [0.05, 0.95, 0.75];
 const VIOLET: [number, number, number] = [0.6, 0.25, 1];
 const GOLD: [number, number, number] = [1, 0.55, 0.15];
 
-const FOOTER: Creature[] = [
+const CREATURES: Creature[] = [
   { photo: "whaleshark", move: "fish", size: 0.9, x: 0.2, y: 0.36, speed: 0.045, beat: 6, far: 0.62, glow: CYAN },
   { photo: "manta", move: "ray", size: 0.62, x: 0.72, y: 0.33, speed: 0.06, beat: 5, far: 0.35, glow: CYAN },
   { photo: "kelp-c", move: "plant", size: 0.135, x: 0.345, y: 0, foot: 0, beat: 7, far: 0.45, glow: TEAL },
@@ -67,32 +69,6 @@ const FOOTER: Creature[] = [
   { photo: "cardinalfish", move: "fish", size: 0.16, x: 0.25, y: 0.74, speed: -0.045, beat: 1.5, glow: CYAN, wide: true },
   { photo: "coral-hammer", move: "plant", size: 0.44, x: 0.94, y: 0, foot: 0.08, beat: 5, glow: TEAL },
   { photo: "coral-hammer", move: "plant", size: 0.3, x: 0.33, y: 0, foot: 0.09, beat: 5.6, glow: TEAL, mirror: true },
-];
-
-const HERO: Creature[] = [
-  { photo: "manta", move: "ray", size: 0.42, x: 0.3, y: 0.24, speed: 0.03, beat: 6, far: 0.72, glow: CYAN, wide: true },
-  { photo: "jelly-moon", move: "jelly", size: 0.17, x: 0.53, y: 0.17, beat: 5, far: 0.5, glow: CYAN, alpha: 0.8, wide: true },
-  { photo: "jelly-ribbon", move: "jelly", size: 0.24, x: 0.93, y: 0.74, beat: 5.4, far: 0.25, glow: CYAN, wide: true },
-  { photo: "jelly-tendril", move: "jelly", size: 0.27, x: 0.945, y: 0.42, beat: 4.6, glow: CYAN },
-  { photo: "jelly-violet", move: "jelly", size: 0.36, x: 0.665, y: 0.27, beat: 4.4, glow: VIOLET },
-];
-
-/** The opening of every other page. The words stand on the left, so the jellyfish keep to the right. */
-const BANNER: Creature[] = [
-  { photo: "whaleshark", move: "fish", size: 1.15, x: 0.62, y: 0.42, speed: 0.07, beat: 6, far: 0.6, glow: CYAN, wide: true },
-  { photo: "manta", move: "ray", size: 0.72, x: 0.36, y: 0.36, speed: -0.085, beat: 5, far: 0.45, glow: CYAN, wide: true },
-  { photo: "jelly-moon", move: "jelly", size: 0.36, x: 0.56, y: 0.5, beat: 4.8, far: 0.25, glow: CYAN, alpha: 0.92, wide: true },
-  { photo: "jelly-tendril", move: "jelly", size: 0.34, x: 0.67, y: 0.55, beat: 4.4, far: 0.1, glow: CYAN, wide: true },
-  { photo: "turtle-green", move: "ray", size: 0.56, x: 0.75, y: 0.66, speed: 0.08, beat: 4.2, far: 0.1, glow: TEAL },
-  { photo: "jelly-violet", move: "jelly", size: 0.56, x: 0.8, y: 0.5, beat: 4.2, glow: VIOLET },
-  { photo: "jelly-ribbon", move: "jelly", size: 0.42, x: 0.94, y: 0.56, beat: 5.4, glow: CYAN, wide: true },
-  { photo: "tang", move: "fish", size: 0.16, x: 0.6, y: 0.74, speed: 0.17, beat: 1.1, glow: GOLD },
-  { photo: "tang", move: "fish", size: 0.13, x: 0.576, y: 0.82, speed: 0.17, beat: 1, glow: GOLD, far: 0.1 },
-  { photo: "tang", move: "fish", size: 0.12, x: 0.587, y: 0.66, speed: 0.17, beat: 1.2, glow: GOLD, far: 0.15 },
-  { photo: "anthias", move: "fish", size: 0.17, x: 0.9, y: 0.8, speed: -0.2, beat: 0.9, glow: GOLD },
-  { photo: "anthias", move: "fish", size: 0.13, x: 0.925, y: 0.72, speed: -0.2, beat: 0.8, glow: GOLD, far: 0.15 },
-  { photo: "angelfish", move: "fish", size: 0.3, x: 0.98, y: 0.7, speed: -0.11, beat: 1.8, glow: CYAN, wide: true },
-  { photo: "surgeonfish", move: "fish", size: 0.24, x: 0.45, y: 0.62, speed: 0.13, beat: 1.4, glow: CYAN, wide: true },
 ];
 
 const VERTEX = `#version 300 es
@@ -161,16 +137,16 @@ void main() { uv = a; gl_Position = vec4(a * vec2(2., -2.) + vec2(-1., 1.), 0., 
 const WATER_FRAGMENT = `#version 300 es
 precision highp float;
 in vec2 uv;
-uniform float t, wide, hero;
+uniform float t, wide;
 out vec4 color;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
 void main() {
-  vec3 top = mix(vec3(.08, .47, .70), vec3(.07, .40, .62), hero);
-  vec3 low = mix(vec3(.035, .26, .45), vec3(.04, .27, .47), hero);
+  vec3 top = vec3(.08, .47, .70);
+  vec3 low = vec3(.035, .26, .45);
   vec3 c = mix(top, low, smoothstep(0., 1., uv.y));
   float x = uv.x * wide;
   c += vec3(.02, .16, .24) * exp(-pow(length(vec2(x - wide * .7, (uv.y - .3) * 1.2)), 2.) * 1.3);
-  c += vec3(.05, .06, .16) * exp(-pow(length(vec2(x - wide * .2, uv.y - .75)), 2.) * 2.2) * (1. - hero * .6);
+  c += vec3(.05, .06, .16) * exp(-pow(length(vec2(x - wide * .2, uv.y - .75)), 2.) * 2.2);
   float s = x + uv.y * .55;
   float ray = sin(s * 5. + t * .11) * sin(s * 8.7 - t * .17) + .5 * sin(s * 17. + t * .23);
   c += vec3(.05, .26, .34) * smoothstep(.15, 1.4, ray) * (1. - smoothstep(.0, .85, uv.y)) * .55;
@@ -181,55 +157,23 @@ void main() {
     float r = hash(cell + f * 17.);
     q += (vec2(hash(cell + 3.), hash(cell + 9.)) - .5) * .3;
     float d = length(q);
-    float on = step(.74 + hero * .1, r) * (.55 + .45 * sin(t * (.6 + r) + r * 40.));
-    c += mix(vec3(.2, .9, 1.), vec3(.7, .4, 1.), step(.9, r)) * on * mix(.6, .3, hero) * (smoothstep(.09, .0, d) * .8 + smoothstep(.33, .0, d) * .13);
+    float on = step(.74, r) * (.55 + .45 * sin(t * (.6 + r) + r * 40.));
+    c += mix(vec3(.2, .9, 1.), vec3(.7, .4, 1.), step(.9, r)) * on * .6 * (smoothstep(.09, .0, d) * .8 + smoothstep(.33, .0, d) * .13);
   }
   c += (hash(gl_FragCoord.xy) - .5) / 200.;
   color = vec4(c, 1.);
 }`;
 
-export function program(gl: WebGL2RenderingContext, vertex: string, fragment: string) {
-  const result = gl.createProgram();
-  for (const [type, source] of [
-    [gl.VERTEX_SHADER, vertex],
-    [gl.FRAGMENT_SHADER, fragment],
-  ] as const) {
-    const shader = gl.createShader(type)!;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(result, shader);
-  }
-  gl.bindAttribLocation(result, 0, "a");
-  gl.linkProgram(result);
-  const at = (name: string) => gl.getUniformLocation(result, name);
-  return { result, at };
-}
-
-/** True while a camera tool on the page, or in a frame of it, is reading the camera. */
-function cameraIsOn() {
-  const pages: (Document | null)[] = [document];
-  document.querySelectorAll("iframe").forEach((frame) => {
-    try {
-      pages.push(frame.contentDocument);
-    } catch {
-      // A frame from another site can't be read.
-    }
-  });
-  return pages.some((page) =>
-    Array.from(page?.querySelectorAll("video") ?? []).some((video) => (video.srcObject as MediaStream | null)?.active),
-  );
-}
-
 /** Starts the scene and returns a function that stops it and frees the GPU. */
 export function startSea(
   canvas: HTMLCanvasElement,
   kind: SeaKind,
-  photoUrl: (name: string) => string,
+  pictureUrl: (name: string) => string,
 ): () => void {
   if (kind === "waves") return startWaves(canvas);
   if (kind === "globe") return startGlobe(canvas);
   if (kind === "network") return startNetwork(canvas);
-  const scene = kind === "hero" || kind === "banner" ? kind : "footer";
+  if (kind === "hero" || kind === "banner") return startSpace(canvas, kind, (name) => pictureUrl(`space/${name}`));
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "low-power" });
   // Without WebGL 2 the plain sea colour behind the canvas stays.
   if (!gl) {
@@ -237,7 +181,6 @@ export function startSea(
     return () => {};
   }
 
-  const creatures = { hero: HERO, banner: BANNER, footer: FOOTER }[scene];
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const photos = new Map<string, { texture: WebGLTexture; ratio: number; width: number }>();
   let stopped = false;
@@ -245,12 +188,10 @@ export function startSea(
   let frame = 0;
   let clock = 20;
   let last = 0;
-  let checked = 0;
-  let resting = false;
 
   const water = program(gl, WATER_VERTEX, WATER_FRAGMENT);
   const animal = program(gl, VERTEX, FRAGMENT);
-  const waterAt = { t: water.at("t"), wide: water.at("wide"), hero: water.at("hero") };
+  const waterAt = { t: water.at("t"), wide: water.at("wide") };
   const names = ["view", "at", "box", "t", "face", "pad", "move", "far", "alpha", "lod", "light", "glow", "water"] as const;
   const set = Object.fromEntries(names.map((name) => [name, animal.at(name)])) as Record<
     (typeof names)[number],
@@ -290,7 +231,7 @@ export function startSea(
       photos.set(name, { texture, ratio: image.naturalHeight / image.naturalWidth, width: image.naturalWidth });
       if (still) draw();
     };
-    image.src = photoUrl(name);
+    image.src = pictureUrl(`sea/${name}`);
   };
 
   function draw() {
@@ -304,13 +245,12 @@ export function startSea(
     }
     gl.viewport(0, 0, width, height);
     const wide = width / height;
-    const narrow = wide < (kind === "banner" ? 2.6 : 1.5);
+    const narrow = wide < 1.5;
 
     gl.disable(gl.BLEND);
     gl.useProgram(water.result);
     gl.uniform1f(waterAt.t, clock);
     gl.uniform1f(waterAt.wide, wide);
-    gl.uniform1f(waterAt.hero, { hero: 1, banner: 0.5, footer: 0 }[scene]);
     gl.drawElements(gl.TRIANGLES, order.length, gl.UNSIGNED_SHORT, 0);
 
     gl.enable(gl.BLEND);
@@ -318,17 +258,16 @@ export function startSea(
     gl.uniform2f(set.view, wide, 1);
     gl.uniform3f(set.water, 0.06, 0.38, 0.6);
 
-    creatures.forEach((creature, index) => {
+    CREATURES.forEach((creature, index) => {
       const photo = photos.get(creature.photo);
       if (!photo || (narrow && creature.wide)) return;
       // Kelp keeps its height on phones, so that it still reaches the surface.
-      const shrink = kind === "hero" ? 0.5 : creature.photo === "kelp-c" ? 1 : 0.8;
+      const shrink = creature.photo === "kelp-c" ? 1 : 0.8;
       const size = creature.size * (narrow ? shrink : 1);
       const tall = size * photo.ratio;
       const speed = creature.speed ?? 0;
       let x = creature.x * wide;
-      // On phones the hero text fills the middle, so its jellyfish stay by the portrait.
-      let y = narrow && kind === "hero" ? creature.y * 0.7 : creature.y;
+      let y = creature.y;
       if (speed) {
         // Swim across, leave the scene, and come back in from the other side.
         const loop = Math.max(wide, 2.4) + size * 1.4;
@@ -365,16 +304,6 @@ export function startSea(
   const tick = (now: number) => {
     frame = 0;
     if (stopped || !visible) return;
-    // The heading rests while a camera tool runs, so that the tool keeps the whole computer.
-    if (scene === "banner" && now - checked > 700) {
-      checked = now;
-      resting = cameraIsOn();
-    }
-    if (resting) {
-      last = now;
-      frame = requestAnimationFrame(tick);
-      return;
-    }
     clock += Math.min(0.05, (now - last) / 1000 || 0);
     last = now;
     draw();
@@ -388,7 +317,7 @@ export function startSea(
       visible = entry.isIntersecting;
       if (visible && !loaded) {
         loaded = true;
-        new Set(creatures.map((creature) => creature.photo)).forEach(load);
+        new Set(CREATURES.map((creature) => creature.photo)).forEach(load);
       }
       if (!visible) return;
       if (still) draw();

@@ -3,7 +3,7 @@
  * sharp crests, light through the thin water and foam. Above the water the
  * canvas is clear, so the page shows behind the waves.
  */
-import { program } from "./sea-scene";
+import { program } from "./gl";
 
 const VERTEX = `#version 300 es
 in vec2 a;

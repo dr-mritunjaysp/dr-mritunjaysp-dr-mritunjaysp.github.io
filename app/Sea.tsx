@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { seaPhotoCredits } from "./sea-credits";
+import { seaPhotoCredits, spacePhotoCredits } from "./sea-credits";
 import { startSea, type SeaKind } from "./sea-scene";
 import { sitePublicPath } from "./site-public-path";
 import { LotusStem } from "./LotusStem";
@@ -12,13 +12,13 @@ export function SeaCanvas({ kind, graph, label }: { kind: SeaKind; graph?: strin
 
   useEffect(() => {
     if (!ref.current) return;
-    return startSea(ref.current, kind, (name) => sitePublicPath(`/media/sea/${name}.webp`));
+    return startSea(ref.current, kind, (name) => sitePublicPath(`/media/${name}.webp`));
   }, [kind]);
 
   return <canvas ref={ref} className="sea-canvas" data-sea={kind} data-graph={graph} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"} />;
 }
 
-/** The moving sea behind a page heading. It goes first inside the heading. */
+/** The journey to the galaxy behind a page heading. It goes first inside the heading. */
 export function SeaBanner() {
   return (
     <span className="sea-banner" aria-hidden="true">
@@ -102,7 +102,7 @@ export function SeaFooter({ children, krishna = false, ramayan = false }: { chil
 export function SeaPhotoCredits() {
   return (
     <details className="photo-credits">
-      <summary>Photographs in the sea animation</summary>
+      <summary>Photographs in the space and sea animations</summary>
       <p>
         Real photographs, cut out and relit for this scene, used under{" "}
         <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.
@@ -111,6 +111,18 @@ export function SeaPhotoCredits() {
         {seaPhotoCredits.map((photo) => (
           <li key={photo.href}>
             {photo.subject}: <a href={photo.href}>{photo.title}</a> by {photo.author}
+          </li>
+        ))}
+      </ul>
+      <p>
+        Pictures in the journey to the galaxy, collected by the{" "}
+        <a href="https://github.com/Stellarium/stellarium/blob/master/CREDITS.md">Stellarium</a> project, cropped and
+        resized for this scene:
+      </p>
+      <ul>
+        {spacePhotoCredits.map(({ subject, author, licence, href }) => (
+          <li key={subject}>
+            {subject}: {author}, {href ? <a href={href}>{licence}</a> : licence}
           </li>
         ))}
       </ul>
