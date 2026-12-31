@@ -11,11 +11,11 @@ const fragment = `precision highp float;
 varying vec2 v;
 uniform sampler2D a,am,b,bm;
 uniform float mixer,time,fireA,fireB,flash,aspect;
-uniform vec2 cam,focus;
+uniform vec2 cam,focus,near;
 float hash(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
 float cloud(vec2 p){return noise(p)*.55+noise(p*2.1+7.)*.3+noise(p*4.3+3.)*.15;}
-vec2 fit(vec2 uv,float x){float r=aspect/(16./9.);vec2 s=(r>1.?vec2(1.,1./r):vec2(r,1.))*.93;return (uv-.5)*s+vec2(clamp(x,s.x*.5+.03,.97-s.x*.5),r>1.?.5+(1.-1./r)*.12:.5);}
+vec2 fit(vec2 uv,float x,float n){float r=aspect/(16./9.);vec2 s=(r>1.?vec2(1.,1./r):vec2(r,1.))*(.93-n);return (uv-.5)*s+vec2(clamp(x,s.x*.5+.03,.97-s.x*.5),r>1.?.5+(1.-1./r)*.12:.5);}
 vec3 view(sampler2D tex,sampler2D map,vec2 uv,float fire){
   vec2 q=uv;
   for(int i=0;i<5;i++){float d=texture2D(map,vec2(q.x,1.-q.y)).r;q=uv+cam*(d-.45);}
@@ -23,22 +23,24 @@ vec3 view(sampler2D tex,sampler2D map,vec2 uv,float fire){
   float w=smoothstep(.35,.8,m.g);
   float near=1.-q.y;
   vec2 r=vec2(noise(vec2(q.x*18.,q.y*70.-time*1.1))-.5,noise(vec2(q.x*14.+4.,q.y*55.+time*.9))-.5);
-  q+=r*w*vec2(.007,.011)*(.35+near);
+  q+=r*w*vec2(.011,.018)*(.35+near);
+  // Cloth, leaves and people in front sway a little, as in a light wind
+  q+=(1.-w)*m.r*vec2(noise(vec2(q.x*5.+time*.55,q.y*4.))-.5,(noise(vec2(q.x*4.,time*.6))-.5)*.6)*.0075;
   vec3 c=texture2D(tex,vec2(q.x,1.-q.y)).rgb;
   float glint=pow(noise(vec2(q.x*46.+time*.5,q.y*170.-time*1.6)),7.);
-  c+=w*glint*.55*c;
+  c+=w*glint*.95*c;
   float sky=smoothstep(.4,.85,m.b);
   float cl=cloud(vec2(q.x*2.6-time*.028,q.y*4.2))-.5;
-  c*=1.+sky*cl*.3;
+  c*=1.+sky*cl*.48;
   float hot=smoothstep(.62,.95,c.r)*smoothstep(.12,.42,c.r-c.b);
   float fl=noise(vec2(q.x*7.,q.y*7.-time*2.4))*.6+noise(vec2(time*5.,q.x*3.))*.4;
-  c+=c*hot*(fl-.42)*(.34+fire*.6);
+  c+=c*hot*(fl-.42)*(.55+fire*.6);
   float mist=cloud(vec2(q.x*1.7+time*.02,q.y*3.-time*.008));
-  c+=(1.-m.r)*(1.-sky)*smoothstep(.52,.9,mist)*.09;
+  c+=(1.-m.r)*(1.-sky)*smoothstep(.5,.9,mist)*.15;
   return c+flash*sky*vec3(.55,.62,.8);
 }
 void main(){
-  vec2 uv=fit(v,focus.x),un=fit(v,focus.y);
+  vec2 uv=fit(v,focus.x,near.x),un=fit(v,focus.y,near.y);
   float edge=smoothstep(0.,1.,clamp(mixer*1.6-.3+(cloud(uv*3.)-.5)*.6,0.,1.));
   edge=mixer<=0.?0.:mixer>=1.?1.:edge;
   vec3 c=edge>=1.?view(b,bm,un,fireB):view(a,am,uv,fireA);
@@ -83,7 +85,7 @@ export function startScene(
   gl.enableVertexAttribArray(place);
   gl.vertexAttribPointer(place, 2, gl.FLOAT, false, 0, 0);
   const uniform = Object.fromEntries(
-    ["a", "am", "b", "bm", "mixer", "time", "fireA", "fireB", "flash", "aspect", "cam", "focus"].map((name) => [name, gl.getUniformLocation(program, name)]),
+    ["a", "am", "b", "bm", "mixer", "time", "fireA", "fireB", "flash", "aspect", "cam", "focus", "near"].map((name) => [name, gl.getUniformLocation(program, name)]),
   );
   ["a", "am", "b", "bm"].forEach((name, unit) => gl.uniform1i(uniform[name], unit));
 
@@ -126,6 +128,14 @@ export function startScene(
   let next: Loaded | null = null;
   let nextName: SceneName = first;
   let mixer = 0;
+  // The camera moves in on one picture and away from the next
+  let since = performance.now();
+  let nextSince = since;
+  let inward = true;
+  const nearness = (from: number, way: boolean, now: number) => {
+    const part = 1 - Math.exp(-(now - from) / 15000);
+    return still.matches ? 0 : 0.17 * (way ? part : 1 - part);
+  };
 
   const show = (name: SceneName) => {
     wanted = name;
@@ -144,6 +154,7 @@ export function startScene(
         next = loaded;
         nextName = name;
         mixer = 0;
+        nextSince = performance.now();
         if (still.matches) finish();
       },
       () => {
@@ -159,6 +170,8 @@ export function startScene(
     current = nextName;
     next = null;
     mixer = 0;
+    since = nextSince;
+    inward = !inward;
     seed();
     // Keep the pictures of the last few scenes only.
     while (order.length > 4) {
@@ -289,8 +302,8 @@ export function startScene(
     const t = (now - start) / 1000;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    camX += (Math.sin(t * 0.21) * 0.013 + pointerX * 0.016 - camX) * Math.min(1, dt * 2.5);
-    camY += (Math.cos(t * 0.17) * 0.007 - pointerY * 0.01 - camY) * Math.min(1, dt * 2.5);
+    camX += (Math.sin(t * 0.27) * 0.024 + pointerX * 0.016 - camX) * Math.min(1, dt * 2.5);
+    camY += (Math.cos(t * 0.21) * 0.011 - pointerY * 0.01 - camY) * Math.min(1, dt * 2.5);
     if (next) mixer = Math.min(1, mixer + dt / 2.2);
     flash = Math.max(0, flash - dt * 2.4);
     if (sceneMotion[current].storm && Math.random() < dt * 0.09) flash = 0.75;
@@ -307,6 +320,7 @@ export function startScene(
     gl.uniform1f(uniform.aspect, picture.width / picture.height);
     gl.uniform2f(uniform.cam, camX, camY);
     gl.uniform2f(uniform.focus, sceneMotion[current].focus ?? 0.5, sceneMotion[nextName].focus ?? 0.5);
+    gl.uniform2f(uniform.near, nearness(since, inward, now), nearness(nextSince, !inward, now));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     if (!still.matches) drawAir(t, dt);
     if (next && mixer >= 1) finish();

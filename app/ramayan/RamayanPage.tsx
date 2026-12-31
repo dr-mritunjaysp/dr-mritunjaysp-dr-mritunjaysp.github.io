@@ -8,7 +8,7 @@ import { sitePublicPath } from "../site-public-path";
 import { startBeats, type BeatHandle } from "./beat";
 import { RamNames } from "./RamNames";
 import { startScene, type SceneHandle } from "./scene";
-import { kands, partAt, sceneMotion, type SceneName } from "./story";
+import { kands, partAt, sceneMotion, shotsFor, type SceneName } from "./story";
 
 const media = (file: string) => sitePublicPath(`/media/ramayan/${file}`);
 
@@ -181,7 +181,20 @@ export function RamayanPage() {
     (episode?.a && episode.b ? Math.round(episode.a + (episode.b - episode.a) * (total ? time / total : 0)) : undefined);
   const nowKand = reference?.[3] ?? episode?.k;
   const part = nowKand && doha ? partAt(nowKand, doha) : undefined;
-  const sceneName: SceneName = part?.scene ?? "tulsi";
+  // Several pictures in each song, chosen by the words that are being sung
+  const [kandNow, firstDoha, lastDoha] = [episode?.k, episode?.a, episode?.b];
+  const shots = useMemo(
+    () =>
+      shotsFor(lines, total, (seconds) => {
+        const sung = lines.filter((item) => item[3]);
+        const last = sung.filter((item) => item[0] <= seconds).pop() ?? sung[0];
+        const verse = last?.[4] ?? (firstDoha && lastDoha ? Math.round(firstDoha + (lastDoha - firstDoha) * (total ? seconds / total : 0)) : 0);
+        const book = last?.[3] ?? kandNow;
+        return book && verse ? partAt(book, verse) : undefined;
+      }),
+    [firstDoha, kandNow, lastDoha, lines, total],
+  );
+  const sceneName: SceneName = shots.filter((shot) => shot.at <= time + 0.3).pop()?.scene ?? "tulsi";
   const sceneRef = useRef(sceneName);
 
   useEffect(() => {
