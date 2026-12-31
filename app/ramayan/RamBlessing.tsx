@@ -163,7 +163,7 @@ export function RamBlessing() {
     const draw = (stamp: number) => {
       frame = requestAnimationFrame(draw);
       if (stamp - last < 24) return;
-      clock += Math.min(0.1, (stamp - last) / 1000);
+      clock += Math.min(0.5, (stamp - last) / 1000);
       last = stamp;
       paint(clock);
     };
