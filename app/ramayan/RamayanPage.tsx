@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, 
 import { SeaHeading } from "../Sea";
 import { History } from "./History";
 import { sitePublicPath } from "../site-public-path";
+import { startBeats, type BeatHandle } from "./beat";
 import { startScene, type SceneHandle } from "./scene";
 import { kands, partAt, sceneMotion, type SceneName } from "./story";
 
@@ -118,6 +119,10 @@ export function RamayanPage() {
   const air = useRef<HTMLCanvasElement>(null);
   const scene = useRef<SceneHandle | null>(null);
   const resumeAt = useRef(0);
+  const aura = useRef<HTMLCanvasElement>(null);
+  const rings = useRef<HTMLCanvasElement>(null);
+  const bolt = useRef<HTMLCanvasElement>(null);
+  const beats = useRef<BeatHandle | null>(null);
 
   const episode = episodes[index] as Episode | undefined;
   const total = length || episode?.d || 0;
@@ -253,6 +258,38 @@ export function RamayanPage() {
     [total],
   );
 
+  // Lightning and light that follow the beat of the music.
+  useEffect(() => {
+    if (!shell.current || !aura.current || !rings.current || !bolt.current || !audio.current) return;
+    const handle = startBeats({ shell: shell.current, aura: aura.current, rings: rings.current, bolt: bolt.current }, audio.current);
+    beats.current = handle;
+    return () => {
+      handle?.stop();
+      beats.current = null;
+    };
+  }, []);
+
+  useEffect(() => beats.current?.playing(playing), [playing]);
+
+  const beatFor = playing ? (episode?.n ?? 0) : 0;
+  const beatLoaded = useRef(0);
+  useEffect(() => {
+    if (!beatFor || beatLoaded.current === beatFor) return;
+    let alive = true;
+    beats.current?.song(null);
+    fetch(sitePublicPath(`/data/ramayan/beats/${beatFor}.bin`))
+      .then((response) => (response.ok ? response.arrayBuffer() : Promise.reject(new Error(String(response.status)))))
+      .then((file) => {
+        if (!alive) return;
+        beatLoaded.current = beatFor;
+        beats.current?.song(new Uint8Array(file));
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [beatFor]);
+
   // Titles and buttons on the phone's lock screen and on keyboards.
   useEffect(() => {
     if (!("mediaSession" in navigator) || !episode) return;
@@ -339,6 +376,8 @@ export function RamayanPage() {
         The complete Ramcharitmanas of Tulsidas, sung for All India Radio, with the verses in Hindi as they are sung.
       </SeaHeading>
 
+      <div className="rm-live">
+      <canvas ref={aura} className="rm-aura" aria-hidden="true" />
       <div className="rm-player" ref={shell} data-playing={playing} data-full={full} onKeyDown={onKey} tabIndex={-1}>
         <div className="rm-stage" ref={stage} data-flat={flat}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -376,6 +415,7 @@ export function RamayanPage() {
           </div>
         </div>
 
+        <canvas ref={rings} className="rm-rings" aria-hidden="true" />
         <div className="rm-controls">
           <div className="rm-title">
             <strong lang={episode?.v ? "hi" : undefined}>{episode ? titleOf(episode) : loadFailed ? "The songs could not be loaded" : "Loading the songs"}</strong>
@@ -392,6 +432,7 @@ export function RamayanPage() {
 
           <div className="rm-seek">
             <span>{clock(time)}</span>
+            <span className="rm-track">
             <input
               type="range"
               min={0}
@@ -404,6 +445,8 @@ export function RamayanPage() {
               style={{ "--done": `${total ? (time / total) * 100 : 0}%`, "--ready": `${total ? (buffered / total) * 100 : 0}%` } as CSSProperties}
               disabled={!episode}
             />
+            <canvas ref={bolt} className="rm-bolt" aria-hidden="true" />
+            </span>
             <span>{clock(total)}</span>
           </div>
 
@@ -485,6 +528,7 @@ export function RamayanPage() {
             setWaiting(false);
           }}
         />
+      </div>
       </div>
 
       {upcoming.length > 0 && (
