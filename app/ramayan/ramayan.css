@@ -209,9 +209,9 @@
 /* Lightning over the part already heard */
 .rm-bolt {
   position: absolute;
-  inset: -9px 0;
+  inset: -13px 0;
   width: 100%;
-  height: calc(100% + 18px);
+  height: calc(100% + 26px);
   pointer-events: none;
 }
 

@@ -90,7 +90,9 @@ export function startBeats({ shell, aura, rings, bolt }: Views, audio: HTMLAudio
       const u = i / count;
       const ends = Math.min(1, u * count * 0.35, (1 - u) * count * 0.35);
       y = y * 0.35 + (Math.random() * 2 - 1) * reach;
-      points.push([u * length + (i && i < count ? (Math.random() - 0.5) * 8 : 0), y * ends]);
+      // Bend softly before the edge of the canvas, so the tips are never cut
+      const room = size.bh / 2 - 6;
+      points.push([u * length + (i && i < count ? (Math.random() - 0.5) * 8 : 0), room * Math.tanh((y * ends) / room)]);
     }
     return points;
   };
@@ -120,7 +122,7 @@ export function startBeats({ shell, aura, rings, bolt }: Views, audio: HTMLAudio
         const from = paths[0][Math.floor(Math.random() * paths[0].length)];
         const way = Math.random() < 0.5 ? -1 : 1;
         const fork = [from];
-        for (let k = 1; k < 4; k += 1) fork.push([from[0] + k * (5 + Math.random() * 7), from[1] + way * k * (2 + Math.random() * 4)]);
+        for (let k = 1; k < 4; k += 1) fork.push([from[0] + k * (5 + Math.random() * 7), Math.max(4 - mid, Math.min(mid - 4, from[1] + way * k * (2 + Math.random() * 4)))]);
         paths.push(fork.filter(([x]) => x < length));
       }
     }
