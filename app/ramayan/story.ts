@@ -100,7 +100,7 @@ const calls: [RegExp, SceneName, string][] = [
 ];
 
 /** Pictures that are still being painted. */
-const unpainted = new Set<SceneName>(["ganga", "ayodhya", "ashram", "lotus", "book", "ocean", "garden", "chitrakoot", "sabha", "sanjivani", "monsoon", "dasharath", "sena"]);
+const unpainted = new Set<SceneName>(["sanjivani", "monsoon", "dasharath", "sena"]);
 
 export type Shot = { at: number; scene: SceneName };
 

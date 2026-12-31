@@ -1103,8 +1103,8 @@
   z-index: 2;
   top: var(--mouth-y);
   left: var(--mouth-x);
-  color: #fffbe8;
-  -webkit-text-stroke: 0.1em #c8460a;
+  color: #d1440c;
+  -webkit-text-stroke: 0.13em #fff6d6;
   paint-order: stroke fill;
   text-shadow: 0 0 0.35em rgba(255, 214, 120, 0.95);
   font-family: var(--hindi);
