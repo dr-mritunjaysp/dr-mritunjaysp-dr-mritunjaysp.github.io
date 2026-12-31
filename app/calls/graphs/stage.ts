@@ -6,6 +6,7 @@ export type Drawing = {
   /** `time` counts from the moment the graph was first seen. */
   draw: (pen: Pen, width: number, height: number, time: number) => void;
   tap: (x: number, y: number) => void;
+  stop?: () => void;
   /** Turning by hand: the way since the finger or mouse went down. */
   drag?: (x: number, y: number, mouse: boolean, phase: "start" | "move" | "end") => void;
 };
@@ -84,6 +85,7 @@ export function play(canvas: HTMLCanvasElement, drawing: Drawing, calm: boolean)
   canvas.addEventListener("pointerup", end);
   canvas.addEventListener("pointercancel", end);
   const stop = () => {
+    drawing.stop?.();
     cancelAnimationFrame(frame);
     fit.disconnect();
     eye.disconnect();

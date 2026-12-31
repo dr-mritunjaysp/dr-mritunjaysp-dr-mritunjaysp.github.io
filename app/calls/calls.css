@@ -119,15 +119,14 @@
 .sn-saved[aria-current] { color: var(--accent); }
 
 /* The small star that shines in every direction, and its note, which stays away until the star is pressed */
-.rc-source > button { display: inline-grid; width: 44px; height: 44px; padding: 0; margin: -14px -10px -14px -2px; border: 0; background: none; color: #ffd66e; cursor: pointer; place-items: center; vertical-align: 0.12em; animation: rc-colours 6s linear infinite; }
-.rc-source svg { filter: drop-shadow(0 0 3px currentColor); width: 32px; height: 32px; overflow: visible; animation: rc-turn 16s linear infinite; }
-.rc-source svg g path { fill: none; stroke: currentColor; stroke-dasharray: 5 20; stroke-linecap: round; stroke-width: 2.3; animation: rc-shine 1.8s ease-out infinite; }
+.rc-source > button { display: inline-grid; width: 44px; height: 44px; padding: 0; margin: -14px -10px -14px -2px; border: 0; background: none; cursor: pointer; place-items: center; vertical-align: 0.12em; }
+.rc-source svg { filter: drop-shadow(0 0 3px rgba(255, 140, 220, 0.75)); width: 32px; height: 32px; overflow: visible; animation: rc-turn 16s linear infinite; }
+.rc-source svg g path { fill: none; stroke-dasharray: 5 20; stroke-linecap: round; stroke-width: 2.3; animation: rc-shine 1.8s ease-out infinite; }
 .rc-source svg g .is-short { stroke-width: 1.8; animation-delay: -0.9s; }
-.rc-core { fill: currentColor; animation: rc-beat 1.8s ease-in-out infinite; }
+.rc-core { fill: url("#rc-star"); animation: rc-beat 1.8s ease-in-out infinite; }
 @keyframes rc-turn { to { transform: rotate(1turn); } }
 @keyframes rc-shine { from { stroke-dashoffset: 5; } 60% { opacity: 1; } 95%, to { opacity: 0; stroke-dashoffset: -8; } }
 @keyframes rc-beat { 50% { transform: scale(0.8); } }
-@keyframes rc-colours { 0%, 100% { color: #ffd66e; } 25% { color: #ff9ad0; } 50% { color: #6fe0ff; } 75% { color: #8ff0b8; } }
 .rc-note > span {
   position: absolute;
   z-index: 5;
@@ -560,6 +559,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sn-ghosts i, .is-now .rc-station::after, .rc-source > button, .rc-source svg, .rc-core, .rc-note > span { animation: none !important; }
+  .sn-ghosts i, .is-now .rc-station::after, .rc-source svg, .rc-core, .rc-note > span { animation: none !important; }
   .rc-source svg g path { animation: none !important; stroke-dasharray: none; }
 }

@@ -7,13 +7,13 @@ import { sections, sortCalls, stateOf, timeLeft, type Call } from "../model";
 import { byCountry, byMonth, byTopic, hues, stack, type Country, type Group } from "./data";
 import { globe } from "./globe";
 import { months } from "./months";
-import { play, type Live } from "./stage";
+import { play, type Drawing, type Live } from "./stage";
 import { topics } from "./topics";
 
 type World = { land: GeoPermissibleObjects; countries: Country[] };
 type Tab = "where" | "when" | "topic";
 const tabs: { id: Tab; name: string; title: string; about: string }[] = [
-  { id: "where", name: "Where", title: "Where the conferences and positions are", about: "A taller beam means more of them. Drag the globe to turn it." },
+  { id: "where", name: "Where", title: "Where the conferences and positions are", about: "A taller beam means more of them. Drag to turn it." },
   { id: "when", name: "When", title: "How many calls close in each month", about: "Each dot is one call. Blinking dots close within seven days." },
   { id: "topic", name: "Topic", title: "What the open calls are about", about: "A larger bubble means more calls. One call can be in several." },
 ];
@@ -64,7 +64,7 @@ export function Graphs({ calls, now, onOpen }: { calls: Call[]; now: number; onO
   useEffect(() => {
     if (!canvas.current || (tab === "where" && !world)) return;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const drawing = tab === "where" ? globe(live, world!.land, calm) : tab === "when" ? months(live, calm) : topics(live, calm);
+    const drawing: Drawing = tab === "where" ? globe(live, world!.land, calm, () => show.redraw()) : tab === "when" ? months(live, calm) : topics(live, calm);
     const show = play(canvas.current, drawing, calm);
     redraw.current = () => calm && show.redraw();
     return () => { redraw.current = () => undefined; show.stop(); };

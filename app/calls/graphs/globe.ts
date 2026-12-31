@@ -1,20 +1,48 @@
-import { geoDistance, geoGraticule10, geoOrthographic, geoPath, type GeoPermissibleObjects } from "d3-geo";
+import { geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath, type GeoPermissibleObjects } from "d3-geo";
+import { sitePublicPath } from "../../site-public-path";
 import { hues, stack } from "./data";
-import { ease, font, type Drawing, type Live } from "./stage";
+import { earth, REACH, type Earth } from "./earth";
+import { ease, font, type Pen, type Drawing, type Live } from "./stage";
 
 const STAY = 4200;
 const several = (count: number, one: string) => (count ? `${count} ${one}${count > 1 ? "s" : ""}` : "");
 
 /** A turning globe with a beam for each country. It travels by itself until someone picks a country. */
-export function globe(live: { current: Live }, land: GeoPermissibleObjects, calm: boolean): Drawing {
+export function globe(live: { current: Live }, land: GeoPermissibleObjects, calm: boolean, redraw: () => void): Drawing {
   const sphere = geoOrthographic().clipAngle(90);
   const net = geoGraticule10();
   let [lon, lat, last, arrived, rest] = [10, 0, 0, -STAY, 0];
   let goal: string | undefined;
   let grab: { lon: number; lat: number } | undefined;
+  let ball: Earth | undefined | null = null;
   let spots: { id: string; foot: [number, number]; tip: [number, number] }[] = [];
 
+  /** The plain globe: until the pictures arrive, and where they cannot be shown. */
+  const drawn = (pen: Pen, cx: number, cy: number, r: number) => {
+    const disc = (size: number, fill: CanvasGradient) => { pen.fillStyle = fill; pen.beginPath(); pen.arc(cx, cy, size, 0, 7); pen.fill(); };
+    const air = pen.createRadialGradient(cx, cy, r * 0.9, cx, cy, r * 1.25);
+    air.addColorStop(0, "#4d9bf588");
+    air.addColorStop(1, "#4d9bf500");
+    disc(r * 1.25, air);
+    const sea = pen.createRadialGradient(cx - r * 0.4, cy - r * 0.5, r * 0.1, cx, cy, r);
+    sea.addColorStop(0, "#1f4a94");
+    sea.addColorStop(1, "#0a1a47");
+    disc(r, sea);
+    const path = geoPath(sphere, pen);
+    pen.beginPath(); path(net); pen.strokeStyle = "#8fb4ff22"; pen.lineWidth = 1; pen.stroke();
+    pen.beginPath(); path(land); pen.fillStyle = "#5f86c9"; pen.fill();
+  };
+  /** A point above the ground on the way between two places, and whether the globe hides it. */
+  const above = (spot: [number, number], lift: number, cx: number, cy: number, r: number) => {
+    const [a, b, f] = [spot[0] - lon, spot[1], lat].map((part) => (part * Math.PI) / 180);
+    const x = Math.cos(b) * Math.sin(a) * lift;
+    const y = (Math.cos(f) * Math.sin(b) - Math.sin(f) * Math.cos(b) * Math.cos(a)) * lift;
+    const deep = Math.sin(f) * Math.sin(b) + Math.cos(f) * Math.cos(b) * Math.cos(a);
+    return { x: cx + x * r, y: cy - y * r, hidden: deep < 0 && Math.hypot(x, y) < 1 };
+  };
+
   return {
+    stop: () => ball?.stop(),
     height: (width) => Math.min(460, Math.max(320, width * 0.86)),
     tap(x, y) {
       const reach = (spot: (typeof spots)[number]) => Math.min(...[spot.foot, spot.tip].map((end) => Math.hypot(end[0] - x, end[1] - y)));
@@ -54,19 +82,39 @@ export function globe(live: { current: Live }, land: GeoPermissibleObjects, calm
 
       const r = Math.min(width * 0.4, height * 0.37);
       const [cx, cy] = [width / 2, height * 0.56];
-      const disc = (size: number, fill: CanvasGradient) => { pen.fillStyle = fill; pen.beginPath(); pen.arc(cx, cy, size, 0, 7); pen.fill(); };
-      const air = pen.createRadialGradient(cx, cy, r * 0.9, cx, cy, r * 1.25);
-      air.addColorStop(0, "#4d9bf588");
-      air.addColorStop(1, "#4d9bf500");
-      disc(r * 1.25, air);
-      const sea = pen.createRadialGradient(cx - r * 0.4, cy - r * 0.5, r * 0.1, cx, cy, r);
-      sea.addColorStop(0, "#1f4a94");
-      sea.addColorStop(1, "#0a1a47");
-      disc(r, sea);
       sphere.scale(r).translate([cx, cy]).rotate([-lon, -lat]);
-      const path = geoPath(sphere, pen);
-      pen.beginPath(); path(net); pen.strokeStyle = "#8fb4ff22"; pen.lineWidth = 1; pen.stroke();
-      pen.beginPath(); path(land); pen.fillStyle = "#5f86c9"; pen.fill();
+      if (ball === null) ball = earth((name) => sitePublicPath(`/media/space/${name}.webp`), redraw);
+      const real = ball?.ready() ?? 0;
+      if (real < 900) drawn(pen, cx, cy, r);
+      if (real) {
+        pen.globalAlpha = calm ? 1 : Math.min(1, real / 900);
+        const side = r * REACH;
+        pen.drawImage(ball!.paint(side * 2 * pen.getTransform().a, lon, lat, calm ? 0 : time), cx - side, cy - side, side * 2, side * 2);
+        pen.globalAlpha = 1;
+      }
+
+      // Light runs from this country to the next ones.
+      const start = groups.findIndex((group) => group.id === goal);
+      pen.lineCap = "round";
+      for (let next = 1; next <= Math.min(5, groups.length - 1); next += 1) {
+        const way = geoInterpolate(focus.at!, groups[(start + next) % groups.length].at!);
+        const lift = 0.12 + 0.12 * geoDistance(focus.at!, groups[(start + next) % groups.length].at!);
+        const head = calm ? 2 : (((now - arrived) / 2100 + next * 0.17) % 1) * 1.4;
+        let from = above(way(0), 1, cx, cy, r);
+        for (let bit = 1; bit <= 40; bit += 1) {
+          const part = bit / 40;
+          const to = above(way(part), 1 + lift * Math.sin(part * Math.PI), cx, cy, r);
+          if (!from.hidden && !to.hidden) {
+            const tail = head - part;
+            const glow = tail >= 0 && tail < 0.4 ? 1 - tail / 0.4 : 0;
+            pen.strokeStyle = `hsla(${190 + part * 130}, 100%, ${68 + glow * 20}%, ${0.22 + 0.78 * glow})`;
+            pen.lineWidth = 1 + 1.8 * glow;
+            pen.beginPath(); pen.moveTo(from.x, from.y); pen.lineTo(to.x, to.y); pen.stroke();
+          }
+          from = to;
+        }
+      }
+      pen.lineCap = "butt";
 
       const most = groups[0].calls.length;
       const grow = ease(time / 1600);
