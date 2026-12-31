@@ -27,7 +27,9 @@ export type Call = {
 };
 
 export type Source = { id: string; name: string; url: string; ok: boolean; checked: string; count: number };
-export type Calls = { updated: string; sources: Source[]; items: Call[] };
+/** One check: when it ended, what it read and how many entries were new. */
+export type Check = { at: string; read: string[]; failed: string[]; added: number };
+export type Calls = { updated: string; checks?: Check[]; sources: Source[]; items: Call[] };
 
 export const sections: { kind: Kind; name: string; rows: { id: string; name: string }[] }[] = [
   {
@@ -96,3 +98,21 @@ export function forRow(sorted: Call[], now: number, most = 18): Call[] {
   const shown = live.slice(0, most - keep);
   return [...shown.flatMap((call, place) => ((place + 1) % 4 ? [call] : [call, ...closed.slice((place + 1) / 4 - 1, (place + 1) / 4)])), ...closed.slice(Math.floor(shown.length / 4), keep)];
 }
+
+const HOUR = 3_600_000;
+const INDIA = 5.5 * HOUR;
+/** Minutes after midnight in India at which a check starts, as in the GitHub workflow. */
+const checkTimes = [6 * 60 + 7, 23 * 60 + 7];
+
+export function nextCheck(now: number): number {
+  const midnight = Math.floor((now + INDIA) / DAY) * DAY - INDIA;
+  return [...checkTimes, checkTimes[0] + 24 * 60].map((minutes) => midnight + minutes * 60_000).find((time) => time > now)!;
+}
+
+/** "31 Dec 2026, 8:23 pm", in India time. A day without an hour stays a day. */
+export const indiaTime = (time: string | number) =>
+  new Date(time).toLocaleString("en-IN", {
+    dateStyle: "medium",
+    ...(String(time).endsWith("T00:00:00.000Z") ? {} : { timeStyle: "short" }),
+    timeZone: "Asia/Kolkata",
+  });

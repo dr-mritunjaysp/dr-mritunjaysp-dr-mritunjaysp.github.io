@@ -1,10 +1,11 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ExternalLink, Pause, Play, Search } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, CalendarDays, ExternalLink, GraduationCap, Newspaper, Pause, Play, Search } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SeaHeading } from "../Sea";
 import { sitePublicPath } from "../site-public-path";
-import { forRow, sections, sortCalls, stateOf, type Call, type Calls } from "./model";
+import { CheckPanel } from "./CheckPanel";
+import { forRow, indiaTime, sections, sortCalls, stateOf, type Call, type Calls } from "./model";
 
 const FILE = "/data/research-calls.json";
 /** The twice-daily job saves here first, so the page is fresh without rebuilding the website. */
@@ -19,13 +20,15 @@ async function read(url: string): Promise<Calls> {
   return data;
 }
 
-/** The newer of the two copies; either one is enough. */
-async function readCalls(): Promise<Calls> {
-  const copies = await Promise.allSettled([read(FRESH), read(sitePublicPath(FILE))]);
+/** The newer of the two copies; either one is enough. After a check, its number asks GitHub for the new file. */
+async function readCalls(check?: number): Promise<Calls> {
+  const copies = await Promise.allSettled([read(check ? `${FRESH}?check=${check}` : FRESH), read(sitePublicPath(FILE))]);
   const good = copies.flatMap((copy) => (copy.status === "fulfilled" ? [copy.value] : []));
   if (!good.length) throw new Error("No copy could be read");
   return good.sort((a, b) => b.updated.localeCompare(a.updated))[0];
 }
+
+const icons = { issues: Newspaper, conferences: CalendarDays, openings: GraduationCap };
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -40,7 +43,7 @@ function Leaf({ date }: { date?: string }) {
   );
 }
 
-function Card({ call, now, copy }: { call: Call; now: number; copy?: boolean }) {
+function Card({ call, now, copy, checked }: { call: Call; now: number; copy?: boolean; checked?: string }) {
   const { state, label } = stateOf(call, now);
   const facts = [call.when, call.place].filter(Boolean).join(", ");
   return (
@@ -64,6 +67,7 @@ function Card({ call, now, copy }: { call: Call; now: number; copy?: boolean }) 
           {call.citeScore !== undefined && <em>CiteScore {call.citeScore}</em>}
           {call.note && <em>{call.note}</em>}
         </span>
+        {checked && <span className="rc-checked">Checked {indiaTime(checked)}</span>}
       </span>
       <ExternalLink className="rc-out" size={15} aria-label="Opens in a new tab" />
     </a>
@@ -101,7 +105,7 @@ function Row({ name, href, calls, now, back }: { name: string; href: string; cal
   );
 }
 
-function FullList({ calls, now, name, back }: { calls: Call[]; now: number; name: string; back: string }) {
+function FullList({ calls, now, name, back, checked }: { calls: Call[]; now: number; name: string; back: string; checked: Map<string, string> }) {
   const [words, setWords] = useState("");
   const [show, setShow] = useState<"all" | "open" | "closed">("all");
   const [most, setMost] = useState(PAGE);
@@ -144,7 +148,7 @@ function FullList({ calls, now, name, back }: { calls: Call[]; now: number; name
       <p className="rc-count" role="status">{found.length} of {calls.length}, nearest date first</p>
       <ul className="rc-grid">
         {found.slice(0, most).map((call) => (
-          <li key={call.id}><Card call={call} now={now} /></li>
+          <li key={call.id}><Card call={call} now={now} checked={checked.get(call.source)} /></li>
         ))}
       </ul>
       {found.length === 0 && <p className="rc-empty">Nothing matches. Try fewer words, or choose All.</p>}
@@ -185,6 +189,11 @@ export function CallsPage() {
     };
   }, []);
 
+  const refresh = useCallback((check: number) => {
+    readCalls(check).then((calls) => setData(calls), () => undefined);
+  }, []);
+  const ready = data && data !== "failed" ? data : undefined;
+  const openIn = (kind: string) => ready?.items.filter((call) => call.kind === kind && stateOf(call, now).state === "open").length;
   const section = sections.find((item) => item.kind === place[0]) ?? sections[0];
   const row = section.rows.find((item) => item.id === place[1]);
   const calls = data && data !== "failed" ? sortCalls(data.items.filter((call) => call.kind === section.kind), now) : [];
@@ -193,13 +202,23 @@ export function CallsPage() {
   return (
     <section className="page-section rc-page">
       <SeaHeading eyebrow="Updated twice a day" title="Research calls">
-        Journal special issues, conferences, and PhD, postdoc and faculty openings in computing. Every card links to the call itself.
+        Journal special issues, conferences, and PhD, postdoc and faculty openings in computing. Every card links to the call itself.<a className="rc-to-star" href="#sources" aria-label="Where the information comes from" onClick={(event) => { event.preventDefault(); document.querySelector(".rc-star")?.scrollIntoView({ block: "center" }); }}>*</a>
       </SeaHeading>
+      {data !== "failed" && <CheckPanel data={ready} now={now} onNew={refresh} />}
       <div className="rc-bar" ref={top}>
         <nav aria-label="Kinds of calls">
-          {sections.map((item) => (
-            <a key={item.kind} href={`#${item.kind}`} aria-current={item === section ? "true" : undefined}>{item.name}</a>
-          ))}
+          {sections.map((item) => {
+            const Icon = icons[item.kind];
+            return (
+              <a key={item.kind} href={`#${item.kind}`} aria-current={item === section ? "true" : undefined}>
+                <Icon size={24} aria-hidden="true" />
+                <span>
+                  <strong>{item.name}</strong>
+                  <small>{ready ? `${openIn(item.kind)} open now` : "Loading"}</small>
+                </span>
+              </a>
+            );
+          })}
         </nav>
         <p className="rc-key">
           <span className="is-open">Open</span>
@@ -212,12 +231,11 @@ export function CallsPage() {
           )}
         </p>
       </div>
-      {!data && <p className="rc-empty" role="status">Loading the latest calls</p>}
       {data === "failed" && <p className="rc-empty" role="alert">The list could not be loaded. Check your connection and reload the page.</p>}
       {data && data !== "failed" && (
         <>
           {row ? (
-            <FullList key={`${section.kind}/${row.id}`} calls={inRow(row.id)} now={now} name={`${section.name}: ${row.name}`} back={`#${section.kind}`} />
+            <FullList key={`${section.kind}/${row.id}`} calls={inRow(row.id)} now={now} name={`${section.name}: ${row.name}`} back={`#${section.kind}`} checked={new Map(data.sources.map((source) => [source.id, source.checked]))} />
           ) : (
             <div className={still ? "rc-rows is-still" : "rc-rows"} key={section.kind}>
               {section.rows.map((item, number) => {
@@ -228,18 +246,16 @@ export function CallsPage() {
               })}
             </div>
           )}
-          <details className="rc-sources">
-            <summary>Where this comes from, last updated {new Date(data.updated).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</summary>
-            <ul>
-              {data.sources.map((source) => (
-                <li key={source.id}>
-                  <a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>, {source.count} entries,{" "}
-                  {source.ok ? "read" : "could not be read at the last try, last read"} {new Date(source.checked).toLocaleDateString("en-IN", { dateStyle: "medium" })}
-                </li>
-              ))}
-            </ul>
-            <p>Organisers often change dates. Check the official page before you submit or apply.</p>
-          </details>
+          <p className="rc-star">
+            <b aria-hidden="true">*</b> The information on this page is collected from{" "}
+            {data.sources.map((source, place) => (
+              <span key={source.id}>
+                {place > 0 && (place === data.sources.length - 1 ? " and " : ", ")}
+                {source.id === "hand" ? `the ${source.name}` : <a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>}
+              </span>
+            ))}
+            . Organisers often change dates, so please check the official page before you submit or apply.
+          </p>
         </>
       )}
     </section>

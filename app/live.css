@@ -1692,16 +1692,88 @@
   max-width: none;
 }
 
-/* ---------- More menu: the header's moving gradient, with gradient words ---------- */
+/* ---------- More menu: one still colour, icons, short columns ---------- */
 :root:root .more-menu {
-  border-color: rgba(220, 235, 255, 0.34);
-  background: linear-gradient(120deg, #0a4a94, #3a2ba6, #6f2299, #96246a, #5f2b9e, #085777, #06605b, #0a4a94) 0 0 / 1400px 100% repeat-x;
-  box-shadow: 0 20px 50px rgba(6, 14, 50, 0.45);
-  animation: menu-flow 18s linear infinite;
+  --menu-mark: #8fe3ff;
+  border-color: rgba(200, 220, 255, 0.22);
+  background: #131f4d;
+  box-shadow: 0 24px 60px rgba(6, 14, 50, 0.42);
+  animation: none;
 }
 
 :root[data-theme="dark"]:root .more-menu {
-  background-image: linear-gradient(120deg, #07305f, #281d73, #4c1669, #67194a, #41206e, #063e55, #044541, #07305f);
+  background: #0e1735;
+}
+
+:root:root .more-menu .more-group p {
+  padding: 2px 12px 8px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(200, 220, 255, 0.2);
+  color: var(--menu-mark);
+  font-size: 1rem;
+}
+
+:root:root .more-menu a {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  padding: 6px 12px;
+  color: #f1f5ff;
+  gap: 11px;
+  line-height: 1.2;
+}
+
+:root:root .more-menu a svg {
+  flex: none;
+  color: var(--menu-mark);
+}
+
+:root:root .more-menu .more-group a:is(:hover, :focus-visible) {
+  background: rgba(200, 220, 255, 0.14);
+  color: #ffffff;
+}
+
+:root:root .more-menu .more-group a.active {
+  background: var(--menu-mark);
+  color: #0b1436;
+  font-weight: 700;
+}
+
+:root:root .more-menu .more-group a.active svg {
+  color: #0b1436;
+}
+
+:root:root .more-menu a:focus-visible {
+  outline: 2px solid var(--menu-mark);
+  outline-offset: -2px;
+}
+
+@media (min-width: 901px) {
+  :root:root :is(.nav-pill, .nav-links, .more-wrap) {
+    position: static;
+  }
+
+  :root:root .more-menu {
+    position: absolute;
+    top: 72px;
+    right: max(16px, calc(50vw - 560px));
+    left: auto;
+    width: min(860px, 100vw - 32px);
+    grid-template-columns: 1.12fr 0.86fr 2fr;
+    gap: 0 18px;
+    padding: 18px;
+  }
+
+  :root:root .more-menu .more-group:last-child {
+    display: grid;
+    align-content: start;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 6px;
+  }
+
+  :root:root .more-menu .more-group:last-child p {
+    grid-column: 1 / -1;
+  }
 }
 
 @keyframes menu-flow {
@@ -1710,54 +1782,9 @@
   }
 }
 
-/* Two layers: the colours seen through the letters, and the plate behind the row. */
-:root:root .more-menu :is(a, a:hover, a.active, p) {
-  --words: linear-gradient(90deg, #ffffff, #8df0ff, #ffc2ec, #ffe08a, #ffffff);
-  --plate: linear-gradient(transparent, transparent);
-  background: var(--words) 0 0 / 240px 100% repeat-x text, var(--plate) padding-box;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  animation: words-flow 9s linear infinite;
-}
-
-:root:root .more-menu .more-group p {
-  --words: linear-gradient(90deg, #7dffe0, #9fd4ff, #d9c2ff, #7dffe0);
-  letter-spacing: 0.01em;
-}
-
-:root:root .more-menu .more-group a:is(:hover, :focus-visible) {
-  --plate: linear-gradient(rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.16));
-}
-
-:root:root .more-menu .more-group a.active {
-  --plate: linear-gradient(rgba(4, 12, 48, 0.5), rgba(4, 12, 48, 0.5));
-  box-shadow: inset 3px 0 0 #7dffe0;
-  font-weight: 700;
-}
-
-:root:root .more-menu a:focus-visible {
-  outline: 2px solid #a5f3ff;
-  outline-offset: -2px;
-}
-
 @keyframes words-flow {
   to {
     background-position-x: 240px, 0;
-  }
-}
-
-@media (forced-colors: active) {
-  :root:root .more-menu :is(a, a:hover, a.active, p) {
-    background: none;
-    color: LinkText;
-    -webkit-text-fill-color: currentColor;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root:root .more-menu,
-  :root:root .more-menu :is(a, a:hover, a.active, p) {
-    animation: none;
   }
 }
 
@@ -1807,9 +1834,21 @@
   /* The sub menu lies on the same gradient as the list around it. */
   :root:root .more-wrap .more-menu {
     border: 1px solid rgba(220, 235, 255, 0.2);
-    background: rgba(4, 12, 48, 0.28);
+    background: #131f4d;
     box-shadow: none;
     animation: none;
+  }
+
+  :root:root .more-menu .more-group:last-child {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 4px;
+    padding-top: 10px;
+  }
+
+  :root:root .more-menu .more-group:last-child p {
+    grid-column: 1 / -1;
   }
 }
 

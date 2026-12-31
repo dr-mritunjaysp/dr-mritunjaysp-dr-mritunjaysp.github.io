@@ -84,6 +84,7 @@ import { FlipClockPage } from "./flip-clock/FlipClockPage";
 import { RamayanPage } from "./ramayan/RamayanPage";
 import { BlockchainPage } from "./blockchain/BlockchainPage";
 import { CallsPage } from "./calls/CallsPage";
+import { moreMenuGroups } from "./more-menu";
 import { sitePublicPath, stripSiteBasePath } from "./site-public-path";
 
 type SectionKey =
@@ -171,36 +172,6 @@ const moreNav = [
   { label: "Motivations", href: "/motivations", key: "motivations" },
 ] as const;
 
-
-const moreMenuItems = [
-  ...moreNav.filter((item) => item.key !== "research-calls").map((item) => ({ ...item, newTab: false })),
-  { label: "AI Canvas", href: "/ai-canvas/", key: "ai-canvas", newTab: true },
-  { label: "Scholar Resume", href: "/ResumeBuilder/", key: "scholar-resume", newTab: true },
-].sort((a, b) => a.label.localeCompare(b.label, "en"));
-
-const readingKeys = new Set<string>([
-  "award-fdp",
-  "bhagwatgita",
-  "blockchain",
-  "daily-mantra",
-  "motivations",
-  "poems",
-  "quantum-computation",
-  "ramayan",
-]);
-
-const moreMenuGroups = [
-  {
-    title: "Research calls",
-    items: [
-      { label: "Special Issues", href: "/research-calls#issues", key: "calls-issues", newTab: false },
-      { label: "Conferences", href: "/research-calls#conferences", key: "calls-conferences", newTab: false },
-      { label: "PhD, Postdoc and Jobs", href: "/research-calls#openings", key: "calls-openings", newTab: false },
-    ],
-  },
-  { title: "Apps and tools", items: moreMenuItems.filter((item) => !readingKeys.has(item.key)) },
-  { title: "Reading and awards", items: moreMenuItems.filter((item) => readingKeys.has(item.key)) },
-];
 
 const publications: Publication[] = [
   {
@@ -826,8 +797,8 @@ function Header({
           ))}
           <div
             className="more-wrap"
-            onMouseEnter={() => setMoreOpen(true)}
-            onMouseLeave={() => setMoreOpen(false)}
+            onPointerEnter={(event) => event.pointerType === "mouse" && window.innerWidth > 900 && setMoreOpen(true)}
+            onPointerLeave={(event) => event.pointerType === "mouse" && window.innerWidth > 900 && setMoreOpen(false)}
           >
             <button
               className={
@@ -866,7 +837,8 @@ function Header({
                             setMobileOpen(false);
                           }}
                         >
-                          {item.label}
+                          <item.icon size={18} aria-hidden="true" />
+                          <span>{item.label}</span>
                         </MenuLink>
                       );
                     })}

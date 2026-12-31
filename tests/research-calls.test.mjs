@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { forRow, sections, sortCalls, stateOf } from "../app/calls/model.ts";
+import { nextCheck, forRow, sections, sortCalls, stateOf } from "../app/calls/model.ts";
 import { moment, readSeries } from "../scripts/calls/ccf.mjs";
 import { readComputerSociety, readComSoc } from "../scripts/calls/ieee.mjs";
 import { readAcademicJobs, sortOf } from "../scripts/calls/openings.mjs";
 import { day, inIndia } from "../scripts/calls/shared.mjs";
 import { isChallenge, readCollections, readJournal } from "../scripts/calls/springer.mjs";
-import { collect, tidy, readable } from "../scripts/update-research-calls.mjs";
+import { collect, tidy, readable, record } from "../scripts/update-research-calls.mjs";
 
 const now = Date.parse("2027-01-10T12:00:00Z");
 
@@ -110,4 +110,20 @@ test("GitHub leaves Springer to the other run", () => {
   const sources = [{ id: "springer" }, { id: "ccf" }];
   assert.deepEqual(readable(true, sources), [{ id: "ccf" }]);
   assert.equal(readable(false, sources).length, 2);
+});
+
+test("each check leaves one line, and the parts of one run share it", () => {
+  const part = (name, ok, added, run) => ({ at: "2027-01-01T00:37:00.000Z", run, report: [{ name, ok }], added });
+  const one = record([], part("IEEE", true, 2, "7"));
+  const two = record(one, part("Conferences", false, 1, "7"));
+  assert.deepEqual(two, [{ at: "2027-01-01T00:37:00.000Z", run: "7", read: ["IEEE"], failed: ["Conferences"], added: 3 }]);
+  assert.equal(record(two, part("Springer", true, 0)).length, 2);
+  assert.equal(record(two, part("IEEE", true, 0, "8")).length, 2);
+});
+
+test("the next check is at 06:07 or 23:07 in India", () => {
+  const next = (time) => new Date(nextCheck(Date.parse(time))).toISOString();
+  assert.equal(next("2026-12-31T15:00:00Z"), "2026-12-31T17:37:00.000Z");
+  assert.equal(next("2026-12-31T18:00:00Z"), "2027-01-01T00:37:00.000Z");
+  assert.equal(next("2026-12-31T20:00:00Z"), "2027-01-01T00:37:00.000Z");
 });
