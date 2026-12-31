@@ -1,6 +1,22 @@
 {
- "updated": "2026-12-31T15:21:21.222Z",
+ "updated": "2026-12-31T15:24:16.071Z",
  "checks": [
+  {
+   "at": "2026-12-31T15:24:16.497Z",
+   "run": "52989912956",
+   "read": [
+    "IEEE Computer Society",
+    "IEEE Communications Society",
+    "CCF Deadlines (conference dates and CORE ranks)",
+    "AcademicJobsOnline",
+    "Nature Careers",
+    "Grants.gov"
+   ],
+   "failed": [
+    "IndiaBioscience"
+   ],
+   "added": 25
+  },
   {
    "at": "2026-12-31T15:21:24.241Z",
    "read": [
@@ -39,7 +55,7 @@
    "name": "IEEE Computer Society",
    "url": "https://www.computer.org/publications/author-resources/calls-for-papers",
    "ok": true,
-   "checked": "2026-12-31T15:09:38.887Z",
+   "checked": "2026-12-31T15:23:41.695Z",
    "count": 40
   },
   {
@@ -47,7 +63,7 @@
    "name": "IEEE Communications Society",
    "url": "https://www.comsoc.org/publications/journals",
    "ok": true,
-   "checked": "2026-12-31T15:09:38.887Z",
+   "checked": "2026-12-31T15:23:41.695Z",
    "count": 28
   },
   {
@@ -63,7 +79,7 @@
    "name": "CCF Deadlines (conference dates and CORE ranks)",
    "url": "https://github.com/ccfddl/ccf-deadlines",
    "ok": true,
-   "checked": "2026-12-31T15:10:01.689Z",
+   "checked": "2026-12-31T15:24:10.130Z",
    "count": 196
   },
   {
@@ -71,7 +87,7 @@
    "name": "AcademicJobsOnline",
    "url": "https://academicjobsonline.org/ajo/cs",
    "ok": true,
-   "checked": "2026-12-31T15:10:02.403Z",
+   "checked": "2026-12-31T15:24:11.127Z",
    "count": 84
   },
   {
@@ -79,16 +95,24 @@
    "name": "Nature Careers",
    "url": "https://www.nature.com/naturecareers/jobs/computing/",
    "ok": true,
-   "checked": "2026-12-31T15:10:02.403Z",
+   "checked": "2026-12-31T15:24:11.127Z",
    "count": 46
   },
   {
    "id": "ibs",
    "name": "IndiaBioscience",
    "url": "https://indiabioscience.org/jobs",
-   "ok": true,
+   "ok": false,
    "checked": "2026-12-31T15:21:21.222Z",
    "count": 8
+  },
+  {
+   "id": "grants-gov",
+   "name": "Grants.gov",
+   "url": "https://www.grants.gov/",
+   "ok": true,
+   "checked": "2026-12-31T15:24:16.071Z",
+   "count": 23
   },
   {
    "id": "elsevier",
@@ -5464,6 +5488,322 @@
    "url": "https://eigtrust.acm.org/trust2027/student-travel-grants/",
    "ends": "2027-01-16T11:59:59.000Z",
    "source": "hand"
+  },
+  {
+   "id": "grants-gov-324456",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "Expeditions in Computing",
+   "org": "U.S. National Science Foundation",
+   "date": "2027-03-31",
+   "ends": "2027-04-01T11:59:59.000Z",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/324456",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-339728",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "Tactical Behaviors for Autonomous Maneuver",
+   "org": "Dept of the Army -- Materiel Command",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/339728",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-344608",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "Training-based Workforce Development for Advanced Cyberinfrastructure",
+   "org": "U.S. National Science Foundation",
+   "date": "2027-01-21",
+   "ends": "2027-01-22T11:59:59.000Z",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/344608",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-348260",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "Human Networks and Data Science (HNDS)",
+   "org": "U.S. National Science Foundation",
+   "date": "2027-01-14",
+   "ends": "2027-01-15T11:59:59.000Z",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/348260",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-350338",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "CHIPS Incentives Program – Facilities for Semiconductor Materials and Manufacturing Equipment",
+   "org": "National Institute of Standards and Technology",
+   "date": "2027-10-29",
+   "ends": "2027-10-30T11:59:59.000Z",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/350338",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-350802",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "Research Experiences for Teachers (RET) in Engineering and Computer Science",
+   "org": "U.S. National Science Foundation",
+   "date": "2027-10-13",
+   "ends": "2027-10-14T11:59:59.000Z",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/350802",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-353475",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "Cyberinfrastructure for Public Access and Open Science",
+   "org": "U.S. National Science Foundation",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/353475",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-355196",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "NSF National Quantum Virtual Laboratory (NQVL)",
+   "org": "U.S. National Science Foundation",
+   "date": "2027-04-06",
+   "ends": "2027-04-07T11:59:59.000Z",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/355196",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-356055",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "Computational and Data-Enabled Science and Engineering",
+   "org": "U.S. National Science Foundation",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/356055",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-357554",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "Security, Privacy, and Trust in Cyberspace (NSF SaTC)",
+   "org": "U.S. National Science Foundation",
+   "date": "2027-01-25",
+   "ends": "2027-01-26T11:59:59.000Z",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/357554",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-358004",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "Cybersecurity Innovation for Cyberinfrastructure (CICI)",
+   "org": "U.S. National Science Foundation",
+   "date": "2027-01-20",
+   "ends": "2027-01-21T11:59:59.000Z",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/358004",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-359325",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "Community Infrastructure for Research in Computer and Information Science and Engineering (CIRC)",
+   "org": "U.S. National Science Foundation",
+   "date": "2027-09-10",
+   "ends": "2027-09-11T11:59:59.000Z",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/359325",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-360149",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "Computer and Information Science and Engineering (CISE): Future Computing Research (Future CoRe)",
+   "org": "U.S. National Science Foundation",
+   "date": "2027-02-04",
+   "ends": "2027-02-05T11:59:59.000Z",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/360149",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-361238",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "Artificial Intelligence and Cybersecurity Education Innovation and Scholarship for Service (CyberAI SFS)",
+   "org": "U.S. National Science Foundation",
+   "date": "2027-04-05",
+   "ends": "2027-04-06T11:59:59.000Z",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/361238",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-363268",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "Unlocking Dataset Value for AI-Enabled Scientific Discovery (AI Datasets)",
+   "org": "U.S. National Science Foundation",
+   "date": "2027-11-03",
+   "ends": "2027-11-04T11:59:59.000Z",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/363268",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-363481",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "U.S. National Science Foundation State and Regional Artificial Intelligence Infrastructure Hubs:",
+   "org": "U.S. National Science Foundation",
+   "date": "2027-11-03",
+   "ends": "2027-11-04T11:59:59.000Z",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/363481",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-363613",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "Engineering (ENG): Electrical, Communications, and Computing Systems (ECCS)",
+   "org": "U.S. National Science Foundation",
+   "date": "2076-10-05",
+   "ends": "2076-10-06T11:59:59.000Z",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/363613",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-363622",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "EMERGING FRONTIERS IN RESEARCH AND INNOVATION (EFRI-2026/27): Wave-Based Computing ( EFRI-WBC)",
+   "org": "U.S. National Science Foundation",
+   "date": "2027-02-11",
+   "ends": "2027-02-12T11:59:59.000Z",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/363622",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-363623",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "Expeditions in Computing (Expeditions)",
+   "org": "U.S. National Science Foundation",
+   "date": "2027-07-27",
+   "ends": "2027-07-28T11:59:59.000Z",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/363623",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-364160",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "Climate Program Office FY 2027 - Super Intelligence/Machine Learning Innovation to Advance NOAA's Earth System Science and Support Hazard Resilience",
+   "org": "DOC NOAA - ERA Production",
+   "date": "2027-02-09",
+   "ends": "2027-02-10T11:59:59.000Z",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/364160",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-364165",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "AFRL/AFOSR-Taiwan NSTC Frontiers in Materials and Nanostructures: AI-Driven Discovery, Quantum Geometry, and Energy-Efficient Information Technologies 2027-2030",
+   "org": "Air Force Office of Scientific Research",
+   "date": "2027-02-19",
+   "ends": "2027-02-20T11:59:59.000Z",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/364165",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-364294",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "Foundational Research in Robotics (FRR)",
+   "org": "U.S. National Science Foundation",
+   "date": "2076-12-01",
+   "ends": "2076-12-02T11:59:59.000Z",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/364294",
+   "source": "grants-gov"
+  },
+  {
+   "id": "grants-gov-364407",
+   "kind": "funding",
+   "groups": [
+    "us"
+   ],
+   "title": "INnovations in Qubit Science for Fault Tolerant Quantum Computing (INQS)",
+   "org": "Air Force Office of Scientific Research",
+   "date": "2027-04-02",
+   "ends": "2027-04-03T11:59:59.000Z",
+   "note": "Check who may apply",
+   "url": "https://www.grants.gov/search-results-detail/364407",
+   "source": "grants-gov"
   },
   {
    "id": "ibs-ashoka-university-jobs-post-doctoral-programme",
