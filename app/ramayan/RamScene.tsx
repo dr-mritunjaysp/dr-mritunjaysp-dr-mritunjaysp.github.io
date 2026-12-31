@@ -3,8 +3,8 @@ import { LotusStem } from "../LotusStem";
 import { sitePublicPath } from "../site-public-path";
 
 const figures = [
-  { name: "ram", src: "/media/ram-facing.webp", alt: "Lord Ram seated on a lotus with his bow, his hand raised in blessing, looking towards Hanuman Ji" },
-  { name: "hanuman", src: "/media/hanuman-facing.webp", alt: "Hanuman Ji seated on a lotus with folded hands, looking towards Lord Ram and saying his name" },
+  { name: "ram", src: "/media/ram-side.webp", alt: "Lord Ram seated on a lotus with his bow, turned towards Hanuman Ji and holding out his hand to bless him" },
+  { name: "hanuman", src: "/media/hanuman-side.webp", alt: "Hanuman Ji seated on a lotus, turned towards Lord Ram with folded hands and saying his name" },
 ] as const;
 
 /** Lord Ram on the left and Hanuman Ji on the right, floating above the waves of the Ramayan page. */
@@ -21,8 +21,8 @@ export function RamScene() {
             <img src={sitePublicPath(src)} alt={alt} loading="lazy" />
             {name === "hanuman" && (
               <>
-                <img className="ram-mouth" src={sitePublicPath("/media/hanuman-mouth-1.webp")} alt="" />
-                <img className="ram-mouth is-open" src={sitePublicPath("/media/hanuman-mouth-2.webp")} alt="" />
+                <img className="ram-mouth" src={sitePublicPath("/media/hanuman-side-mouth-1.webp")} alt="" />
+                <img className="ram-mouth is-open" src={sitePublicPath("/media/hanuman-side-mouth-2.webp")} alt="" />
                 <span className="ram-word" lang="hi" aria-hidden="true">राम</span>
               </>
             )}

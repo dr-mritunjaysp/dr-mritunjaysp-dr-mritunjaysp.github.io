@@ -1089,9 +1089,9 @@
 /* Hanuman Ji says राम: the open mouth lies over the closed one, and the word leaves it towards Lord Ram */
 .ram-float .ram-mouth {
   position: absolute;
-  top: 27.87%;
-  left: 32.93%;
-  width: 24.39%;
+  top: 28.3%;
+  left: 33.128%;
+  width: 12.315%;
   height: auto;
   filter: none;
   opacity: 0;
@@ -1161,16 +1161,16 @@
   }
   26% {
     opacity: 1;
-    transform: translate(-8%, 2%) scale(0.8);
+    transform: translate(-8%, -4%) scale(0.8);
   }
   62% {
     opacity: 0.95;
-    transform: translate(-95%, 4%) scale(1);
+    transform: translate(-95%, -14%) scale(1);
   }
   94%,
   100% {
     opacity: 0;
-    transform: translate(-190%, -14%) scale(1.15);
+    transform: translate(-190%, -34%) scale(1.15);
   }
 }
 
@@ -1208,7 +1208,7 @@
   animation: halo-breathe 4.5s ease-in-out infinite;
 }
 
-/* Glint on the tip of the bow and on the mace */
+/* Glint on Lord Ram's blessing hand and on Hanuman Ji's crown */
 .ram-blessing {
   position: absolute;
   top: var(--hand-y);
@@ -1223,15 +1223,15 @@
 }
 
 .is-ram {
-  --hand-x: 74.5%;
-  --hand-y: 1.5%;
+  --hand-x: 91%;
+  --hand-y: 37%;
 }
 
 .is-hanuman {
-  --mouth-x: 41%;
-  --mouth-y: 32%;
-  --hand-x: 17%;
-  --hand-y: 7%;
+  --mouth-x: 34%;
+  --mouth-y: 31%;
+  --hand-x: 49.6%;
+  --hand-y: 1.5%;
 }
 
 @keyframes ram-blessing {
