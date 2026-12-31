@@ -809,6 +809,12 @@ function Header({
               onClick={(e) => {
                 e.stopPropagation();
                 setMoreOpen((value) => !value);
+                // On a phone the list scrolls until More is at its top, so that the sub menu is in view.
+                const wrap = e.currentTarget.parentElement;
+                const list = wrap?.parentElement;
+                if (!moreOpen && wrap && list && window.innerWidth <= 900) {
+                  setTimeout(() => list.scrollTo({ top: wrap.offsetTop - 5 }), 60);
+                }
               }}
               aria-expanded={moreOpen}
               aria-haspopup="menu"

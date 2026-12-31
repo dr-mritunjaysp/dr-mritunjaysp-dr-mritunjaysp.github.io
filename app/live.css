@@ -16,7 +16,7 @@
 
 /* The first and last colours match and the pattern repeats, so the loop has no visible join. */
 :root:root .site-header .nav-pill::before {
-  background: linear-gradient(100deg, #0b5cb8f2, #4636c9f2, #8a2bbdf2, #bf2c83f2, #7a34c4f2, #0a6d96f2, #077a72f2, #0b5cb8f2) 0 0 / 260vw 100% repeat-x;
+  background: linear-gradient(90deg, #0b5cb8f2, #4636c9f2, #8a2bbdf2, #bf2c83f2, #7a34c4f2, #0a6d96f2, #077a72f2, #0b5cb8f2) 0 0 / 260vw 100% repeat-x;
   animation: header-flow 16s linear infinite;
 }
 
@@ -1840,15 +1840,34 @@
 
 /* ---------- Menu on phones and tablets: one moving gradient for the whole list ---------- */
 @media (max-width: 900px) {
+  /* The list hangs from the header, so what scrolls away goes under it. The gradient repeats sideways: only 90deg has no seam. */
   :root:root .nav-links {
+    top: 64px !important;
+    width: min(100vw, 600px) !important;
+    max-height: calc(100dvh - 72px) !important;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    padding: 12px;
     border-color: rgba(220, 235, 255, 0.34) !important;
-    background: linear-gradient(120deg, #0a4a94, #3a2ba6, #6f2299, #96246a, #5f2b9e, #085777, #06605b, #0a4a94) 0 0 / 1400px 100% repeat-x;
+    border-width: 0 0 1px !important;
+    border-radius: 0 0 18px 18px !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: auto;
+    background: linear-gradient(90deg, #0a4a94, #3a2ba6, #6f2299, #96246a, #5f2b9e, #085777, #06605b, #0a4a94) 0 0 / 1400px 100% repeat-x;
     scrollbar-color: rgba(220, 235, 255, 0.6) transparent;
     animation: nav-modal-slide 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), menu-flow 18s linear infinite;
   }
 
   :root[data-theme="dark"]:root .nav-links {
-    background-image: linear-gradient(120deg, #07305f, #281d73, #4c1669, #67194a, #41206e, #063e55, #044541, #07305f);
+    background-image: linear-gradient(90deg, #07305f, #281d73, #4c1669, #67194a, #41206e, #063e55, #044541, #07305f);
+  }
+
+  :root:root .nav-links.is-open {
+    display: grid !important;
+  }
+
+  :root:root :is(.nav-home-link, .more-wrap) {
+    grid-column: 1 / -1;
   }
 
   /* color stays white for the icon; only the letters are see-through. */
@@ -1881,44 +1900,41 @@
     -webkit-text-fill-color: #ffffff;
   }
 
-  :root:root .more-wrap .more-menu {
-    column-gap: 16px;
-  }
-
   .more-group + .more-group::before {
-    top: 4px;
-    bottom: 10px;
-    left: -8px;
-    width: 1px;
-  }
-
-  .more-group + .more-group:last-child::before {
-    top: 6px;
+    top: 0;
     right: 8px;
-    bottom: auto;
     left: 8px;
-    width: auto;
     height: 1px;
   }
 
   /* The sub menu lies on the same gradient as the list around it. */
   :root:root .more-wrap .more-menu {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
     border: 1px solid rgba(220, 235, 255, 0.2);
     background: rgba(5, 11, 44, 0.42);
     box-shadow: none;
     animation: none;
   }
 
-  :root:root .more-menu .more-group:last-child {
+  /* One group below the other, each in the same two columns */
+  :root:root .more-menu .more-group {
     display: grid;
-    grid-column: 1 / -1;
     grid-template-columns: 1fr 1fr;
     gap: 0 4px;
-    padding-top: 14px;
+    padding: 0 0 10px;
   }
 
-  :root:root .more-menu .more-group:last-child p {
+  :root:root .more-menu .more-group + .more-group {
+    padding-top: 10px;
+  }
+
+  :root:root .more-menu .more-group p {
     grid-column: 1 / -1;
+  }
+
+  :root:root .more-menu a {
+    padding-inline: 10px 4px;
   }
 }
 
