@@ -11,12 +11,12 @@ const BUSY = 6_000;
 
 /** The parts of a check, with the seconds each usually takes. The names are those of the GitHub workflow. */
 export const stages = [
-  { id: "ready", name: "Getting ready", step: "", seconds: 26 },
-  { id: "issues", name: "Special issues", step: "Reading IEEE special issues", seconds: 22 },
-  { id: "conferences", name: "Conferences", step: "Reading conference dates", seconds: 6 },
-  { id: "openings", name: "PhD and jobs", step: "Reading PhD, postdoc and job openings", seconds: 16 },
-  { id: "funding", name: "Funding", step: "Reading research funding", seconds: 4 },
-  { id: "save", name: "Saving", step: "Saving the list", seconds: 5 },
+  { id: "ready", name: "Getting ready", step: "", seconds: 28 },
+  { id: "issues", name: "Special issues", step: "Reading IEEE special issues", seconds: 24 },
+  { id: "conferences", name: "Conferences", step: "Reading conference dates", seconds: 2 },
+  { id: "openings", name: "PhD and jobs", step: "Reading PhD, postdoc and job openings", seconds: 9 },
+  { id: "funding", name: "Funding", step: "Reading research funding", seconds: 2 },
+  { id: "save", name: "Saving", step: "Saving the list", seconds: 3 },
 ] as const;
 
 type Step = { name: string; status: string; started_at?: string | null };

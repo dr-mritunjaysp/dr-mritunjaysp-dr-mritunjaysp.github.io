@@ -39,8 +39,8 @@ export function tidy(items, now) {
   return [...kept.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
 
-/** On GitHub, where Springer asks for a browser check, its entries stay as the last run elsewhere left them. */
-export const readable = (onGitHub, sources = readers) => (onGitHub ? sources.filter((source) => source.id !== "springer") : sources);
+/** Springer asks GitHub for a browser check, and Grants.gov is read only there. What a run skips stays as the other run left it. */
+export const readable = (onGitHub, sources = readers) => sources.filter((source) => source.id !== (onGitHub ? "springer" : "grants-gov"));
 
 export async function collect(earlier, now, sources = readers) {
   const items = [];

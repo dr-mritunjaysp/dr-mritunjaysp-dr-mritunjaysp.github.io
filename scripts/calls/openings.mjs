@@ -105,7 +105,8 @@ export function readIndiaBioscienceGrants(xml, now) {
   });
 }
 
-export const indiaBioscience = async (now) => [
-  ...readIndiaBioscience(await (await download("https://indiabioscience.org/jobs/feed")).text(), now),
-  ...readIndiaBioscienceGrants(await (await download("https://indiabioscience.org/grants/feed")).text(), now),
-];
+export async function indiaBioscience(now) {
+  const jobs = readIndiaBioscience(await (await download("https://indiabioscience.org/jobs/feed")).text(), now);
+  await pause(2000);
+  return [...jobs, ...readIndiaBioscienceGrants(await (await download("https://indiabioscience.org/grants/feed")).text(), now)];
+}

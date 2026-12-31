@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-31T15:24:16.071Z",
+ "updated": "2026-12-31T15:24:48.533Z",
  "checks": [
+  {
+   "at": "2026-12-31T15:24:53.144Z",
+   "read": [
+    "IndiaBioscience"
+   ],
+   "failed": [],
+   "added": 0
+  },
   {
    "at": "2026-12-31T15:24:16.497Z",
    "run": "52989912956",
@@ -102,8 +110,8 @@
    "id": "ibs",
    "name": "IndiaBioscience",
    "url": "https://indiabioscience.org/jobs",
-   "ok": false,
-   "checked": "2026-12-31T15:21:21.222Z",
+   "ok": true,
+   "checked": "2026-12-31T15:24:48.533Z",
    "count": 8
   },
   {
@@ -5715,8 +5723,6 @@
    ],
    "title": "Engineering (ENG): Electrical, Communications, and Computing Systems (ECCS)",
    "org": "U.S. National Science Foundation",
-   "date": "2076-10-05",
-   "ends": "2076-10-06T11:59:59.000Z",
    "note": "Check who may apply",
    "url": "https://www.grants.gov/search-results-detail/363613",
    "source": "grants-gov"
@@ -5785,8 +5791,6 @@
    ],
    "title": "Foundational Research in Robotics (FRR)",
    "org": "U.S. National Science Foundation",
-   "date": "2076-12-01",
-   "ends": "2076-12-02T11:59:59.000Z",
    "note": "Check who may apply",
    "url": "https://www.grants.gov/search-results-detail/364294",
    "source": "grants-gov"

@@ -10,7 +10,9 @@ export function readGrants(answer) {
   return (answer?.data?.oppHits ?? []).flatMap((hit) => {
     const title = words(hit.title);
     if (!computing.test(title) || !agencies.test(hit.agencyCode ?? hit.agency ?? "")) return [];
-    const date = iso(hit.closeDate);
+    // A date decades away stands for "no closing date".
+    const given = iso(hit.closeDate);
+    const date = given < `${new Date().getFullYear() + 5}` ? given : "";
     return [{
       id: `grants-gov-${hit.id}`,
       kind: "funding",

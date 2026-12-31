@@ -109,8 +109,8 @@ test("a Springer browser check is recognised, not read as an empty list", () => 
 });
 
 test("GitHub leaves Springer to the other run", () => {
-  const sources = [{ id: "springer" }, { id: "ccf" }];
-  assert.deepEqual(readable(true, sources), [{ id: "ccf" }]);
+  const sources = [{ id: "springer" }, { id: "ccf" }, { id: "grants-gov" }];
+  assert.deepEqual(readable(true, sources), [{ id: "ccf" }, { id: "grants-gov" }]);
   assert.equal(readable(false, sources).length, 2);
 });
 
