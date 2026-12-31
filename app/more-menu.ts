@@ -4,6 +4,7 @@ import {
   Atom,
   Award,
   Blocks,
+  Bookmark,
   BookOpen,
   BriefcaseBusiness,
   CalendarDays,
@@ -38,6 +39,7 @@ export const moreMenuGroups: { title: string; logo?: boolean; items: Item[] }[] 
       { label: "Conferences", href: "/research-calls#conferences", key: "calls-conferences", icon: CalendarDays },
       { label: "PhD, Postdoc and Jobs", href: "/research-calls#openings", key: "calls-openings", icon: BriefcaseBusiness },
       { label: "Funding", href: "/research-calls#funding", key: "calls-funding", icon: HandCoins },
+      { label: "Saved", href: "/research-calls#saved", key: "calls-saved", icon: Bookmark },
     ],
   },
   {

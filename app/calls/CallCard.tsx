@@ -1,6 +1,6 @@
 "use client";
 
-import { Star } from "lucide-react";
+import { Bookmark } from "lucide-react";
 import { icons } from "./icons";
 import { indiaTime, leafDay, stateOf, type Call } from "./model";
 import { toggleSaved, useSaved } from "./saved";
@@ -12,12 +12,12 @@ export function SaveButton({ call, copy }: { call: Call; copy?: boolean }) {
       type="button"
       className="rc-save"
       aria-pressed={kept}
-      aria-label={`Keep in my list: ${call.title}`}
-      title={kept ? "Remove from my list" : "Keep in my list"}
+      aria-label={`${kept ? "Saved" : "Save"}: ${call.title}`}
+      title={kept ? "Remove from Saved" : "Keep in Saved"}
       tabIndex={copy ? -1 : undefined}
       onClick={() => toggleSaved(call.id)}
     >
-      <Star size={20} aria-hidden="true" />
+      <Bookmark size={17} aria-hidden="true" />{kept ? "Saved" : "Save"}
     </button>
   );
 }

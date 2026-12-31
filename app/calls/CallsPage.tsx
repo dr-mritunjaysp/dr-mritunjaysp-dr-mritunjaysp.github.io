@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, CalendarPlus, Compass, Layers, Pause, Play, Search, Star, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark, CalendarPlus, Compass, Layers, Pause, Play, Search, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SeaBanner } from "../Sea";
 import { sitePublicPath } from "../site-public-path";
@@ -110,7 +110,7 @@ function List({ calls, now, name, back, checked, saved }: { calls: Call[]; now: 
         </section>
       ))}
       {calls.length === 0 && (
-        <p className="rc-empty">{saved ? "Press the star on any call to keep it here. Your list stays in this browser." : "Nothing matches. Try fewer words or fewer choices."}</p>
+        <p className="rc-empty">{saved ? "Nothing saved yet. Press Save on any call and it appears here. Your saved calls stay in this browser." : "Nothing matches. Try fewer words or fewer choices."}</p>
       )}
       {calls.length > most && (
         <button className="rc-more" type="button" onClick={() => setMost(most + PAGE)}>Show {Math.min(PAGE, calls.length - most)} more</button>
@@ -211,7 +211,7 @@ export function CallsPage() {
   const tabs = [
     { id: "discover", name: "Discover", icon: Compass as Mark, on: !section && !mine, count: looking ? found.length : undefined },
     ...sections.map((item) => ({ id: item.kind as string, name: item.name, icon: icons[item.kind], on: item === section, count: ready && found.filter((call) => call.kind === item.kind && (looking || isOpen(call))).length })),
-    { id: "saved", name: "My list", icon: Star as Mark, on: mine, count: saved.length || undefined },
+    { id: "saved", name: "Saved", icon: Bookmark as Mark, on: mine, count: saved.length || undefined },
   ];
   const mover = (
     <button type="button" className="rc-mover" onClick={() => setStill(!still)}>
@@ -270,7 +270,7 @@ export function CallsPage() {
               key={`${place.join("/")} ${words} ${chosen.join()}`}
               calls={results}
               now={now}
-              name={mine ? "My list" : row ? `${section!.name}: ${row.name}` : section ? `Search in ${section.name}` : "Search results"}
+              name={mine ? "Saved" : row ? `${section!.name}: ${row.name}` : section ? `Search in ${section.name}` : "Search results"}
               back={row && `#${section!.kind}`}
               checked={checked}
               saved={mine && !looking}
