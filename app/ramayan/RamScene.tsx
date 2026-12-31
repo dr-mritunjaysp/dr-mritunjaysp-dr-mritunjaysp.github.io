@@ -4,7 +4,7 @@ import { RamBlessing } from "./RamBlessing";
 import { sitePublicPath } from "../site-public-path";
 
 const figures = [
-  { name: "ram", src: "/media/ram-ashirwad.webp", alt: "Lord Ram seated on a lotus, his bow in his right hand, blessing Hanuman Ji with light from his left hand" },
+  { name: "ram", src: "/media/ram-abhaya.webp", alt: "Lord Ram seated on a lotus, his bow in his right hand, his left hand raised upright to bless Hanuman Ji" },
   { name: "hanuman", src: "/media/hanuman-gada.webp", alt: "Hanuman Ji seated on a lotus with his mace behind him, turned towards Lord Ram with folded hands and saying his name" },
 ] as const;
 
@@ -25,7 +25,7 @@ export function RamScene() {
                 <img className="ram-mouth" src={sitePublicPath("/media/hanuman-side-mouth-1.webp")} alt="" />
                 <img className="ram-mouth is-open" src={sitePublicPath("/media/hanuman-side-mouth-2.webp")} alt="" />
                 <span className="ram-spot is-mouth" lang="hi" />
-                <span className="ram-spot is-head" />
+                <span className="ram-spot is-chest" />
               </>
             )}
             {name === "ram" && (
