@@ -51,30 +51,35 @@ export function readJournal(html) {
   return { org: name, ...(factor && { impactFactor: Number(factor), impactYear: Number(year) }) };
 }
 
-export async function springer() {
+/** Reads every journal; one that fails is tried again alone and slowly, then keeps the calls known before. */
+export async function springer(_now, known = []) {
   const calls = [];
-  const left = [...journals];
-  let failed = 0;
-  const lane = async () => {
+  const lane = async (left, failed, rest) => {
     for (let journal = left.shift(); journal; journal = left.shift()) {
       try {
         const found = readCollections(await page(`/journal/${journal}/collections?filter=Open`));
-        await pause(1000);
+        await pause(rest);
         if (!found.length) continue;
         const about = readJournal(await page(`/journal/${journal}`));
-        calls.push(...found.map((call) => ({ ...call, ...about })));
-        await pause(1000);
+        calls.push(...found.map((call) => ({ ...call, ...about, journal })));
+        await pause(rest);
       } catch (error) {
         if (error instanceof Challenge) {
           left.length = 0;
           throw error;
         }
-        failed += 1;
-        console.warn(`Springer journal ${journal}: ${error.message.split("\n")[0]}`);
+        failed.push(journal);
+        console.warn(`Springer journal ${journal}: ${(error.stderr || error.message).trim().split("\n").at(-1)}`);
+        await pause(5 * rest);
       }
     }
   };
-  await Promise.all([lane(), lane(), lane()]);
-  if (failed > journals.length / 4) throw new Error(`${failed} of ${journals.length} Springer journals could not be read`);
-  return calls;
+  const all = [...journals];
+  const again = [];
+  await Promise.all([lane(all, again, 2000), lane(all, again, 2000)]);
+  if (again.length) await pause(10_000);
+  const lost = [];
+  await lane(again, lost, 2000);
+  if (lost.length > journals.length / 4) throw new Error(`${lost.length} of ${journals.length} Springer journals could not be read`);
+  return [...calls, ...known.filter((call) => lost.includes(call.journal))];
 }

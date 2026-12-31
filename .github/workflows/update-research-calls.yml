@@ -2,8 +2,9 @@ name: Update research calls
 
 on:
   schedule:
-    # Every day at 06:07 in India.
+    # Every day at 06:07 and 23:07 in India.
     - cron: "37 0 * * *"
+    - cron: "37 17 * * *"
   workflow_dispatch:
 
 permissions:

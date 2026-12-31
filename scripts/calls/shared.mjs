@@ -1,6 +1,6 @@
 export const DAY = 86_400_000;
 
-export const AGENT = "Mozilla/5.0 (compatible; ResearchCallsReader/1.0; reads once a day)";
+export const AGENT = "Mozilla/5.0 (compatible; ResearchCallsReader/1.0; reads twice a day)";
 
 export async function download(url) {
   const answer = await fetch(url, { headers: { "user-agent": AGENT }, signal: AbortSignal.timeout(60_000) });

@@ -7,7 +7,7 @@ import { sitePublicPath } from "../site-public-path";
 import { forRow, sections, sortCalls, stateOf, type Call, type Calls } from "./model";
 
 const FILE = "/data/research-calls.json";
-/** The daily job saves here first, so the page is fresh without rebuilding the website. */
+/** The twice-daily job saves here first, so the page is fresh without rebuilding the website. */
 const FRESH = `https://raw.githubusercontent.com/dr-mritunjaysp/dr-mritunjaysp-dr-mritunjaysp.github.io/main/public${FILE}`;
 const PAGE = 30;
 
@@ -192,7 +192,7 @@ export function CallsPage() {
 
   return (
     <section className="page-section rc-page">
-      <SeaHeading eyebrow="Updated every day" title="Research calls">
+      <SeaHeading eyebrow="Updated twice a day" title="Research calls">
         Journal special issues, conferences, and PhD, postdoc and faculty openings in computing. Every card links to the call itself.
       </SeaHeading>
       <div className="rc-bar" ref={top}>

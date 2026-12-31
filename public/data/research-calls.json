@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-31T14:31:00.824Z",
+ "updated": "2026-12-31T14:50:14.215Z",
  "sources": [
   {
    "id": "ieee-cs",
    "name": "IEEE Computer Society calls for papers",
    "url": "https://www.computer.org/publications/author-resources/calls-for-papers",
    "ok": true,
-   "checked": "2026-12-31T14:31:00.824Z",
+   "checked": "2026-12-31T14:50:14.215Z",
    "count": 41
   },
   {
@@ -14,15 +14,15 @@
    "name": "IEEE Communications Society calls for papers",
    "url": "https://www.comsoc.org/publications/journals",
    "ok": true,
-   "checked": "2026-12-31T14:31:00.824Z",
+   "checked": "2026-12-31T14:50:14.215Z",
    "count": 29
   },
   {
    "id": "springer",
    "name": "Springer computing journals",
    "url": "https://link.springer.com/",
-   "ok": false,
-   "checked": "2026-12-31T14:21:45.843Z",
+   "ok": true,
+   "checked": "2026-12-31T14:50:14.215Z",
    "count": 248
   },
   {
@@ -30,7 +30,7 @@
    "name": "CCF Deadlines, with CORE ranks",
    "url": "https://github.com/ccfddl/ccf-deadlines",
    "ok": true,
-   "checked": "2026-12-31T14:31:00.824Z",
+   "checked": "2026-12-31T14:50:14.215Z",
    "count": 195
   },
   {
@@ -38,7 +38,7 @@
    "name": "AcademicJobsOnline, computer science",
    "url": "https://academicjobsonline.org/ajo/cs",
    "ok": true,
-   "checked": "2026-12-31T14:31:00.824Z",
+   "checked": "2026-12-31T14:50:14.215Z",
    "count": 84
   },
   {
@@ -46,7 +46,7 @@
    "name": "Nature Careers, computing",
    "url": "https://www.nature.com/naturecareers/jobs/computing/",
    "ok": true,
-   "checked": "2026-12-31T14:31:00.824Z",
+   "checked": "2026-12-31T14:50:14.215Z",
    "count": 46
   },
   {
@@ -54,16 +54,24 @@
    "name": "IndiaBioscience jobs",
    "url": "https://indiabioscience.org/jobs",
    "ok": true,
-   "checked": "2026-12-31T14:31:00.824Z",
+   "checked": "2026-12-31T14:50:14.215Z",
    "count": 7
   },
   {
-   "id": "hand",
-   "name": "Elsevier special issues, Indian conferences and Indian openings, from their official pages",
+   "id": "elsevier",
+   "name": "Elsevier special issues, checked by hand",
    "url": "https://www.sciencedirect.com/browse/calls-for-papers?subject=computer-science",
    "ok": true,
    "checked": "2026-12-31T00:00:00.000Z",
-   "count": 66
+   "count": 39
+  },
+  {
+   "id": "hand",
+   "name": "Indian conferences and openings, from their official pages",
+   "url": "https://dr-mritunjaysp.com/research-calls/#conferences/india",
+   "ok": true,
+   "checked": "2026-12-31T00:00:00.000Z",
+   "count": 27
   }
  ],
  "items": [
@@ -4485,7 +4493,7 @@
    "date": "2027-03-15",
    "url": "https://www.sciencedirect.com/special-issue/331512",
    "ends": "2027-03-16T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-331752",
@@ -4501,7 +4509,7 @@
    "date": "2027-01-31",
    "url": "https://www.sciencedirect.com/special-issue/331752",
    "ends": "2027-02-01T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-331774",
@@ -4517,7 +4525,7 @@
    "date": "2027-01-15",
    "url": "https://www.sciencedirect.com/special-issue/331774",
    "ends": "2027-01-16T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-332020",
@@ -4533,7 +4541,7 @@
    "date": "2027-03-31",
    "url": "https://www.sciencedirect.com/special-issue/332020",
    "ends": "2027-04-01T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-332318",
@@ -4549,7 +4557,7 @@
    "date": "2027-01-31",
    "url": "https://www.sciencedirect.com/special-issue/332318",
    "ends": "2027-02-01T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-332578",
@@ -4565,7 +4573,7 @@
    "date": "2027-03-31",
    "url": "https://www.sciencedirect.com/special-issue/332578",
    "ends": "2027-04-01T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-333393",
@@ -4581,7 +4589,7 @@
    "date": "2027-08-31",
    "url": "https://www.sciencedirect.com/special-issue/333393",
    "ends": "2027-09-01T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-334009",
@@ -4597,7 +4605,7 @@
    "date": "2027-03-31",
    "url": "https://www.sciencedirect.com/special-issue/334009",
    "ends": "2027-04-01T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-334598",
@@ -4613,7 +4621,7 @@
    "date": "2027-01-29",
    "url": "https://www.sciencedirect.com/special-issue/334598",
    "ends": "2027-01-30T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-334600",
@@ -4629,7 +4637,7 @@
    "date": "2027-02-01",
    "url": "https://www.sciencedirect.com/special-issue/334600",
    "ends": "2027-02-02T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-334709",
@@ -4645,7 +4653,7 @@
    "date": "2027-02-15",
    "url": "https://www.sciencedirect.com/special-issue/334709",
    "ends": "2027-02-16T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-334718",
@@ -4661,7 +4669,7 @@
    "date": "2027-02-28",
    "url": "https://www.sciencedirect.com/special-issue/334718",
    "ends": "2027-03-01T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-334923",
@@ -4677,7 +4685,7 @@
    "date": "2027-01-31",
    "url": "https://www.sciencedirect.com/special-issue/334923",
    "ends": "2027-02-01T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-334993",
@@ -4693,7 +4701,7 @@
    "date": "2027-04-30",
    "url": "https://www.sciencedirect.com/special-issue/334993",
    "ends": "2027-05-01T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-335527",
@@ -4709,7 +4717,7 @@
    "date": "2027-03-30",
    "url": "https://www.sciencedirect.com/special-issue/335527",
    "ends": "2027-03-31T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-335680",
@@ -4725,7 +4733,7 @@
    "date": "2027-01-25",
    "url": "https://www.sciencedirect.com/special-issue/335680",
    "ends": "2027-01-26T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-335693",
@@ -4741,7 +4749,7 @@
    "date": "2026-12-01",
    "url": "https://www.sciencedirect.com/special-issue/335693",
    "ends": "2026-12-02T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-335890",
@@ -4757,7 +4765,7 @@
    "date": "2027-01-31",
    "url": "https://www.sciencedirect.com/special-issue/335890",
    "ends": "2027-02-01T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-336385",
@@ -4773,7 +4781,7 @@
    "date": "2027-01-31",
    "url": "https://www.sciencedirect.com/special-issue/336385",
    "ends": "2027-02-01T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-336704",
@@ -4789,7 +4797,7 @@
    "date": "2027-03-31",
    "url": "https://www.sciencedirect.com/special-issue/336704",
    "ends": "2027-04-01T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-336879",
@@ -4805,7 +4813,7 @@
    "date": "2027-01-17",
    "url": "https://www.sciencedirect.com/special-issue/336879",
    "ends": "2027-01-18T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-337409",
@@ -4821,7 +4829,7 @@
    "date": "2026-12-31",
    "url": "https://www.sciencedirect.com/special-issue/337409",
    "ends": "2027-01-01T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-337439",
@@ -4837,7 +4845,7 @@
    "date": "2027-02-28",
    "url": "https://www.sciencedirect.com/special-issue/337439",
    "ends": "2027-03-01T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-337512",
@@ -4853,7 +4861,7 @@
    "date": "2027-06-15",
    "url": "https://www.sciencedirect.com/special-issue/337512",
    "ends": "2027-06-16T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-337966",
@@ -4869,7 +4877,7 @@
    "date": "2027-01-31",
    "url": "https://www.sciencedirect.com/special-issue/337966",
    "ends": "2027-02-01T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-338150",
@@ -4885,7 +4893,7 @@
    "date": "2026-11-15",
    "url": "https://www.sciencedirect.com/special-issue/338150",
    "ends": "2026-11-16T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-338538",
@@ -4901,7 +4909,7 @@
    "date": "2027-05-01",
    "url": "https://www.sciencedirect.com/special-issue/338538",
    "ends": "2027-05-02T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-338546",
@@ -4917,7 +4925,7 @@
    "date": "2027-02-15",
    "url": "https://www.sciencedirect.com/special-issue/338546",
    "ends": "2027-02-16T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-338859",
@@ -4933,7 +4941,7 @@
    "date": "2027-06-30",
    "url": "https://www.sciencedirect.com/special-issue/338859",
    "ends": "2027-07-01T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-339083",
@@ -4949,7 +4957,7 @@
    "date": "2027-05-17",
    "url": "https://www.sciencedirect.com/special-issue/339083",
    "ends": "2027-05-18T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-339462",
@@ -4965,7 +4973,7 @@
    "date": "2027-06-30",
    "url": "https://www.sciencedirect.com/special-issue/339462",
    "ends": "2027-07-01T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-339650",
@@ -4981,7 +4989,7 @@
    "date": "2027-02-01",
    "url": "https://www.sciencedirect.com/special-issue/339650",
    "ends": "2027-02-02T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-339867",
@@ -4997,7 +5005,7 @@
    "date": "2027-05-01",
    "url": "https://www.sciencedirect.com/special-issue/339867",
    "ends": "2027-05-02T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-340218",
@@ -5013,7 +5021,7 @@
    "date": "2027-02-26",
    "url": "https://www.sciencedirect.com/special-issue/340218",
    "ends": "2027-02-27T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-340219",
@@ -5029,7 +5037,7 @@
    "date": "2027-02-15",
    "url": "https://www.sciencedirect.com/special-issue/340219",
    "ends": "2027-02-16T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-340305",
@@ -5045,7 +5053,7 @@
    "date": "2027-06-30",
    "url": "https://www.sciencedirect.com/special-issue/340305",
    "ends": "2027-07-01T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-340353",
@@ -5061,7 +5069,7 @@
    "date": "2027-03-15",
    "url": "https://www.sciencedirect.com/special-issue/340353",
    "ends": "2027-03-16T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-340365",
@@ -5077,7 +5085,7 @@
    "date": "2027-03-15",
    "url": "https://www.sciencedirect.com/special-issue/340365",
    "ends": "2027-03-16T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "elsevier-340374",
@@ -5093,7 +5101,7 @@
    "date": "2027-06-30",
    "url": "https://www.sciencedirect.com/special-issue/340374",
    "ends": "2027-07-01T11:59:59.000Z",
-   "source": "hand"
+   "source": "elsevier"
   },
   {
    "id": "ibs-ashoka-university-jobs-post-doctoral-programme",
@@ -6867,6 +6875,7 @@
    "ends": "2027-03-30T11:59:59.000Z",
    "url": "https://link.springer.com/collections/aaccfghhdg",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -6881,6 +6890,7 @@
    "ends": "2027-01-13T11:59:59.000Z",
    "url": "https://link.springer.com/collections/aaeagbfeag",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -6895,6 +6905,7 @@
    "ends": "2027-04-14T11:59:59.000Z",
    "url": "https://link.springer.com/collections/abcdgicaee",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -6909,6 +6920,7 @@
    "ends": "2027-08-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/accgjafcja",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -6925,6 +6937,7 @@
    "org": "The Journal of Supercomputing",
    "impactFactor": 3.5,
    "impactYear": 2025,
+   "journal": 11227,
    "source": "springer"
   },
   {
@@ -6941,6 +6954,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -6955,6 +6969,7 @@
    "ends": "2027-03-26T11:59:59.000Z",
    "url": "https://link.springer.com/collections/acgbefbdac",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -6969,6 +6984,7 @@
    "ends": "2027-01-27T11:59:59.000Z",
    "url": "https://link.springer.com/collections/acibdehcjh",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -6983,6 +6999,7 @@
    "ends": "2027-08-06T11:59:59.000Z",
    "url": "https://link.springer.com/collections/addejeaegj",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -6997,6 +7014,7 @@
    "ends": "2027-07-31T11:59:59.000Z",
    "url": "https://link.springer.com/collections/aehjgcihci",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -7011,6 +7029,7 @@
    "ends": "2027-07-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/aeiifhibaf",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -7025,6 +7044,7 @@
    "ends": "2027-06-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/afagafjaic",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -7039,6 +7059,7 @@
    "ends": "2027-02-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/afcecgahfc",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -7053,6 +7074,7 @@
    "ends": "2027-08-06T11:59:59.000Z",
    "url": "https://link.springer.com/collections/afidhfbaeg",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -7067,6 +7089,7 @@
    "ends": "2027-04-06T11:59:59.000Z",
    "url": "https://link.springer.com/collections/agbaadifch",
    "org": "Neural Computing and Applications",
+   "journal": 521,
    "source": "springer"
   },
   {
@@ -7081,6 +7104,7 @@
    "ends": "2027-04-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/agfdfhgecc",
    "org": "Neural Computing and Applications",
+   "journal": 521,
    "source": "springer"
   },
   {
@@ -7095,6 +7119,7 @@
    "ends": "2027-04-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/agigeiiahi",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -7109,6 +7134,7 @@
    "ends": "2027-01-16T11:59:59.000Z",
    "url": "https://link.springer.com/collections/agjbceeafe",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -7123,6 +7149,7 @@
    "ends": "2027-07-27T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ahadhdehii",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -7137,6 +7164,7 @@
    "ends": "2027-09-18T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ahdbeheajd",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -7153,6 +7181,7 @@
    "org": "Complex & Intelligent Systems",
    "impactFactor": 4.5,
    "impactYear": 2025,
+   "journal": 40747,
    "source": "springer"
   },
   {
@@ -7169,6 +7198,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -7185,6 +7215,7 @@
    "org": "Information Systems Frontiers",
    "impactFactor": 6.2,
    "impactYear": 2025,
+   "journal": 10796,
    "source": "springer"
   },
   {
@@ -7199,6 +7230,7 @@
    "ends": "2027-02-27T11:59:59.000Z",
    "url": "https://link.springer.com/collections/baejedahji",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -7215,6 +7247,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -7231,6 +7264,7 @@
    "org": "World Wide Web",
    "impactFactor": 4.5,
    "impactYear": 2025,
+   "journal": 11280,
    "source": "springer"
   },
   {
@@ -7245,6 +7279,7 @@
    "ends": "2027-03-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/bbhjigjgfb",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -7259,6 +7294,7 @@
    "ends": "2027-04-29T11:59:59.000Z",
    "url": "https://link.springer.com/collections/bcabcfhjgg",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -7273,6 +7309,7 @@
    "ends": "2027-07-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/bccigjdgib",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -7289,6 +7326,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -7305,6 +7343,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -7319,6 +7358,7 @@
    "ends": "2027-06-24T11:59:59.000Z",
    "url": "https://link.springer.com/collections/bdbcijcjhd",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -7335,6 +7375,7 @@
    "org": "Empirical Software Engineering",
    "impactFactor": 3.4,
    "impactYear": 2025,
+   "journal": 10664,
    "source": "springer"
   },
   {
@@ -7349,6 +7390,7 @@
    "ends": "2027-01-22T11:59:59.000Z",
    "url": "https://link.springer.com/collections/bdeaifagfh",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -7363,6 +7405,7 @@
    "ends": "2027-06-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/bdjadccbhi",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -7377,6 +7420,7 @@
    "ends": "2027-06-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/beaccgdcje",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -7391,6 +7435,7 @@
    "ends": "2027-06-10T11:59:59.000Z",
    "url": "https://link.springer.com/collections/beiabijchb",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -7405,6 +7450,7 @@
    "ends": "2027-03-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/beiadebfda",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -7419,6 +7465,7 @@
    "ends": "2027-03-03T11:59:59.000Z",
    "url": "https://link.springer.com/collections/bfafhhcffd",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -7433,6 +7480,7 @@
    "ends": "2027-01-22T11:59:59.000Z",
    "url": "https://link.springer.com/collections/bfgdbiecjh",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -7449,6 +7497,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -7463,6 +7512,7 @@
    "ends": "2027-04-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/bggfiigjfe",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -7477,6 +7527,7 @@
    "ends": "2027-05-19T11:59:59.000Z",
    "url": "https://link.springer.com/collections/bgigdhfefa",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -7491,6 +7542,7 @@
    "ends": "2027-04-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/bgjhdbihfb",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -7507,6 +7559,7 @@
    "org": "Journal of Cloud Computing",
    "impactFactor": 5.5,
    "impactYear": 2025,
+   "journal": 13677,
    "source": "springer"
   },
   {
@@ -7521,6 +7574,7 @@
    "ends": "2027-01-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/bhjcdfhaeh",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -7535,6 +7589,7 @@
    "ends": "2027-06-29T11:59:59.000Z",
    "url": "https://link.springer.com/collections/bibefcjfii",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -7549,6 +7604,7 @@
    "ends": "2027-04-15T11:59:59.000Z",
    "url": "https://link.springer.com/collections/bjahdagjga",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -7563,6 +7619,7 @@
    "ends": "2027-12-31T11:59:59.000Z",
    "url": "https://link.springer.com/collections/bjaijhbdjf",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -7579,6 +7636,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -7595,6 +7653,7 @@
    "org": "Annals of Telecommunications",
    "impactFactor": 2.2,
    "impactYear": 2025,
+   "journal": 12243,
    "source": "springer"
   },
   {
@@ -7611,6 +7670,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -7625,6 +7685,7 @@
    "ends": "2027-06-30T11:59:59.000Z",
    "url": "https://link.springer.com/collections/bjibccbhif",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -7639,6 +7700,7 @@
    "ends": "2027-03-11T11:59:59.000Z",
    "url": "https://link.springer.com/collections/bjifjbadje",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -7653,6 +7715,7 @@
    "ends": "2027-02-27T11:59:59.000Z",
    "url": "https://link.springer.com/collections/caehdgddfh",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -7667,6 +7730,7 @@
    "ends": "2027-07-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/cafabhjaci",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -7681,6 +7745,7 @@
    "ends": "2027-03-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/cagjcadedc",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -7695,6 +7760,7 @@
    "ends": "2027-06-10T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ccaigaajbh",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -7711,6 +7777,7 @@
    "org": "Quantum Information Processing",
    "impactFactor": 2.2,
    "impactYear": 2025,
+   "journal": 11128,
    "source": "springer"
   },
   {
@@ -7725,6 +7792,7 @@
    "ends": "2027-01-16T11:59:59.000Z",
    "url": "https://link.springer.com/collections/cccibfiedg",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -7739,6 +7807,7 @@
    "ends": "2027-08-31T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ccgaagggae",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -7755,6 +7824,7 @@
    "org": "Peer-to-Peer Networking and Applications",
    "impactFactor": 3.2,
    "impactYear": 2025,
+   "journal": 12083,
    "source": "springer"
   },
   {
@@ -7771,6 +7841,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -7785,6 +7856,7 @@
    "ends": "2027-01-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/cejjdgecii",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -7801,6 +7873,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -7815,6 +7888,7 @@
    "ends": "2027-02-28T11:59:59.000Z",
    "url": "https://link.springer.com/collections/cfechegeid",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -7829,6 +7903,7 @@
    "ends": "2027-04-02T11:59:59.000Z",
    "url": "https://link.springer.com/collections/cffdcbhjeg",
    "org": "Journal of Ambient Intelligence and Humanized Computing",
+   "journal": 12652,
    "source": "springer"
   },
   {
@@ -7843,6 +7918,7 @@
    "ends": "2027-01-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/cgfaaiidbi",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -7857,6 +7933,7 @@
    "ends": "2027-09-22T11:59:59.000Z",
    "url": "https://link.springer.com/collections/chcgcaaicg",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -7873,6 +7950,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -7889,6 +7967,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -7903,6 +7982,7 @@
    "ends": "2027-02-23T11:59:59.000Z",
    "url": "https://link.springer.com/collections/cjifdhdjjd",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -7917,6 +7997,7 @@
    "ends": "2027-03-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/cjigifhbei",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -7931,6 +8012,7 @@
    "ends": "2027-04-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/daaggbdhjh",
    "org": "AI and Ethics",
+   "journal": 43681,
    "source": "springer"
   },
   {
@@ -7947,6 +8029,7 @@
    "org": "International Journal of Computer Vision",
    "impactFactor": 10.3,
    "impactYear": 2025,
+   "journal": 11263,
    "source": "springer"
   },
   {
@@ -7961,6 +8044,7 @@
    "ends": "2027-04-14T11:59:59.000Z",
    "url": "https://link.springer.com/collections/dbcbbicgja",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -7977,6 +8061,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -7993,6 +8078,7 @@
    "org": "Complex & Intelligent Systems",
    "impactFactor": 4.5,
    "impactYear": 2025,
+   "journal": 40747,
    "source": "springer"
   },
   {
@@ -8009,6 +8095,7 @@
    "org": "Peer-to-Peer Networking and Applications",
    "impactFactor": 3.2,
    "impactYear": 2025,
+   "journal": 12083,
    "source": "springer"
   },
   {
@@ -8025,6 +8112,7 @@
    "org": "Quantum Information Processing",
    "impactFactor": 2.2,
    "impactYear": 2025,
+   "journal": 11128,
    "source": "springer"
   },
   {
@@ -8041,6 +8129,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -8057,6 +8146,7 @@
    "org": "Journal of Cloud Computing",
    "impactFactor": 5.5,
    "impactYear": 2025,
+   "journal": 13677,
    "source": "springer"
   },
   {
@@ -8071,6 +8161,7 @@
    "ends": "2027-08-31T11:59:59.000Z",
    "url": "https://link.springer.com/collections/diehgdhhgg",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -8085,6 +8176,7 @@
    "ends": "2027-12-31T11:59:59.000Z",
    "url": "https://link.springer.com/collections/dieibgaege",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -8099,6 +8191,7 @@
    "ends": "2027-04-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/difbiafibh",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -8113,6 +8206,7 @@
    "ends": "2027-07-31T11:59:59.000Z",
    "url": "https://link.springer.com/collections/djaijffbec",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -8127,6 +8221,7 @@
    "ends": "2027-08-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/eaccidfbff",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -8143,6 +8238,7 @@
    "org": "Evolving Systems",
    "impactFactor": 3.7,
    "impactYear": 2025,
+   "journal": 12530,
    "source": "springer"
   },
   {
@@ -8159,6 +8255,7 @@
    "org": "Complex & Intelligent Systems",
    "impactFactor": 4.5,
    "impactYear": 2025,
+   "journal": 40747,
    "source": "springer"
   },
   {
@@ -8173,6 +8270,7 @@
    "ends": "2027-01-16T11:59:59.000Z",
    "url": "https://link.springer.com/collections/eadfidbefj",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -8189,6 +8287,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -8205,6 +8304,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -8219,6 +8319,7 @@
    "ends": "2027-06-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ebhfhaccde",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -8235,6 +8336,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -8249,6 +8351,7 @@
    "ends": "2027-12-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ecejjifgji",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -8265,6 +8368,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -8279,6 +8383,7 @@
    "ends": "2027-02-26T11:59:59.000Z",
    "url": "https://link.springer.com/collections/edacjchjje",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -8293,6 +8398,7 @@
    "ends": "2027-01-16T11:59:59.000Z",
    "url": "https://link.springer.com/collections/edafdhdhgg",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -8309,6 +8415,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -8325,6 +8432,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -8339,6 +8447,7 @@
    "ends": "2027-08-17T11:59:59.000Z",
    "url": "https://link.springer.com/collections/eefdiaadfd",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -8355,6 +8464,7 @@
    "org": "Cluster Computing",
    "impactFactor": 5.5,
    "impactYear": 2025,
+   "journal": 10586,
    "source": "springer"
   },
   {
@@ -8371,6 +8481,7 @@
    "org": "The Journal of Supercomputing",
    "impactFactor": 3.5,
    "impactYear": 2025,
+   "journal": 11227,
    "source": "springer"
   },
   {
@@ -8387,6 +8498,7 @@
    "org": "Information Systems Frontiers",
    "impactFactor": 6.2,
    "impactYear": 2025,
+   "journal": 10796,
    "source": "springer"
   },
   {
@@ -8401,6 +8513,7 @@
    "ends": "2027-01-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/egdchgeddc",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -8417,6 +8530,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -8433,6 +8547,7 @@
    "org": "Journal of Big Data",
    "impactFactor": 10.8,
    "impactYear": 2025,
+   "journal": 40537,
    "source": "springer"
   },
   {
@@ -8447,6 +8562,7 @@
    "ends": "2027-07-16T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ehagbffchf",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -8463,6 +8579,7 @@
    "org": "Machine Learning",
    "impactFactor": 4.9,
    "impactYear": 2025,
+   "journal": 10994,
    "source": "springer"
   },
   {
@@ -8479,6 +8596,7 @@
    "org": "Peer-to-Peer Networking and Applications",
    "impactFactor": 3.2,
    "impactYear": 2025,
+   "journal": 12083,
    "source": "springer"
   },
   {
@@ -8495,6 +8613,7 @@
    "org": "Journal of Intelligent Information Systems",
    "impactFactor": 3.5,
    "impactYear": 2025,
+   "journal": 10844,
    "source": "springer"
   },
   {
@@ -8509,6 +8628,7 @@
    "ends": "2027-04-21T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ejddfcihba",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -8525,6 +8645,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -8541,6 +8662,7 @@
    "org": "Journal of Intelligent Information Systems",
    "impactFactor": 3.5,
    "impactYear": 2025,
+   "journal": 10844,
    "source": "springer"
   },
   {
@@ -8555,6 +8677,7 @@
    "ends": "2027-01-16T11:59:59.000Z",
    "url": "https://link.springer.com/collections/fbgeajebgc",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -8569,6 +8692,7 @@
    "ends": "2027-03-11T11:59:59.000Z",
    "url": "https://link.springer.com/collections/fbhidbddih",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -8583,6 +8707,7 @@
    "ends": "2027-06-05T11:59:59.000Z",
    "url": "https://link.springer.com/collections/fbjcidibga",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -8597,6 +8722,7 @@
    "ends": "2027-03-10T11:59:59.000Z",
    "url": "https://link.springer.com/collections/fbjhihibej",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -8611,6 +8737,7 @@
    "ends": "2027-05-28T11:59:59.000Z",
    "url": "https://link.springer.com/collections/fcfdbaajei",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -8625,6 +8752,7 @@
    "ends": "2027-04-03T11:59:59.000Z",
    "url": "https://link.springer.com/collections/fcjfcechii",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -8639,6 +8767,7 @@
    "ends": "2027-06-16T11:59:59.000Z",
    "url": "https://link.springer.com/collections/fdcjaidaif",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -8653,6 +8782,7 @@
    "ends": "2027-08-19T11:59:59.000Z",
    "url": "https://link.springer.com/collections/fdidcicfhh",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -8669,6 +8799,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -8685,6 +8816,7 @@
    "org": "Quantum Machine Intelligence",
    "impactFactor": 4.6,
    "impactYear": 2025,
+   "journal": 42484,
    "source": "springer"
   },
   {
@@ -8699,6 +8831,7 @@
    "ends": "2027-04-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/feibefdihh",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -8713,6 +8846,7 @@
    "ends": "2027-01-31T11:59:59.000Z",
    "url": "https://link.springer.com/collections/fejggfbaji",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -8727,6 +8861,7 @@
    "ends": "2027-03-16T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ffdebbebgh",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -8741,6 +8876,7 @@
    "ends": "2027-01-16T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ffdijaifcg",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -8757,6 +8893,7 @@
    "org": "Information Systems Frontiers",
    "impactFactor": 6.2,
    "impactYear": 2025,
+   "journal": 10796,
    "source": "springer"
   },
   {
@@ -8771,6 +8908,7 @@
    "ends": "2027-02-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ffidgagadh",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -8787,6 +8925,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -8801,6 +8940,7 @@
    "ends": "2027-01-16T11:59:59.000Z",
    "url": "https://link.springer.com/collections/fhcgiajceh",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -8815,6 +8955,7 @@
    "ends": "2027-06-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/fiaehabchh",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -8831,6 +8972,7 @@
    "org": "Peer-to-Peer Networking and Applications",
    "impactFactor": 3.2,
    "impactYear": 2025,
+   "journal": 12083,
    "source": "springer"
   },
   {
@@ -8845,6 +8987,7 @@
    "ends": "2027-01-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/fjfgeddfad",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -8859,6 +9002,7 @@
    "ends": "2027-05-18T11:59:59.000Z",
    "url": "https://link.springer.com/collections/gabfhgdfbj",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -8875,6 +9019,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -8891,6 +9036,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -8907,6 +9053,7 @@
    "org": "Wireless Personal Communications",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 11277,
    "source": "springer"
   },
   {
@@ -8921,6 +9068,7 @@
    "ends": "2027-07-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/gbafedgcie",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -8935,6 +9083,7 @@
    "ends": "2027-02-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/gbbgddjecf",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -8951,6 +9100,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -8967,6 +9117,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -8981,6 +9132,7 @@
    "ends": "2027-05-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/gbjgbechfj",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -8995,6 +9147,7 @@
    "ends": "2027-04-14T11:59:59.000Z",
    "url": "https://link.springer.com/collections/gcidbbhebd",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -9011,6 +9164,7 @@
    "org": "Peer-to-Peer Networking and Applications",
    "impactFactor": 3.2,
    "impactYear": 2025,
+   "journal": 12083,
    "source": "springer"
   },
   {
@@ -9027,6 +9181,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -9043,6 +9198,7 @@
    "org": "World Wide Web",
    "impactFactor": 4.5,
    "impactYear": 2025,
+   "journal": 11280,
    "source": "springer"
   },
   {
@@ -9057,6 +9213,7 @@
    "ends": "2027-07-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/gdigihcccf",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -9071,6 +9228,7 @@
    "ends": "2027-08-06T11:59:59.000Z",
    "url": "https://link.springer.com/collections/geidbecaab",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -9085,6 +9243,7 @@
    "ends": "2027-03-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/gfaaaccgcd",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -9099,6 +9258,7 @@
    "ends": "2027-01-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/gfcfcgfhae",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -9113,6 +9273,7 @@
    "ends": "2027-04-22T11:59:59.000Z",
    "url": "https://link.springer.com/collections/gfieiggafg",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -9129,6 +9290,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -9145,6 +9307,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -9159,6 +9322,7 @@
    "ends": "2027-01-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ggbfjhfgbe",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -9173,6 +9337,7 @@
    "ends": "2027-07-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ggdegigeba",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -9187,6 +9352,7 @@
    "ends": "2027-03-21T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ggfcedchid",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -9203,6 +9369,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -9219,6 +9386,7 @@
    "org": "Peer-to-Peer Networking and Applications",
    "impactFactor": 3.2,
    "impactYear": 2025,
+   "journal": 12083,
    "source": "springer"
   },
   {
@@ -9233,6 +9401,7 @@
    "ends": "2027-02-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ghcfgdeiab",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -9247,6 +9416,7 @@
    "ends": "2027-06-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ghdaicajba",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -9261,6 +9431,7 @@
    "ends": "2027-03-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ghfdihahjg",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -9275,6 +9446,7 @@
    "ends": "2027-01-10T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ghhefjiiif",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -9291,6 +9463,7 @@
    "org": "Mobile Networks and Applications",
    "impactFactor": 1.7,
    "impactYear": 2025,
+   "journal": 11036,
    "source": "springer"
   },
   {
@@ -9307,6 +9480,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -9323,6 +9497,7 @@
    "org": "Peer-to-Peer Networking and Applications",
    "impactFactor": 3.2,
    "impactYear": 2025,
+   "journal": 12083,
    "source": "springer"
   },
   {
@@ -9339,6 +9514,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -9353,6 +9529,7 @@
    "ends": "2027-01-13T11:59:59.000Z",
    "url": "https://link.springer.com/collections/gjicjcghad",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -9367,6 +9544,7 @@
    "ends": "2027-01-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/gjidgagjbb",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -9383,6 +9561,7 @@
    "org": "Evolving Systems",
    "impactFactor": 3.7,
    "impactYear": 2025,
+   "journal": 12530,
    "source": "springer"
   },
   {
@@ -9399,6 +9578,7 @@
    "org": "International Journal of Computer Vision",
    "impactFactor": 10.3,
    "impactYear": 2025,
+   "journal": 11263,
    "source": "springer"
   },
   {
@@ -9415,6 +9595,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -9429,6 +9610,7 @@
    "ends": "2027-08-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/hajbabbgce",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -9443,6 +9625,7 @@
    "ends": "2027-09-22T11:59:59.000Z",
    "url": "https://link.springer.com/collections/hbfbbebigc",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -9457,6 +9640,7 @@
    "ends": "2027-05-31T11:59:59.000Z",
    "url": "https://link.springer.com/collections/hbfijgghae",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -9471,6 +9655,7 @@
    "ends": "2027-02-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/hcfjcahedj",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -9485,6 +9670,7 @@
    "ends": "2027-03-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/hcgjaegabf",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -9499,6 +9685,7 @@
    "ends": "2027-03-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/hchdbeidag",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -9515,6 +9702,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -9531,6 +9719,7 @@
    "org": "Information Systems Frontiers",
    "impactFactor": 6.2,
    "impactYear": 2025,
+   "journal": 10796,
    "source": "springer"
   },
   {
@@ -9545,6 +9734,7 @@
    "ends": "2027-03-11T11:59:59.000Z",
    "url": "https://link.springer.com/collections/hdgjaddaci",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -9561,6 +9751,7 @@
    "org": "The Journal of Supercomputing",
    "impactFactor": 3.5,
    "impactYear": 2025,
+   "journal": 11227,
    "source": "springer"
   },
   {
@@ -9575,6 +9766,7 @@
    "ends": "2027-04-21T11:59:59.000Z",
    "url": "https://link.springer.com/collections/hdjfhjhhdg",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -9589,6 +9781,7 @@
    "ends": "2027-03-10T11:59:59.000Z",
    "url": "https://link.springer.com/collections/heaaccagjh",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -9603,6 +9796,7 @@
    "ends": "2027-03-02T11:59:59.000Z",
    "url": "https://link.springer.com/collections/heagjaegbe",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -9619,6 +9813,7 @@
    "org": "Quantum Machine Intelligence",
    "impactFactor": 4.6,
    "impactYear": 2025,
+   "journal": 42484,
    "source": "springer"
   },
   {
@@ -9633,6 +9828,7 @@
    "ends": "2027-07-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/hegbfhddeb",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -9649,6 +9845,7 @@
    "org": "Information Systems Frontiers",
    "impactFactor": 6.2,
    "impactYear": 2025,
+   "journal": 10796,
    "source": "springer"
   },
   {
@@ -9663,6 +9860,7 @@
    "ends": "2027-01-03T11:59:59.000Z",
    "url": "https://link.springer.com/collections/hgcbihgadf",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -9677,6 +9875,7 @@
    "ends": "2027-05-21T11:59:59.000Z",
    "url": "https://link.springer.com/collections/hgcbjddiaa",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -9693,6 +9892,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -9707,6 +9907,7 @@
    "ends": "2027-07-27T11:59:59.000Z",
    "url": "https://link.springer.com/collections/hhhiifbgjb",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -9721,6 +9922,7 @@
    "ends": "2027-01-13T11:59:59.000Z",
    "url": "https://link.springer.com/collections/hiihaafaad",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -9737,6 +9939,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -9753,6 +9956,7 @@
    "org": "Information Systems Frontiers",
    "impactFactor": 6.2,
    "impactYear": 2025,
+   "journal": 10796,
    "source": "springer"
   },
   {
@@ -9769,6 +9973,7 @@
    "org": "Complex & Intelligent Systems",
    "impactFactor": 4.5,
    "impactYear": 2025,
+   "journal": 40747,
    "source": "springer"
   },
   {
@@ -9783,6 +9988,7 @@
    "ends": "2027-04-11T11:59:59.000Z",
    "url": "https://link.springer.com/collections/hjjjjhbijf",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -9799,6 +10005,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -9813,6 +10020,7 @@
    "ends": "2027-02-26T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ibfdeabgae",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -9827,6 +10035,7 @@
    "ends": "2027-03-30T11:59:59.000Z",
    "url": "https://link.springer.com/collections/icegfeahah",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -9843,6 +10052,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -9859,6 +10069,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -9873,6 +10084,7 @@
    "ends": "2027-02-23T11:59:59.000Z",
    "url": "https://link.springer.com/collections/icgfecichi",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -9887,6 +10099,7 @@
    "ends": "2027-05-16T11:59:59.000Z",
    "url": "https://link.springer.com/collections/icifdebijh",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -9901,6 +10114,7 @@
    "ends": "2027-05-29T11:59:59.000Z",
    "url": "https://link.springer.com/collections/idfeebddda",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -9917,6 +10131,7 @@
    "org": "World Wide Web",
    "impactFactor": 4.5,
    "impactYear": 2025,
+   "journal": 11280,
    "source": "springer"
   },
   {
@@ -9931,6 +10146,7 @@
    "ends": "2027-07-31T11:59:59.000Z",
    "url": "https://link.springer.com/collections/idgijibgjf",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -9945,6 +10161,7 @@
    "ends": "2027-03-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/idjggicgcg",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -9961,6 +10178,7 @@
    "org": "International Journal of Information Security",
    "impactFactor": 5,
    "impactYear": 2025,
+   "journal": 10207,
    "source": "springer"
   },
   {
@@ -9975,6 +10193,7 @@
    "ends": "2027-07-14T11:59:59.000Z",
    "url": "https://link.springer.com/collections/iefgacffja",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -9991,6 +10210,7 @@
    "org": "International Journal of Computer Vision",
    "impactFactor": 10.3,
    "impactYear": 2025,
+   "journal": 11263,
    "source": "springer"
   },
   {
@@ -10007,6 +10227,7 @@
    "org": "Mobile Networks and Applications",
    "impactFactor": 1.7,
    "impactYear": 2025,
+   "journal": 11036,
    "source": "springer"
   },
   {
@@ -10023,6 +10244,7 @@
    "org": "Journal of Big Data",
    "impactFactor": 10.8,
    "impactYear": 2025,
+   "journal": 40537,
    "source": "springer"
   },
   {
@@ -10039,6 +10261,7 @@
    "org": "Data Mining and Knowledge Discovery",
    "impactFactor": 5.5,
    "impactYear": 2025,
+   "journal": 10618,
    "source": "springer"
   },
   {
@@ -10053,6 +10276,7 @@
    "ends": "2027-05-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ifjbeifaee",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -10069,6 +10293,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -10085,6 +10310,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -10099,6 +10325,7 @@
    "ends": "2027-06-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/igdfceddbb",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -10115,6 +10342,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -10131,6 +10359,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -10145,6 +10374,7 @@
    "ends": "2027-04-14T11:59:59.000Z",
    "url": "https://link.springer.com/collections/iiciejddfe",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -10159,6 +10389,7 @@
    "ends": "2027-03-04T11:59:59.000Z",
    "url": "https://link.springer.com/collections/iihbgjijgb",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -10175,6 +10406,7 @@
    "org": "Journal of Big Data",
    "impactFactor": 10.8,
    "impactYear": 2025,
+   "journal": 40537,
    "source": "springer"
   },
   {
@@ -10191,6 +10423,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -10205,6 +10438,7 @@
    "ends": "2027-05-05T11:59:59.000Z",
    "url": "https://link.springer.com/collections/ijcheagigb",
    "org": "Discover Internet of Things",
+   "journal": 43926,
    "source": "springer"
   },
   {
@@ -10219,6 +10453,7 @@
    "ends": "2027-08-13T11:59:59.000Z",
    "url": "https://link.springer.com/collections/jabibfghii",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -10233,6 +10468,7 @@
    "ends": "2027-02-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/jabjjdcfih",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -10249,6 +10485,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -10263,6 +10500,7 @@
    "ends": "2027-02-26T11:59:59.000Z",
    "url": "https://link.springer.com/collections/jcdcadbbic",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -10277,6 +10515,7 @@
    "ends": "2027-04-19T11:59:59.000Z",
    "url": "https://link.springer.com/collections/jcgjdafbjc",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -10293,6 +10532,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -10307,6 +10547,7 @@
    "ends": "2027-01-13T11:59:59.000Z",
    "url": "https://link.springer.com/collections/jdjibchahe",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -10321,6 +10562,7 @@
    "ends": "2027-01-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/jedaghhcee",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -10335,6 +10577,7 @@
    "ends": "2027-02-22T11:59:59.000Z",
    "url": "https://link.springer.com/collections/jeedhfjdeh",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -10351,6 +10594,7 @@
    "org": "Mobile Networks and Applications",
    "impactFactor": 1.7,
    "impactYear": 2025,
+   "journal": 11036,
    "source": "springer"
   },
   {
@@ -10365,6 +10609,7 @@
    "ends": "2027-07-27T11:59:59.000Z",
    "url": "https://link.springer.com/collections/jefdfcebfa",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -10379,6 +10624,7 @@
    "ends": "2027-07-30T11:59:59.000Z",
    "url": "https://link.springer.com/collections/jefehhhfgb",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -10393,6 +10639,7 @@
    "ends": "2027-07-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/jfbffgcegb",
    "org": "Discover Artificial Intelligence",
+   "journal": 44163,
    "source": "springer"
   },
   {
@@ -10407,6 +10654,7 @@
    "ends": "2027-01-26T11:59:59.000Z",
    "url": "https://link.springer.com/collections/jffhdebeij",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -10421,6 +10669,7 @@
    "ends": "2027-01-01T11:59:59.000Z",
    "url": "https://link.springer.com/collections/jfiabhdeie",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -10437,6 +10686,7 @@
    "org": "Mobile Networks and Applications",
    "impactFactor": 1.7,
    "impactYear": 2025,
+   "journal": 11036,
    "source": "springer"
   },
   {
@@ -10451,6 +10701,7 @@
    "ends": "2027-01-21T11:59:59.000Z",
    "url": "https://link.springer.com/collections/jggdaddbce",
    "org": "SN Computer Science",
+   "journal": 42979,
    "source": "springer"
   },
   {
@@ -10467,6 +10718,7 @@
    "org": "World Wide Web",
    "impactFactor": 4.5,
    "impactYear": 2025,
+   "journal": 11280,
    "source": "springer"
   },
   {
@@ -10483,6 +10735,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   },
   {
@@ -10499,6 +10752,7 @@
    "org": "Empirical Software Engineering",
    "impactFactor": 3.4,
    "impactYear": 2025,
+   "journal": 10664,
    "source": "springer"
   },
   {
@@ -10515,6 +10769,7 @@
    "org": "Complex & Intelligent Systems",
    "impactFactor": 4.5,
    "impactYear": 2025,
+   "journal": 40747,
    "source": "springer"
   },
   {
@@ -10531,6 +10786,7 @@
    "org": "Discover Computing",
    "impactFactor": 1.9,
    "impactYear": 2025,
+   "journal": 10791,
    "source": "springer"
   }
  ]

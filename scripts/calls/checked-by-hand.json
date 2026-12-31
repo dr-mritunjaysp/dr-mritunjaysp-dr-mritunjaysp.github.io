@@ -1,5 +1,8 @@
 {
- "checked": "2026-12-31",
+ "checked": {
+  "elsevier": "2026-12-31",
+  "india": "2026-12-31"
+ },
  "items": [
   {
    "id": "elsevier-340374",

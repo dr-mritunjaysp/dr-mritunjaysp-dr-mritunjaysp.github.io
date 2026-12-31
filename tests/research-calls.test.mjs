@@ -7,7 +7,7 @@ import { readComputerSociety, readComSoc } from "../scripts/calls/ieee.mjs";
 import { readAcademicJobs, sortOf } from "../scripts/calls/openings.mjs";
 import { day, inIndia } from "../scripts/calls/shared.mjs";
 import { isChallenge, readCollections, readJournal } from "../scripts/calls/springer.mjs";
-import { collect, tidy } from "../scripts/update-research-calls.mjs";
+import { collect, tidy, readable } from "../scripts/update-research-calls.mjs";
 
 const now = Date.parse("2027-01-10T12:00:00Z");
 
@@ -104,4 +104,10 @@ test("the saved list fits the page", () => {
 test("a Springer browser check is recognised, not read as an empty list", () => {
   assert.equal(isChallenge("<html><head><title>Client Challenge</title>"), true);
   assert.equal(isChallenge("<title>Home | Cluster Computing | Springer Nature Link</title>"), false);
+});
+
+test("GitHub leaves Springer to the other run", () => {
+  const sources = [{ id: "springer" }, { id: "ccf" }];
+  assert.deepEqual(readable(true, sources), [{ id: "ccf" }]);
+  assert.equal(readable(false, sources).length, 2);
 });

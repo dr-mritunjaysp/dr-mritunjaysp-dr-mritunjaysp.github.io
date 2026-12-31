@@ -1,5 +1,5 @@
 /**
- * Writes public/data/research-calls.json for the page /research-calls. Run once a day by GitHub.
+ * Writes public/data/research-calls.json for the page /research-calls. Run twice a day by GitHub.
  * A source that cannot be read keeps its earlier entries, so one refusal never empties the page.
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -36,6 +36,9 @@ export function tidy(items, now) {
   return [...kept.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
 
+/** On GitHub, where Springer asks for a browser check, its entries stay as the last run elsewhere left them. */
+export const readable = (onGitHub, sources = readers) => (onGitHub ? sources.filter((source) => source.id !== "springer") : sources);
+
 export async function collect(earlier, now, sources = readers) {
   const items = [];
   const report = [];
@@ -64,17 +67,25 @@ async function main() {
   } catch {
     console.log("No earlier list; starting a new one.");
   }
-  const { items, report } = await collect(earlier, now);
+  const sourcesNow = readable(Boolean(process.env.GITHUB_ACTIONS));
+  const { items, report } = await collect(earlier, now, sourcesNow);
+  if (!report.some((source) => source.ok)) throw new Error("No source could be read; the list is left as it was.");
+  for (const source of earlier.sources.filter(({ id }) => readers.some((reader) => reader.id === id) && !sourcesNow.some((reader) => reader.id === id))) {
+    items.push(...earlier.items.filter((call) => call.source === source.id));
+    report.push(source);
+  }
   const hand = local("checked-by-hand.json");
   const { factors } = local("ieee-impact-factors.json");
-  const all = tidy([...items, ...hand.items.map((call) => ({ ...call, ends: endOf(call.date), source: "hand" }))], now)
+  const all = tidy([...items, ...hand.items.map((call) => ({ ...call, ends: endOf(call.date), source: call.groups.includes("elsevier") ? "elsevier" : "hand" }))], now)
     .map((call) => (factors[call.org] ? { ...call, impactFactor: factors[call.org] } : call));
-  report.push({ id: "hand", name: "Elsevier special issues, Indian conferences and Indian openings, from their official pages", url: "https://www.sciencedirect.com/browse/calls-for-papers?subject=computer-science", ok: true, checked: `${hand.checked}T00:00:00.000Z` });
-  const order = [...readers.map((reader) => reader.id), "hand"];
+  report.push(
+    { id: "elsevier", name: "Elsevier special issues, checked by hand", url: "https://www.sciencedirect.com/browse/calls-for-papers?subject=computer-science", ok: true, checked: `${hand.checked.elsevier}T00:00:00.000Z` },
+    { id: "hand", name: "Indian conferences and openings, from their official pages", url: "https://dr-mritunjaysp.com/research-calls/#conferences/india", ok: true, checked: `${hand.checked.india}T00:00:00.000Z` },
+  );
+  const order = [...readers.map((reader) => reader.id), "elsevier", "hand"];
   const sources = report
     .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id))
     .map((source) => ({ ...source, count: all.filter((call) => call.source === source.id).length }));
-  if (!report.some((source) => source.ok && source.id !== "hand")) throw new Error("No source could be read; the list is left as it was.");
   writeFileSync(FILE, `${JSON.stringify({ updated: new Date(now).toISOString(), sources, items: all }, null, 1)}\n`);
   for (const source of sources) console.log(`${source.ok ? "read  " : "FAILED"} ${source.count} ${source.name}`);
 }
