@@ -1,9 +1,10 @@
 import type { CSSProperties } from "react";
 import { LotusStem } from "../LotusStem";
+import { RamBlessing } from "./RamBlessing";
 import { sitePublicPath } from "../site-public-path";
 
 const figures = [
-  { name: "ram", src: "/media/ram-dhanush.webp", alt: "Lord Ram seated on a lotus with his strung bow, turned towards Hanuman Ji and holding out his hand to bless him" },
+  { name: "ram", src: "/media/ram-ashirwad.webp", alt: "Lord Ram seated on a lotus, his bow in his right hand, blessing Hanuman Ji with light from his left hand" },
   { name: "hanuman", src: "/media/hanuman-gada.webp", alt: "Hanuman Ji seated on a lotus with his mace behind him, turned towards Lord Ram with folded hands and saying his name" },
 ] as const;
 
@@ -23,10 +24,16 @@ export function RamScene() {
               <>
                 <img className="ram-mouth" src={sitePublicPath("/media/hanuman-side-mouth-1.webp")} alt="" />
                 <img className="ram-mouth is-open" src={sitePublicPath("/media/hanuman-side-mouth-2.webp")} alt="" />
-                <span className="ram-word" lang="hi" aria-hidden="true">राम</span>
+                <span className="ram-spot is-mouth" lang="hi" />
+                <span className="ram-spot is-head" />
               </>
             )}
-            <span className="ram-blessing" aria-hidden="true" />
+            {name === "ram" && (
+              <>
+                <span className="ram-spot is-hand" />
+                <span className="ram-spot is-heart" />
+              </>
+            )}
           </div>
           <span className="ram-lights" aria-hidden="true">
             {Array.from({ length: 10 }, (_, index) => (
@@ -35,6 +42,7 @@ export function RamScene() {
           </span>
         </div>
       ))}
+      <RamBlessing />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 /** राम that rises and dissolves like smoke, for the player and for the whole page. */
 export type Smoke = { x: number; y: number; rise: number; phase: number; age: number; life: number; wide: number };
-export type SmokeKind = "pale" | "deep";
+export type SmokeKind = "pale" | "deep" | "white";
 
 /** The last beat of the music, set by the player; the names on the page follow it. */
 export const beat = { power: 0, at: 0 };
@@ -50,7 +50,7 @@ export const smokeStep = (kind: SmokeKind, step: number) => {
   const u = step / (plume.steps - 1);
   const mist = spread(letters, Math.round(u ** 1.2 * 8));
   const image = pen.createImageData(w, h);
-  const tones = (kind === "pale" ? [[222, 226, 255], [255, 255, 255], [214, 255, 246]] : [[104, 84, 255], [24, 150, 245], [10, 190, 160]]);
+  const tones = (kind === "white" ? [[255, 255, 255], [255, 255, 255], [255, 255, 255]] : kind === "pale" ? [[222, 226, 255], [255, 255, 255], [214, 255, 246]] : [[104, 84, 255], [24, 150, 245], [10, 190, 160]]);
   const flow = u ** 1.4 * 30;
   for (let y = 0; y < h; y += 1) {
     for (let x = 0; x < w; x += 1) {
