@@ -1,11 +1,11 @@
 "use client";
 
-import { CalendarDays, Check, GraduationCap, HandCoins, History, Newspaper, PackageOpen, RefreshCw, Save, TriangleAlert } from "lucide-react";
+import { CalendarDays, Check, FileText, GraduationCap, HandCoins, History, Newspaper, PackageOpen, RefreshCw, Save, TriangleAlert } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { percentOf, stages, useCheck, type Running } from "./check";
 import { indiaTime, nextCheck, type Calls } from "./model";
 
-const icons = { ready: PackageOpen, issues: Newspaper, conferences: CalendarDays, openings: GraduationCap, funding: HandCoins, save: Save };
+const icons = { ready: PackageOpen, issues: Newspaper, conferences: CalendarDays, openings: GraduationCap, funding: HandCoins, details: FileText, save: Save };
 const ROUND = 2 * Math.PI * 34;
 const workflowPage = "https://github.com/dr-mritunjaysp/dr-mritunjaysp-dr-mritunjaysp.github.io/actions/workflows/update-research-calls.yml";
 
@@ -43,7 +43,7 @@ function Live({ running }: { running?: Running }) {
         <Dial value={value}><b>{Math.round(value)}</b>%</Dial>
         <div>
           <p className="rc-check-title" role="status">{running ? stages[stage].step || "Getting ready" : "Starting the check"}</p>
-          <p className="rc-next">{running ? `Running for ${seconds} seconds, usually about a minute` : "GitHub is preparing a computer for it"}</p>
+          <p className="rc-next">{running ? `Running for ${seconds} seconds, usually about two minutes` : "GitHub is preparing a computer for it"}</p>
         </div>
       </div>
       <ol className="rc-stations" role="progressbar" aria-label="Progress of the check" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value)}>

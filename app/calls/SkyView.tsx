@@ -1,10 +1,8 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { SaveButton } from "./CallCard";
 import { icons } from "./icons";
-import { leafDay, sections, type Call, type Kind } from "./model";
+import { leafDay, sections, timeLeft, type Call, type Kind } from "./model";
 import { across, chart, ticks, type Field, type Star } from "./sky";
 
 const inks: Record<Kind, string> = { issues: "130,182,255", conferences: "200,168,255", openings: "110,220,232", funding: "255,184,112" };
@@ -26,23 +24,8 @@ function stamp(ink: string) {
   return canvas;
 }
 
-function Countdown({ ends }: { ends: string }) {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const clock = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(clock);
-  }, []);
-  const left = Math.max(0, Math.floor((Date.parse(ends) - now) / 1000));
-  const parts = [[Math.floor(left / 86_400), "days"], [Math.floor(left / 3600) % 24, "hours"], [Math.floor(left / 60) % 60, "min"], [left % 60, "sec"]] as const;
-  return (
-    <p className="rc-countdown" aria-hidden="true">
-      {parts.map(([value, name]) => <span key={name}><b>{String(value).padStart(2, "0")}</b>{name}</span>)}
-    </p>
-  );
-}
-
-/** Every open call as a star. Pointing at one, or the arrows, shows it beside the sky. */
-export function Sky({ calls, lit, now }: { calls: Call[]; lit?: Set<string>; now: number }) {
+/** Every open call as a star. Pointing at one names it below the sky; the name opens it. */
+export function Sky({ calls, lit, now, onOpen }: { calls: Call[]; lit?: Set<string>; now: number; onOpen: (call: Call) => void }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [picked, setPicked] = useState<string>();
@@ -175,7 +158,12 @@ export function Sky({ calls, lit, now }: { calls: Call[]; lit?: Set<string>; now
           role="img"
           aria-label={`${field?.stars.length ?? 0} open calls drawn as stars by closing date. The lists below hold the same calls.`}
           onPointerMove={(event) => event.pointerType === "mouse" && pick(near(event))}
-          onClick={(event) => pick(near(event))}
+          onClick={(event) => {
+            const star = near(event);
+            // A mouse has already named the star, so its click opens it. A finger names it first.
+            if (star && star.id === call?.id && touched) onOpen(star);
+            else pick(star);
+          }}
         />
         {field?.lanes.map((lane) => {
           const LaneIcon = icons[lane.kind];
@@ -190,24 +178,15 @@ export function Sky({ calls, lit, now }: { calls: Call[]; lit?: Set<string>; now
           <span key={days} className={`rc-tick of-${days}`} style={{ left: field.left + across(days) * (field.right - field.left) }}>{name}</span>
         ))}
       </div>
-      <div className={`rc-focus of-${call?.kind ?? "issues"}`}>
-        {call && Icon ? (
-          <>
-            <p className="rc-focus-top"><Icon size={18} aria-hidden="true" />{lit || touched ? "Selected star" : "Closing soon"}<SaveButton call={call} /></p>
-            <h2>{call.title}</h2>
-            {call.org && <p className="rc-focus-org">{call.org}</p>}
-            <Countdown ends={call.ends!} />
-            <p className="rc-focus-date">Closes {leafDay(call.date ?? call.ends!.slice(0, 10))}{call.impactFactor !== undefined && `, impact factor ${call.impactFactor}`}{call.rank && `, CORE rank ${call.rank}`}</p>
-            <div className="rc-focus-buttons">
-              <a href={call.url} target="_blank" rel="noopener noreferrer">Official page <ExternalLink size={16} aria-hidden="true" /></a>
-              <button type="button" aria-label="The star that closes before this one" onClick={() => pick(order[(at - 1 + order.length) % order.length])}><ArrowLeft size={18} aria-hidden="true" /></button>
-              <button type="button" aria-label="The star that closes after this one" onClick={() => pick(order[(at + 1) % order.length])}><ArrowRight size={18} aria-hidden="true" /></button>
-            </div>
-          </>
-        ) : (
-          <p className="rc-focus-org">{lit ? "No open call matches. Closed ones may be in the list below." : "Loading the sky"}</p>
-        )}
-      </div>
+      {call && Icon ? (
+        <button type="button" className={`rc-named of-${call.kind}`} onClick={() => onOpen(call)}>
+          <Icon size={18} aria-hidden="true" />
+          <span><b>{call.title}</b>{touched || lit ? "" : " closes soon"}</span>
+          <small>{leafDay(call.date ?? call.ends!.slice(0, 10))}, {timeLeft(call, now).toLowerCase()}</small>
+        </button>
+      ) : (
+        <p className="rc-named">{lit ? "No open call matches." : "Loading"}</p>
+      )}
     </div>
   );
 }

@@ -1,6 +1,22 @@
 {
- "updated": "2026-12-31T16:52:16.204Z",
+ "updated": "2026-12-31T17:13:57.471Z",
  "checks": [
+  {
+   "at": "2026-12-31T17:14:38.818Z",
+   "read": [
+    "IEEE Communications Society"
+   ],
+   "failed": [],
+   "added": 0
+  },
+  {
+   "at": "2026-12-31T16:54:52.439Z",
+   "read": [
+    "CCF Deadlines (conference dates and CORE ranks)"
+   ],
+   "failed": [],
+   "added": 1
+  },
   {
    "at": "2026-12-31T16:52:17.124Z",
    "read": [
@@ -96,14 +112,14 @@
    "url": "https://www.computer.org/publications/author-resources/calls-for-papers",
    "ok": true,
    "checked": "2026-12-31T16:52:16.204Z",
-   "count": 41
+   "count": 40
   },
   {
    "id": "comsoc",
    "name": "IEEE Communications Society",
    "url": "https://www.comsoc.org/publications/journals",
    "ok": true,
-   "checked": "2026-12-31T16:51:17.617Z",
+   "checked": "2026-12-31T17:13:57.471Z",
    "count": 41
   },
   {
@@ -119,8 +135,8 @@
    "name": "CCF Deadlines (conference dates and CORE ranks)",
    "url": "https://github.com/ccfddl/ccf-deadlines",
    "ok": true,
-   "checked": "2026-12-31T15:49:39.579Z",
-   "count": 195
+   "checked": "2026-12-31T16:54:51.393Z",
+   "count": 196
   },
   {
    "id": "ajo",
@@ -1151,6 +1167,20 @@
    "when": "May 3-7, 2027",
    "date": "2026-12-11",
    "ends": "2026-12-12T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Main track)",
+     "2026-10-01"
+    ],
+    [
+     "Paper (Main track)",
+     "2026-10-08"
+    ],
+    [
+     "Paper (AAAI fast track; eligible AAAI-27 Main Technical Track resubmissions only)",
+     "2026-12-11"
+    ]
+   ],
    "url": "https://warwick.ac.uk/fac/sci/dcs/aamas2027/",
    "source": "ccf"
   },
@@ -1166,6 +1196,16 @@
    "when": "July 7-10, 2027",
    "date": "2027-03-01",
    "ends": "2027-03-02T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (1st round Deadline)",
+     "2026-11-30"
+    ],
+    [
+     "Paper (2nd round Deadline)",
+     "2027-03-01"
+    ]
+   ],
    "url": "https://acisp.org/",
    "source": "ccf"
   },
@@ -1198,6 +1238,16 @@
    "when": "June 28 - July 1, 2027",
    "date": "2027-01-21",
    "ends": "2027-01-22T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (Cycle 1 Submission deadline)",
+     "2026-09-24"
+    ],
+    [
+     "Paper (Cycle 2 Submission deadline)",
+     "2027-01-21"
+    ]
+   ],
    "url": "https://acns2027.isg.rhul.ac.uk/",
    "source": "ccf"
   },
@@ -1227,6 +1277,16 @@
    "when": "August 29-31, 2027",
    "date": "2027-03-09",
    "ends": "2027-03-10T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (Round 1)",
+     "2027-03-09"
+    ],
+    [
+     "Paper (Round 2)",
+     "2027-05-14"
+    ]
+   ],
    "url": "https://conferences.sigappfr.org/apweb2027/",
    "source": "ccf"
   },
@@ -1243,6 +1303,16 @@
    "when": "October 24-28, 2027",
    "date": "2027-03-10",
    "ends": "2027-03-11T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Early rejection May 19. Initial notification June 10. Major revision due July 8 with final notification July 27.)",
+     "2027-03-04"
+    ],
+    [
+     "Paper (Early rejection May 19. Initial notification June 10. Major revision due July 8 with final notification July 27.)",
+     "2027-03-10"
+    ]
+   ],
    "url": "https://conf.researchr.org/home/ase-2027",
    "source": "ccf"
   },
@@ -1259,6 +1329,16 @@
    "when": "July 12-16, 2027",
    "date": "2026-12-11",
    "ends": "2026-12-12T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (1st round Deadline)",
+     "2026-08-21"
+    ],
+    [
+     "Paper (2nd round Deadline)",
+     "2026-12-11"
+    ]
+   ],
    "url": "https://asiaccs2027.cityu.edu.mo/index.html",
    "source": "ccf"
   },
@@ -1305,6 +1385,16 @@
    "when": "April 9-11, 2027",
    "date": "2027-01-31",
    "ends": "2027-02-01T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (Round 1 Submission Deadline)",
+     "2026-11-30"
+    ],
+    [
+     "Paper (Round 2 Submission Deadline)",
+     "2027-01-31"
+    ]
+   ],
    "url": "https://blocksys.info/2027/",
    "source": "ccf"
   },
@@ -1335,6 +1425,16 @@
    "when": "August 22-25, 2027",
    "date": "2027-02-22",
    "ends": "2027-02-23T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-02-15"
+    ],
+    [
+     "Paper",
+     "2027-02-22"
+    ]
+   ],
    "url": "https://fscd-cade.science.ru.nl/",
    "source": "ccf"
   },
@@ -1351,6 +1451,16 @@
    "when": "June 7-11, 2027",
    "date": "2026-11-15",
    "ends": "2026-11-16T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2026-11-04"
+    ],
+    [
+     "Paper",
+     "2026-11-15"
+    ]
+   ],
    "url": "https://deal.us.es/caise27/",
    "source": "ccf"
   },
@@ -1429,6 +1539,16 @@
    "when": "May 24-27, 2027",
    "date": "2026-12-08",
    "ends": "2026-12-09T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2026-12-01"
+    ],
+    [
+     "Paper",
+     "2026-12-08"
+    ]
+   ],
    "url": "https://hpcclab.org/ccgrid27/",
    "source": "ccf"
   },
@@ -1445,6 +1565,24 @@
    "when": "October 11-15, 2027",
    "date": "2027-01-15",
    "ends": "2027-01-16T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Cycle 1)",
+     "2027-01-11"
+    ],
+    [
+     "Paper (Cycle 1)",
+     "2027-01-15"
+    ],
+    [
+     "Abstract (Cycle 2)",
+     "2027-04-12"
+    ],
+    [
+     "Paper (Cycle 2)",
+     "2027-04-19"
+    ]
+   ],
    "url": "https://www.sigsac.org/ccs/CCS2027/",
    "source": "ccf"
   },
@@ -1476,6 +1614,16 @@
    "when": "May 25-27, 2027",
    "date": "2027-01-25",
    "ends": "2027-01-26T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-01-18"
+    ],
+    [
+     "Paper",
+     "2027-01-25"
+    ]
+   ],
    "url": "https://www.computingfrontiers.org/2027/",
    "source": "ccf"
   },
@@ -1523,6 +1671,24 @@
    "when": "September 6 - 9, 2027",
    "date": "2027-01-15",
    "ends": "2027-01-16T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (Schedule for TCHES Volume 2027/1)",
+     "2026-07-15"
+    ],
+    [
+     "Paper (Schedule for TCHES Volume 2027/2)",
+     "2026-10-15"
+    ],
+    [
+     "Paper (Schedule for TCHES Volume 2027/3)",
+     "2027-01-15"
+    ],
+    [
+     "Paper (Schedule for TCHES Volume 2027/4)",
+     "2027-04-15"
+    ]
+   ],
    "url": "https://ches.iacr.org/2027/",
    "source": "ccf"
   },
@@ -1581,6 +1747,16 @@
    "when": "June 14-17, 2027",
    "date": "2026-12-07",
    "ends": "2026-12-08T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2026-11-30"
+    ],
+    [
+     "Paper",
+     "2026-12-07"
+    ]
+   ],
    "url": "https://www.codaspy.org/2027/",
    "source": "ccf"
   },
@@ -1596,6 +1772,16 @@
    "when": "October 10-15, 2027",
    "date": "2027-03-29",
    "ends": "2027-03-30T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-03-22"
+    ],
+    [
+     "Paper",
+     "2027-03-29"
+    ]
+   ],
    "url": "https://esweek.org/codes_isss_cfp/",
    "source": "ccf"
   },
@@ -1612,6 +1798,16 @@
    "when": "August 2-5, 2027",
    "date": "2027-03-01",
    "ends": "2027-03-02T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (Full Technical Paper)",
+     "2027-03-01"
+    ],
+    [
+     "Paper (Auxiliary Paper)",
+     "2027-05-15"
+    ]
+   ],
    "url": "https://cog2027.u-aizu.ac.jp/",
    "source": "ccf"
   },
@@ -1642,6 +1838,16 @@
    "when": "May 9-14 (in-person) and 6-7 (virtual), 2027",
    "date": "2026-12-23",
    "ends": "2026-12-24T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (Round 1)",
+     "2026-10-12"
+    ],
+    [
+     "Paper (Commitment deadline for long research papers reviewed by ARR)",
+     "2026-12-23"
+    ]
+   ],
    "url": "https://2027.coling-iccl.org/",
    "source": "ccf"
   },
@@ -1689,6 +1895,16 @@
    "when": "July 8-9, 2027",
    "date": "2027-01-15",
    "ends": "2027-01-16T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (Round 1)",
+     "2026-11-01"
+    ],
+    [
+     "Paper (Round 2)",
+     "2027-01-15"
+    ]
+   ],
    "url": "https://saiconference.com/Computing",
    "source": "ccf"
   },
@@ -1719,6 +1935,24 @@
    "when": "December 6-9, 2027 (To be confirmed)",
    "date": "2027-06-04",
    "ends": "2027-06-05T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (December Cycle)",
+     "2026-11-27"
+    ],
+    [
+     "Paper (December Cycle)",
+     "2026-12-04"
+    ],
+    [
+     "Abstract (June Cycle)",
+     "2027-05-28"
+    ],
+    [
+     "Paper (June Cycle)",
+     "2027-06-04"
+    ]
+   ],
    "url": "https://conferences.sigcomm.org/co-next/2027/#!/home",
    "source": "ccf"
   },
@@ -1796,6 +2030,20 @@
    "when": "September 13-17, 2027",
    "date": "2027-01-28",
    "ends": "2027-01-29T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (Summer)",
+     "2026-08-03"
+    ],
+    [
+     "Paper (Fall)",
+     "2026-10-15"
+    ],
+    [
+     "Paper (Winter)",
+     "2027-01-28"
+    ]
+   ],
    "url": "https://www.ieee-security.org/TC/CSF2027/",
    "source": "ccf"
   },
@@ -1811,6 +2059,20 @@
    "when": "April 15-16, 2027",
    "date": "2027-01-15",
    "ends": "2027-01-16T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (Round 1)",
+     "2026-09-01"
+    ],
+    [
+     "Paper (Round 2)",
+     "2026-12-01"
+    ],
+    [
+     "Paper (Late Breaking Round)",
+     "2027-01-15"
+    ]
+   ],
    "url": "https://saiconference.com/CVC",
    "source": "ccf"
   },
@@ -1827,6 +2089,16 @@
    "when": "June 22-24, 2027",
    "date": "2026-11-16",
    "ends": "2026-11-17T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2026-11-10"
+    ],
+    [
+     "Paper",
+     "2026-11-16"
+    ]
+   ],
    "url": "https://cvpr.thecvf.com/Conferences/2027",
    "source": "ccf"
   },
@@ -1843,6 +2115,16 @@
    "when": "July 11-14, 2027",
    "date": "2026-11-18",
    "ends": "2026-11-19T01:00:00.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2026-11-11"
+    ],
+    [
+     "Paper",
+     "2026-11-18"
+    ]
+   ],
    "url": "https://dac.com/2027/authors/call-for-contributions",
    "source": "ccf"
   },
@@ -1875,6 +2157,16 @@
    "when": "June 28 - July 2, 2027",
    "date": "2027-01-18",
    "ends": "2027-01-19T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-01-11"
+    ],
+    [
+     "Paper",
+     "2027-01-18"
+    ]
+   ],
    "url": "https://dis.acm.org/2027/",
    "source": "ccf"
   },
@@ -1891,6 +2183,16 @@
    "when": "June 22-25, 2027",
    "date": "2026-12-02",
    "ends": "2026-12-03T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2026-11-25"
+    ],
+    [
+     "Paper",
+     "2026-12-02"
+    ]
+   ],
    "url": "https://dsn2027-berlin.github.io/",
    "source": "ccf"
   },
@@ -1907,6 +2209,16 @@
    "when": "June 15 - 18, 2027",
    "date": "2027-01-22",
    "ends": "2027-01-23T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Research Papers)",
+     "2027-01-15"
+    ],
+    [
+     "Paper (Research Papers)",
+     "2027-01-22"
+    ]
+   ],
    "url": "https://conf.researchr.org/home/ease-2027",
    "source": "ccf"
   },
@@ -1938,6 +2250,16 @@
    "when": "October 4-7, 2027",
    "date": "2027-04-30",
    "ends": "2027-05-01T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Main track; phase 1 notification June 11; author response June 26-30.)",
+     "2027-04-26"
+    ],
+    [
+     "Paper (Main track; phase 1 notification June 11; author response June 26-30.)",
+     "2027-04-30"
+    ]
+   ],
    "url": "https://ecai2027.org/",
    "source": "ccf"
   },
@@ -1954,6 +2276,16 @@
    "when": "August 30 - September 3, 2027",
    "date": "2027-03-12",
    "ends": "2027-03-13T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Research track)",
+     "2027-03-05"
+    ],
+    [
+     "Paper (Research track)",
+     "2027-03-12"
+    ]
+   ],
    "url": "https://ecmlpkdd.org/2027/",
    "source": "ccf"
   },
@@ -1970,6 +2302,16 @@
    "when": "June 28 - July 2, 2027",
    "date": "2027-02-11",
    "ends": "2027-02-12T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (Submission R1)",
+     "2026-11-19"
+    ],
+    [
+     "Paper (Submission R2)",
+     "2027-02-11"
+    ]
+   ],
    "url": "https://2027.ecoop.org/",
    "source": "ccf"
   },
@@ -2030,6 +2372,16 @@
    "when": "October 10-15, 2027",
    "date": "2027-03-29",
    "ends": "2027-03-30T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-03-22"
+    ],
+    [
+     "Paper",
+     "2027-03-29"
+    ]
+   ],
    "url": "https://esweek.org/emsoft/",
    "source": "ccf"
   },
@@ -2075,6 +2427,16 @@
    "when": "September 13-15, 2027",
    "date": "2027-01-08",
    "ends": "2027-01-09T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (Winter)",
+     "2027-01-08"
+    ],
+    [
+     "Paper (Spring)",
+     "2027-04-20"
+    ]
+   ],
    "url": "https://www.esorics2027.org/",
    "source": "ccf"
   },
@@ -2091,6 +2453,16 @@
    "when": "May 23-27, 2027",
    "date": "2026-12-17",
    "ends": "2026-12-18T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Research track; rebuttal period January 26-29, 2027)",
+     "2026-12-10"
+    ],
+    [
+     "Paper (Research track; rebuttal period January 26-29, 2027)",
+     "2026-12-17"
+    ]
+   ],
    "url": "https://2027.eswc-conferences.org/",
    "source": "ccf"
   },
@@ -2107,6 +2479,16 @@
    "when": "May 24-27, 2027",
    "date": "2026-12-22",
    "ends": "2026-12-23T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Regular papers; official CFP dates. Clock 23:59:59 and timezone AoE are repository defaults, not published cutoff precision.)",
+     "2026-12-15"
+    ],
+    [
+     "Paper (Regular papers; official CFP dates. Clock 23:59:59 and timezone AoE are repository defaults, not published cutoff precision.)",
+     "2026-12-22"
+    ]
+   ],
    "url": "https://www.ets2027.co.uk/",
    "source": "ccf"
   },
@@ -2153,6 +2535,16 @@
    "when": "July 5 - 9, 2027",
    "date": "2026-12-02",
    "ends": "2026-12-03T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2026-11-25"
+    ],
+    [
+     "Paper",
+     "2026-12-02"
+    ]
+   ],
    "url": "https://eurosp2027.ieee-security.org/",
    "source": "ccf"
   },
@@ -2169,6 +2561,16 @@
    "when": "May 31-June 4, 2027",
    "date": "2026-12-02",
    "ends": "2026-12-03T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Full papers)",
+     "2026-11-23"
+    ],
+    [
+     "Paper (Full papers)",
+     "2026-12-02"
+    ]
+   ],
    "url": "https://eurovis27.github.io/web/",
    "source": "ccf"
   },
@@ -2248,6 +2650,16 @@
    "when": "February 28-March 1, 2028",
    "date": "2027-03-16",
    "ends": "2027-03-17T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (Spring deadline; USENIX preliminary CFP)",
+     "2027-03-16"
+    ],
+    [
+     "Paper (Fall deadline; USENIX preliminary CFP)",
+     "2027-09-07"
+    ]
+   ],
    "url": "https://www.usenix.org/conference/fast28",
    "source": "ccf"
   },
@@ -2264,6 +2676,16 @@
    "when": "May 10-11, 2027",
    "date": "2027-01-17",
    "ends": "2027-01-18T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-01-10"
+    ],
+    [
+     "Paper",
+     "2027-01-17"
+    ]
+   ],
    "url": "https://www.fccm.org/",
    "source": "ccf"
   },
@@ -2293,6 +2715,16 @@
    "when": "August 23-26, 2027",
    "date": "2027-04-26",
    "ends": "2027-04-27T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-04-19"
+    ],
+    [
+     "Paper",
+     "2027-04-26"
+    ]
+   ],
    "url": "https://fscd-cade.science.ru.nl/",
    "source": "ccf"
   },
@@ -2308,6 +2740,16 @@
    "when": "October 14-15, 2027",
    "date": "2027-01-15",
    "ends": "2027-01-16T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (Round 1)",
+     "2027-01-15"
+    ],
+    [
+     "Paper (Round 2)",
+     "2027-02-01"
+    ]
+   ],
    "url": "https://saiconference.com/FTC",
    "source": "ccf"
   },
@@ -2324,6 +2766,16 @@
    "when": "July 12-16, 2027",
    "date": "2027-01-25",
    "ends": "2027-01-26T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-01-18"
+    ],
+    [
+     "Paper",
+     "2027-01-25"
+    ]
+   ],
    "url": "https://gecco-2027.sigevo.org/HomePage",
    "source": "ccf"
   },
@@ -2355,6 +2807,16 @@
    "when": "June 21-25, 2027",
    "date": "2026-12-21",
    "ends": "2026-12-21T23:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2026-12-14"
+    ],
+    [
+     "Paper",
+     "2026-12-21"
+    ]
+   ],
    "url": "https://gmp-conference-2027.github.io/gmp2027/",
    "source": "ccf"
   },
@@ -2387,6 +2849,16 @@
    "when": "June 7-9, 2027",
    "date": "2027-01-18",
    "ends": "2027-01-19T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-01-11"
+    ],
+    [
+     "Paper",
+     "2027-01-18"
+    ]
+   ],
    "url": "https://hpdc.sci.utah.edu/2027/",
    "source": "ccf"
   },
@@ -2402,6 +2874,16 @@
    "when": "May 17-20, 2027",
    "date": "2026-11-05",
    "ends": "2026-11-06T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Regular papers; papers submitted by the deadline may be updated until November 6, 2026 23:59:59 AoE)",
+     "2026-11-05"
+    ],
+    [
+     "Paper (Regular papers; papers submitted by the deadline may be updated until November 6, 2026 23:59:59 AoE)",
+     "2026-11-05"
+    ]
+   ],
    "url": "https://hscc.acm.org/2027/",
    "source": "ccf"
   },
@@ -2418,6 +2900,16 @@
    "when": "May 24-28, 2027",
    "date": "2026-12-01",
    "ends": "2026-12-02T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (ToSC, Volume 2026, Issue 4 Submission deadline)",
+     "2026-09-01"
+    ],
+    [
+     "Paper (ToSC, Volume 2027, Issue 1 Submission deadline)",
+     "2026-12-01"
+    ]
+   ],
    "url": "https://fse.iacr.org/2027/",
    "source": "ccf"
   },
@@ -2450,6 +2942,16 @@
    "when": "June 30 - July 2, 2027",
    "date": "2026-12-14",
    "ends": "2026-12-15T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2026-12-07"
+    ],
+    [
+     "Paper",
+     "2026-12-14"
+    ]
+   ],
    "url": "https://icaps27.icaps-conference.org/",
    "source": "ccf"
   },
@@ -2480,6 +2982,16 @@
    "when": "July 12-15, 2027",
    "date": "2027-02-19",
    "ends": "2027-02-20T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-02-12"
+    ],
+    [
+     "Paper",
+     "2027-02-19"
+    ]
+   ],
    "url": "http://www.icccn.org/ICCCN27/",
    "source": "ccf"
   },
@@ -2496,6 +3008,16 @@
    "when": "October 5-7, 2027",
    "date": "2027-03-11",
    "ends": "2027-03-12T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-03-04"
+    ],
+    [
+     "Paper",
+     "2027-03-11"
+    ]
+   ],
    "url": "https://iccv.thecvf.com/Conferences/2027",
    "source": "ccf"
   },
@@ -2512,6 +3034,20 @@
    "when": "August 18 - 22, 2027",
    "date": "2027-03-05",
    "ends": "2027-03-06T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (Journal track; initial decision Jan 15, revised submission Apr 1)",
+     "2026-11-15"
+    ],
+    [
+     "Abstract (Conference track)",
+     "2027-02-26"
+    ],
+    [
+     "Paper (Conference track)",
+     "2027-03-05"
+    ]
+   ],
    "url": "https://icdar2027.org/",
    "source": "ccf"
   },
@@ -2528,6 +3064,16 @@
    "when": "July 5-8, 2027",
    "date": "2027-01-13",
    "ends": "2027-01-14T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-01-06"
+    ],
+    [
+     "Paper",
+     "2027-01-13"
+    ]
+   ],
    "url": "https://icdcs2027.icdcs.org/",
    "source": "ccf"
   },
@@ -2544,6 +3090,16 @@
    "when": "May 17-21, 2027",
    "date": "2026-11-11",
    "ends": "2026-11-11T17:00:00.000Z",
+   "dates": [
+    [
+     "Paper (first round; notification date is approximate)",
+     "2026-06-11"
+    ],
+    [
+     "Paper (second round; notification date is approximate)",
+     "2026-11-11"
+    ]
+   ],
    "url": "https://icde2027.github.io/",
    "source": "ccf"
   },
@@ -2654,6 +3210,16 @@
    "when": "August 2-4, 2027",
    "date": "2027-01-22",
    "ends": "2027-01-23T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-01-14"
+    ],
+    [
+     "Paper",
+     "2027-01-22"
+    ]
+   ],
    "url": "https://icml.cc/Conferences/2027",
    "source": "ccf"
   },
@@ -2702,6 +3268,16 @@
    "when": "April 25-26, 2027",
    "date": "2026-11-05",
    "ends": "2026-11-06T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2026-10-29"
+    ],
+    [
+     "Paper",
+     "2026-11-05"
+    ]
+   ],
    "url": "https://conf.researchr.org/home/icpc-2027",
    "source": "ccf"
   },
@@ -2732,6 +3308,16 @@
    "when": "October 4-6 and 14-15, 2027",
    "date": "2027-03-08",
    "ends": "2027-03-09T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (All dates tentative; March 1 is paper registration; author rebuttal May 17 (provisional, cutoff unspecified))",
+     "2027-03-01"
+    ],
+    [
+     "Paper (All dates tentative; March 1 is paper registration; author rebuttal May 17 (provisional, cutoff unspecified))",
+     "2027-03-08"
+    ]
+   ],
    "url": "https://www.icpr2027.com/",
    "source": "ccf"
   },
@@ -2762,6 +3348,16 @@
    "when": "June 5-8, 2027",
    "date": "2026-12-07",
    "ends": "2026-12-08T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2026-12-01"
+    ],
+    [
+     "Paper",
+     "2026-12-07"
+    ]
+   ],
    "url": "https://klab-ai3.github.io/ics2027/",
    "source": "ccf"
   },
@@ -2778,6 +3374,16 @@
    "when": "September 7-11, 2027",
    "date": "2027-02-26",
    "ends": "2027-02-27T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Research Papers Track)",
+     "2027-02-19"
+    ],
+    [
+     "Paper (Research Papers Track)",
+     "2027-02-26"
+    ]
+   ],
    "url": "https://conf.researchr.org/home/icsme-2027",
    "source": "ccf"
   },
@@ -2809,6 +3415,20 @@
    "place": "Edinburgh, Scotland",
    "date": "2027-01-15",
    "ends": "2027-01-16T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (1st Full-paper Deadline)",
+     "2026-05-15"
+    ],
+    [
+     "Paper (2nd Full-paper Deadline)",
+     "2026-09-15"
+    ],
+    [
+     "Paper (3rd Full-paper Deadline)",
+     "2027-01-15"
+    ]
+   ],
    "url": "https://www.icwsm.org/2027/",
    "source": "ccf"
   },
@@ -2824,6 +3444,16 @@
    "when": "June 21-24, 2027",
    "date": "2027-01-25",
    "ends": "2027-01-26T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Full and Short Papers; abstract deadline includes author information)",
+     "2027-01-18"
+    ],
+    [
+     "Paper (Full and Short Papers; abstract deadline includes author information)",
+     "2027-01-25"
+    ]
+   ],
    "url": "https://idc.acm.org/2027/",
    "source": "ccf"
   },
@@ -2840,6 +3470,16 @@
    "when": "August 7-13, 2027",
    "date": "2027-01-11",
    "ends": "2027-01-12T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Separate satellite event: August 15-17, 2027, Hengqin, China)",
+     "2027-01-04"
+    ],
+    [
+     "Paper (Separate satellite event: August 15-17, 2027, Hengqin, China)",
+     "2027-01-11"
+    ]
+   ],
    "url": "https://2027.ijcai.org/",
    "source": "ccf"
   },
@@ -2888,6 +3528,24 @@
    "when": "Oct 25-29, 2027",
    "date": "2027-04-07",
    "ends": "2027-04-08T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Cycle 1; rebuttal period January 26-February 2, 2027)",
+     "2026-11-10"
+    ],
+    [
+     "Paper (Cycle 1; rebuttal period January 26-February 2, 2027)",
+     "2026-11-17"
+    ],
+    [
+     "Abstract (Cycle 2)",
+     "2027-03-31"
+    ],
+    [
+     "Paper (Cycle 2)",
+     "2027-04-07"
+    ]
+   ],
    "url": "https://conferences.sigcomm.org/imc/2027/",
    "source": "ccf"
   },
@@ -2903,6 +3561,16 @@
    "when": "September 2-3, 2027",
    "date": "2027-01-15",
    "ends": "2027-01-16T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (Round 1)",
+     "2026-11-01"
+    ],
+    [
+     "Paper (Round 2)",
+     "2027-01-15"
+    ]
+   ],
    "url": "https://saiconference.com/IntelliSys",
    "source": "ccf"
   },
@@ -2918,6 +3586,16 @@
    "when": "August 23-27, 2027",
    "date": "2027-02-01",
    "ends": "2027-02-02T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-01-25"
+    ],
+    [
+     "Paper",
+     "2027-02-01"
+    ]
+   ],
    "url": "https://interact2027.org/",
    "source": "ccf"
   },
@@ -2966,6 +3644,24 @@
    "when": "June 5-9, 2027",
    "date": "2026-12-13",
    "ends": "2026-12-14T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Main Track; rebuttal/revision period: February 16-March 8, 2027)",
+     "2026-11-09"
+    ],
+    [
+     "Paper (Main Track; rebuttal/revision period: February 16-March 8, 2027)",
+     "2026-11-16"
+    ],
+    [
+     "Abstract (Industry Track; rebuttal period: February 15-26, 2027)",
+     "2026-12-06"
+    ],
+    [
+     "Paper (Industry Track; rebuttal period: February 15-26, 2027)",
+     "2026-12-13"
+    ]
+   ],
    "url": "https://iscaconf.org/isca2027/",
    "source": "ccf"
   },
@@ -2998,6 +3694,16 @@
    "when": "October 11-15, 2027",
    "date": "2027-03-15",
    "ends": "2027-03-16T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Tentative deadlines)",
+     "2027-03-08"
+    ],
+    [
+     "Paper (Tentative deadlines)",
+     "2027-03-15"
+    ]
+   ],
    "url": "https://www.ieeeismar.net/2027/",
    "source": "ccf"
   },
@@ -3029,6 +3735,16 @@
    "when": "May 9-11, 2027",
    "date": "2026-12-18",
    "ends": "2026-12-19T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2026-12-11"
+    ],
+    [
+     "Paper",
+     "2026-12-18"
+    ]
+   ],
    "url": "https://ispass.org/2027/",
    "source": "ccf"
   },
@@ -3059,6 +3775,16 @@
    "when": "September 7-10, 2027",
    "date": "2027-01-11",
    "ends": "2027-01-12T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-01-08"
+    ],
+    [
+     "Paper",
+     "2027-01-11"
+    ]
+   ],
    "url": "https://conf.researchr.org/home/issta-2027",
    "source": "ccf"
   },
@@ -3089,6 +3815,16 @@
    "when": "October 10-15, 2027",
    "date": "2027-04-09",
    "ends": "2027-04-10T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-03-05"
+    ],
+    [
+     "Paper",
+     "2027-04-09"
+    ]
+   ],
    "url": "https://www.itctestweek.org/",
    "source": "ccf"
   },
@@ -3105,7 +3841,42 @@
    "when": "June 7-9, 2027",
    "date": "2027-02-01",
    "ends": "2027-02-01T05:00:00.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-01-25"
+    ],
+    [
+     "Paper",
+     "2027-02-01"
+    ]
+   ],
    "url": "https://iwqos2027.ieee-iwqos.org/",
+   "source": "ccf"
+  },
+  {
+   "id": "ccf-jcc2027",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "JCC 2027",
+   "org": "International Conference on JointCloud Computing",
+   "place": "Oxford Brookes University, Oxford, UK",
+   "when": "June 8-11, 2027",
+   "date": "2027-02-01",
+   "ends": "2027-02-02T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Regular research papers)",
+     "2027-01-25"
+    ],
+    [
+     "Paper (Regular research papers)",
+     "2027-02-01"
+    ]
+   ],
+   "url": "https://ieee-cisose-congress.org/2027/jcc/",
    "source": "ccf"
   },
   {
@@ -3121,6 +3892,16 @@
    "when": "September 21-24, 2027",
    "date": "2027-04-28",
    "ends": "2027-04-29T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Main track; author response period: June 15-18, 2027)",
+     "2027-04-23"
+    ],
+    [
+     "Paper (Main track; author response period: June 15-18, 2027)",
+     "2027-04-28"
+    ]
+   ],
    "url": "https://kr.org/KR2027/",
    "source": "ccf"
   },
@@ -3137,6 +3918,16 @@
    "when": "June 21-24, 2027",
    "date": "2027-01-21",
    "ends": "2027-01-22T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-01-14"
+    ],
+    [
+     "Paper",
+     "2027-01-21"
+    ]
+   ],
    "url": "https://lics.siglog.org/lics27/",
    "source": "ccf"
   },
@@ -3169,6 +3960,16 @@
    "when": "September 28-30, 2027",
    "date": "2027-02-25",
    "ends": "2027-02-25T23:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-02-11"
+    ],
+    [
+     "Paper",
+     "2027-02-25"
+    ]
+   ],
    "url": "https://conferences.miccai.org/2027/en/",
    "source": "ccf"
   },
@@ -3199,6 +4000,24 @@
    "when": "December 13-17, 2027",
    "date": "2027-06-04",
    "ends": "2027-06-05T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Winter cycle)",
+     "2026-11-27"
+    ],
+    [
+     "Paper (Winter cycle)",
+     "2026-12-04"
+    ],
+    [
+     "Abstract (Summer cycle)",
+     "2027-05-28"
+    ],
+    [
+     "Paper (Summer cycle)",
+     "2027-06-04"
+    ]
+   ],
    "url": "https://middleware-conf.github.io/2027/",
    "source": "ccf"
   },
@@ -3229,6 +4048,24 @@
    "when": "March 30 - April 2, 2027",
    "date": "2026-11-19",
    "ends": "2026-11-20T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Research Track - First Round (extended))",
+     "2026-09-17"
+    ],
+    [
+     "Paper (Research Track - First Round (extended))",
+     "2026-09-17"
+    ],
+    [
+     "Abstract (Research Track - Second Round)",
+     "2026-11-19"
+    ],
+    [
+     "Paper (Research Track - Second Round)",
+     "2026-11-19"
+    ]
+   ],
    "url": "https://2027.acmmmsys.org",
    "source": "ccf"
   },
@@ -3244,6 +4081,16 @@
    "when": "September 20-23, 2027",
    "date": "2027-02-17",
    "ends": "2027-02-18T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-02-10"
+    ],
+    [
+     "Paper",
+     "2027-02-17"
+    ]
+   ],
    "url": "https://mobilehci.acm.org/2027/",
    "source": "ccf"
   },
@@ -3260,6 +4107,16 @@
    "when": "June 21-25, 2027",
    "date": "2026-12-04",
    "ends": "2026-12-05T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Acceptance is conditional on shepherding. March 6 is date-only; clock and time zone are repository defaults.)",
+     "2026-11-27"
+    ],
+    [
+     "Paper (Acceptance is conditional on shepherding. March 6 is date-only; clock and time zone are repository defaults.)",
+     "2026-12-04"
+    ]
+   ],
    "url": "https://www.sigmobile.org/mobisys/2027/",
    "source": "ccf"
   },
@@ -3275,6 +4132,16 @@
    "place": "Budapest, Hungary",
    "date": "2027-03-19",
    "ends": "2027-03-20T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-03-12"
+    ],
+    [
+     "Paper",
+     "2027-03-19"
+    ]
+   ],
    "url": "https://conf.researchr.org/home/models-2027",
    "source": "ccf"
   },
@@ -3303,6 +4170,16 @@
    "when": "June 1-5, 2027",
    "date": "2026-12-23",
    "ends": "2026-12-24T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (ARR Submission)",
+     "2026-10-12"
+    ],
+    [
+     "Paper (NAACL commitment after ARR meta-reviews; reviewed papers only)",
+     "2026-12-23"
+    ]
+   ],
    "url": "https://2027.naacl.org/",
    "source": "ccf"
   },
@@ -3319,6 +4196,16 @@
    "when": "June 13-16, 2027",
    "date": "2027-01-22",
    "ends": "2027-01-23T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-01-15"
+    ],
+    [
+     "Paper",
+     "2027-01-22"
+    ]
+   ],
    "url": "https://networking.ifip.org/2027/",
    "source": "ccf"
   },
@@ -3380,6 +4267,16 @@
    "when": "October 13-15, 2027",
    "date": "2027-04-07",
    "ends": "2027-04-08T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (Submission Deadline Round 1)",
+     "2026-10-14"
+    ],
+    [
+     "Paper (Submission Deadline Round 2)",
+     "2027-04-07"
+    ]
+   ],
    "url": "https://2027.splashcon.org/track/splashoopsla2027",
    "source": "ccf"
   },
@@ -3396,6 +4293,16 @@
    "when": "July 7-9, 2027",
    "date": "2026-12-08",
    "ends": "2026-12-08T22:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2026-12-01"
+    ],
+    [
+     "Paper",
+     "2026-12-08"
+    ]
+   ],
    "url": "https://www.usenix.org/conference/osdi27",
    "source": "ccf"
   },
@@ -3412,6 +4319,24 @@
    "when": "April 19-22, 2027",
    "date": "2026-11-09",
    "ends": "2026-11-10T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Journal track)",
+     "2026-09-01"
+    ],
+    [
+     "Paper (Journal track)",
+     "2026-09-08"
+    ],
+    [
+     "Abstract (Conference track)",
+     "2026-11-02"
+    ],
+    [
+     "Paper (Conference track)",
+     "2026-11-09"
+    ]
+   ],
    "url": "https://pacificvis2027.github.io/",
    "source": "ccf"
   },
@@ -3444,6 +4369,24 @@
    "when": "July 19-24, 2027",
    "date": "2027-02-28",
    "ends": "2027-03-01T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (Issue 1 Paper Submission Deadline)",
+     "2026-05-31"
+    ],
+    [
+     "Paper (Issue 2 Paper Submission Deadline)",
+     "2026-08-31"
+    ],
+    [
+     "Paper (Issue 3 Paper Submission Deadline)",
+     "2026-11-30"
+    ],
+    [
+     "Paper (Issue 4 Paper Submission Deadline)",
+     "2027-02-28"
+    ]
+   ],
    "url": "https://petsymposium.org/cfp27.php",
    "source": "ccf"
   },
@@ -3489,6 +4432,24 @@
    "when": "June 13-18, 2027",
    "date": "2026-12-10",
    "ends": "2026-12-11T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (First Submission Cycle)",
+     "2026-05-23"
+    ],
+    [
+     "Paper (First Submission Cycle)",
+     "2026-05-30"
+    ],
+    [
+     "Abstract (Second Submission Cycle)",
+     "2026-12-03"
+    ],
+    [
+     "Paper (Second Submission Cycle)",
+     "2026-12-10"
+    ]
+   ],
    "url": "https://2027.sigmod.org/",
    "source": "ccf"
   },
@@ -3505,6 +4466,24 @@
    "when": "June 17-23, 2028",
    "date": "2027-06-02",
    "ends": "2027-06-03T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (First Submission Cycle)",
+     "2027-05-26"
+    ],
+    [
+     "Paper (First Submission Cycle)",
+     "2027-06-02"
+    ],
+    [
+     "Abstract (Second Submission Cycle)",
+     "2027-12-01"
+    ],
+    [
+     "Paper (Second Submission Cycle)",
+     "2027-12-08"
+    ]
+   ],
    "url": "https://2028.sigmod.org/calls/pods-research/",
    "source": "ccf"
   },
@@ -3536,6 +4515,16 @@
    "when": "August 23-27, 2027",
    "date": "2027-03-01",
    "ends": "2027-03-02T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Research Papers)",
+     "2027-02-22"
+    ],
+    [
+     "Paper (Research Papers)",
+     "2027-03-01"
+    ]
+   ],
    "url": "https://conf.researchr.org/home/RE-2027",
    "source": "ccf"
   },
@@ -3552,6 +4541,16 @@
    "when": "May 17-20, 2027",
    "date": "2026-11-04",
    "ends": "2026-11-05T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2026-10-28"
+    ],
+    [
+     "Paper",
+     "2026-11-04"
+    ]
+   ],
    "url": "https://recomb.org/recomb2027/",
    "source": "ccf"
   },
@@ -3568,6 +4567,16 @@
    "when": "August 23-27, 2027",
    "date": "2027-04-08",
    "ends": "2027-04-09T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-04-01"
+    ],
+    [
+     "Paper",
+     "2027-04-08"
+    ]
+   ],
    "url": "https://recsys.acm.org/recsys27/",
    "source": "ccf"
   },
@@ -3584,6 +4593,16 @@
    "when": "April 12-15, 2027",
    "date": "2026-11-12",
    "ends": "2026-11-13T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Regular research papers; abstract submission is optional)",
+     "2026-11-05"
+    ],
+    [
+     "Paper (Regular research papers; abstract submission is optional)",
+     "2026-11-12"
+    ]
+   ],
    "url": "https://2027.refsq.org/",
    "source": "ccf"
   },
@@ -3632,6 +4651,16 @@
    "when": "July 19-21, 2027",
    "date": "2027-02-12",
    "ends": "2027-02-13T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (First Cycle)",
+     "2026-11-04"
+    ],
+    [
+     "Paper (Second Cycle)",
+     "2027-02-12"
+    ]
+   ],
    "url": "https://www.sacmat.org/2027/",
    "source": "ccf"
   },
@@ -3663,6 +4692,16 @@
    "when": "July 5-9, 2027",
    "date": "2027-02-22",
    "ends": "2027-02-23T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-02-15"
+    ],
+    [
+     "Paper",
+     "2027-02-22"
+    ]
+   ],
    "url": "https://satisfiability.org/SAT27/",
    "source": "ccf"
   },
@@ -3679,6 +4718,16 @@
    "when": "November 14-19, 2027",
    "date": "2027-04-01",
    "ends": "2027-04-02T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-03-25"
+    ],
+    [
+     "Paper",
+     "2027-04-01"
+    ]
+   ],
    "url": "https://sc27.supercomputing.org/",
    "source": "ccf"
   },
@@ -3726,6 +4775,16 @@
    "when": "October 15-18, 2027",
    "date": "2027-02-01",
    "ends": "2027-02-02T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (Full Paper Submission deadline (Cycle 1))",
+     "2027-02-01"
+    ],
+    [
+     "Paper (Full Paper Submission deadline (Cycle 2))",
+     "2027-04-15"
+    ]
+   ],
    "url": "https://securecomm.eai-conferences.org/2027/",
    "source": "ccf"
   },
@@ -3742,6 +4801,24 @@
    "when": "May 17-20, 2027",
    "date": "2026-11-05",
    "ends": "2026-11-06T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (1st deadline)",
+     "2026-05-29"
+    ],
+    [
+     "Paper (1st deadline)",
+     "2026-06-05"
+    ],
+    [
+     "Abstract (2nd deadline)",
+     "2026-10-29"
+    ],
+    [
+     "Paper (2nd deadline)",
+     "2026-11-05"
+    ]
+   ],
    "url": "https://sensys.acm.org/2027/",
    "source": "ccf"
   },
@@ -3788,6 +4865,16 @@
    "when": "August 8 - 12, 2027",
    "date": "2027-01-28",
    "ends": "2027-01-28T22:00:00.000Z",
+   "dates": [
+    [
+     "Abstract (Submissions form & conflicts / paper deadline (upload deadline Jan 29))",
+     "2027-01-21"
+    ],
+    [
+     "Paper (Submissions form & conflicts / paper deadline (upload deadline Jan 29))",
+     "2027-01-28"
+    ]
+   ],
    "url": "https://s2027.siggraph.org/",
    "source": "ccf"
   },
@@ -3818,6 +4905,16 @@
    "when": "July 20-22, 2027",
    "date": "2027-01-21",
    "ends": "2027-01-22T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-01-14"
+    ],
+    [
+     "Paper",
+     "2027-01-21"
+    ]
+   ],
    "url": "https://sigir2027.org/",
    "source": "ccf"
   },
@@ -3834,6 +4931,24 @@
    "when": "August 1-5, 2027",
    "date": "2027-01-25",
    "ends": "2027-01-26T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (1st round of 2 total rounds)",
+     "2026-07-19"
+    ],
+    [
+     "Paper (1st round of 2 total rounds)",
+     "2026-07-26"
+    ],
+    [
+     "Abstract (2nd round of 2 total rounds)",
+     "2027-01-18"
+    ],
+    [
+     "Paper (2nd round of 2 total rounds)",
+     "2027-01-25"
+    ]
+   ],
    "url": "https://kdd2027.kdd.org/",
    "source": "ccf"
   },
@@ -3850,6 +4965,32 @@
    "when": "June 7-10, 2027",
    "date": "2027-01-11",
    "ends": "2027-01-12T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (summer round)",
+     "2026-07-03"
+    ],
+    [
+     "Paper (summer round)",
+     "2026-07-10"
+    ],
+    [
+     "Abstract (fall round)",
+     "2026-10-02"
+    ],
+    [
+     "Paper (fall round)",
+     "2026-10-09"
+    ],
+    [
+     "Abstract (winter round)",
+     "2027-01-04"
+    ],
+    [
+     "Paper (winter round)",
+     "2027-01-11"
+    ]
+   ],
    "url": "https://www.sigmetrics.org/sigmetrics2027/",
    "source": "ccf"
   },
@@ -3866,6 +5007,40 @@
    "when": "June 17-23, 2028",
    "date": "2027-01-17",
    "ends": "2027-01-18T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (round 1)",
+     "2027-01-10"
+    ],
+    [
+     "Paper (round 1)",
+     "2027-01-17"
+    ],
+    [
+     "Abstract (round 2)",
+     "2027-04-10"
+    ],
+    [
+     "Paper (round 2)",
+     "2027-04-17"
+    ],
+    [
+     "Abstract (round 3)",
+     "2027-07-10"
+    ],
+    [
+     "Paper (round 3)",
+     "2027-07-17"
+    ],
+    [
+     "Abstract (round 4)",
+     "2027-10-10"
+    ],
+    [
+     "Paper (round 4)",
+     "2027-10-17"
+    ]
+   ],
    "url": "https://2028.sigmod.org/",
    "source": "ccf"
   },
@@ -3881,6 +5056,16 @@
    "when": "June 21-25, 2027",
    "date": "2027-03-08",
    "ends": "2027-03-09T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Abstract submission is a soft deadline)",
+     "2027-03-01"
+    ],
+    [
+     "Paper (Abstract submission is a soft deadline)",
+     "2027-03-08"
+    ]
+   ],
    "url": "https://smiconf.github.io/2027/",
    "source": "ccf"
   },
@@ -3914,6 +5099,16 @@
    "when": "August 8-10, 2027",
    "date": "2027-02-25",
    "ends": "2027-02-26T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Mandatory paper registration requires title and abstract, not a PDF.)",
+     "2027-02-18"
+    ],
+    [
+     "Paper (Mandatory paper registration requires title and abstract, not a PDF.)",
+     "2027-02-25"
+    ]
+   ],
    "url": "https://www.usenix.org/conference/soups2027",
    "source": "ccf"
   },
@@ -3930,6 +5125,24 @@
    "when": "May 17-19, 2027",
    "date": "2026-11-17",
    "ends": "2026-11-18T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (First Paper submission deadline)",
+     "2026-06-04"
+    ],
+    [
+     "Paper (First Paper submission deadline)",
+     "2026-06-11"
+    ],
+    [
+     "Abstract (Second Paper submission deadline)",
+     "2026-11-10"
+    ],
+    [
+     "Paper (Second Paper submission deadline)",
+     "2026-11-17"
+    ]
+   ],
    "url": "https://sp2027.ieee-security.org/index.html",
    "source": "ccf"
   },
@@ -3946,6 +5159,24 @@
    "when": "June 5 - June 11, 2027",
    "date": "2027-01-29",
    "ends": "2027-01-30T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Cycle 1)",
+     "2026-09-18"
+    ],
+    [
+     "Paper (Cycle 1)",
+     "2026-09-25"
+    ],
+    [
+     "Abstract (Cycle 2)",
+     "2027-01-22"
+    ],
+    [
+     "Paper (Cycle 2)",
+     "2027-01-29"
+    ]
+   ],
    "url": "https://spaa.acm.org/",
    "source": "ccf"
   },
@@ -3962,6 +5193,16 @@
    "when": "June 21-25, 2027",
    "date": "2027-02-07",
    "ends": "2027-02-08T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (First review notification: Mar 26, 2027; revised paper due: Apr 23, 2027)",
+     "2027-01-31"
+    ],
+    [
+     "Paper (First review notification: Mar 26, 2027; revised paper due: Apr 23, 2027)",
+     "2027-02-07"
+    ]
+   ],
    "url": "https://spmconf2027.github.io/",
    "source": "ccf"
   },
@@ -3978,6 +5219,24 @@
    "when": "August 9-11, 2027",
    "date": "2027-04-11",
    "ends": "2027-04-12T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Round 1; Regular research papers; extended from November 29 / December 6, 2026; notification January 2027 (TBD))",
+     "2026-12-13"
+    ],
+    [
+     "Paper (Round 1; Regular research papers; extended from November 29 / December 6, 2026; notification January 2027 (TBD))",
+     "2026-12-19"
+    ],
+    [
+     "Abstract (Round 2; Regular research papers; notification June 2027 (TBD))",
+     "2027-04-04"
+    ],
+    [
+     "Paper (Round 2; Regular research papers; notification June 2027 (TBD))",
+     "2027-04-11"
+    ]
+   ],
    "url": "https://sstdconf27.github.io/",
    "source": "ccf"
   },
@@ -4039,6 +5298,16 @@
    "when": "October 27-29, 2027",
    "date": "2027-04-07",
    "ends": "2027-04-08T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-03-31"
+    ],
+    [
+     "Paper",
+     "2027-04-07"
+    ]
+   ],
    "url": "https://uist.acm.org/2027/",
    "source": "ccf"
   },
@@ -4055,6 +5324,24 @@
    "when": "August 11-13, 2027",
    "date": "2027-01-26",
    "ends": "2027-01-27T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Cycle 1 Deadline)",
+     "2026-08-18"
+    ],
+    [
+     "Paper (Cycle 1 Deadline)",
+     "2026-08-25"
+    ],
+    [
+     "Abstract (Cycle 2 Deadline)",
+     "2027-01-19"
+    ],
+    [
+     "Paper (Cycle 2 Deadline)",
+     "2027-01-26"
+    ]
+   ],
    "url": "https://www.usenix.org/conference/usenixsecurity27",
    "source": "ccf"
   },
@@ -4071,6 +5358,16 @@
    "when": "November 7-12, 2027",
    "date": "2027-03-31",
    "ends": "2027-04-01T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-03-21"
+    ],
+    [
+     "Paper",
+     "2027-03-31"
+    ]
+   ],
    "url": "https://ieeevis.org/year/2027/welcome/",
    "source": "ccf"
   },
@@ -4087,6 +5384,104 @@
    "when": "August 23 - August 27, 2027",
    "date": "2027-01-01",
    "ends": "2027-01-01T17:00:00.000Z",
+   "dates": [
+    [
+     "Abstract (Round 1)",
+     "2026-03-25"
+    ],
+    [
+     "Paper (Round 1)",
+     "2026-04-01"
+    ],
+    [
+     "Abstract (Round 2)",
+     "2026-04-25"
+    ],
+    [
+     "Paper (Round 2)",
+     "2026-05-01"
+    ],
+    [
+     "Abstract (Round 3)",
+     "2026-05-25"
+    ],
+    [
+     "Paper (Round 3)",
+     "2026-06-01"
+    ],
+    [
+     "Abstract (Round 4)",
+     "2026-06-25"
+    ],
+    [
+     "Paper (Round 4)",
+     "2026-07-01"
+    ],
+    [
+     "Abstract (Round 5)",
+     "2026-07-25"
+    ],
+    [
+     "Paper (Round 5)",
+     "2026-08-01"
+    ],
+    [
+     "Abstract (Round 6)",
+     "2026-08-25"
+    ],
+    [
+     "Paper (Round 6)",
+     "2026-09-01"
+    ],
+    [
+     "Abstract (Round 7)",
+     "2026-09-25"
+    ],
+    [
+     "Paper (Round 7)",
+     "2026-10-01"
+    ],
+    [
+     "Abstract (Round 8)",
+     "2026-10-25"
+    ],
+    [
+     "Paper (Round 8)",
+     "2026-11-01"
+    ],
+    [
+     "Abstract (Round 9)",
+     "2026-11-25"
+    ],
+    [
+     "Paper (Round 9)",
+     "2026-12-01"
+    ],
+    [
+     "Abstract (Round 10)",
+     "2026-12-25"
+    ],
+    [
+     "Paper (Round 10)",
+     "2027-01-01"
+    ],
+    [
+     "Abstract (Round 11)",
+     "2027-01-25"
+    ],
+    [
+     "Paper (Round 11)",
+     "2027-02-01"
+    ],
+    [
+     "Abstract (Round 12)",
+     "2027-02-25"
+    ],
+    [
+     "Paper (Round 12)",
+     "2027-03-01"
+    ]
+   ],
    "url": "https://www.vldb.org/2027/",
    "source": "ccf"
   },
@@ -4116,6 +5511,16 @@
    "when": "July 13-16, 2027",
    "date": "2027-02-05",
    "ends": "2027-02-06T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract",
+     "2027-01-29"
+    ],
+    [
+     "Paper",
+     "2027-02-05"
+    ]
+   ],
    "url": "https://2027.worldhaptics.org/",
    "source": "ccf"
   },
@@ -4162,6 +5567,20 @@
    "when": "February 16 - 18, 2027",
    "date": "2026-11-17",
    "ends": "2026-11-18T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Full Paper)",
+     "2026-08-17"
+    ],
+    [
+     "Paper (Full Paper)",
+     "2026-08-24"
+    ],
+    [
+     "Paper (Short Paper)",
+     "2026-11-17"
+    ]
+   ],
    "url": "https://wsdm-conference.org/2027/",
    "source": "ccf"
   },
@@ -4318,6 +5737,7 @@
    "when": "25-28 October 2027",
    "date": "2027-03-31",
    "ends": "2027-04-01T11:59:59.000Z",
+   "about": "IEEE International Conference on Communications, Control, and Computing Technologies for Smart Grids (SmartGridComm) focuses on all communications aspects related to the Smart Grid initiative, an initiative aimed at modernizing and optimizing the power grid to make it more reliable, efficient, secure, and environmentally neutral. Key topics include data analytics, privacy and security, control and operations, communications and networking, and power line communications. The conference features symposia on enabling two-way energy and information flow, faster fault isolation and power outage restoration, renewable energy integration, and consumer energy optimization tools.",
    "url": "https://sgc2027.ieee-smartgridcomm.org/",
    "source": "comsoc"
   },
@@ -4334,6 +5754,7 @@
    "when": "1-3 November 2027",
    "date": "2027-06-08",
    "ends": "2027-06-09T11:59:59.000Z",
+   "about": "IEEE International Conference on E-health Networking, Application & Services (Healthcom) brings together professionals in the healthcare field to explore the transformative power of AI and digital health in revolutionizing healthcare delivery. The program features distinguished keynotes, technical sessions, panels, and workshops on topics such as telemedicine, mobile health apps, wearable devices, data analytics, interoperability, and privacy concerns. HealthCom is the perfect platform to collaborate, learn, and shape the future of eHealth.",
    "url": "https://healthcom2027.ieee-healthcom.org/",
    "source": "comsoc"
   },
@@ -4350,6 +5771,7 @@
    "when": "15-18 June 2027",
    "date": "2026-11-30",
    "ends": "2026-12-01T11:59:59.000Z",
+   "about": "IEEE International Conference on High-Performance Switching and Routing (HPSR) focuses on the latest advancements in switching and routing technologies.The program features distinguished keynotes, technical sessions, panels, and workshops on topics such as distributed in-network computing, performance evaluation of wireless networks, all-photonics networks, and cutting-edge network technologies. HPSR brings professionals together to collaborate, learn, and shape the future of high-performance networking.",
    "url": "https://hpsr2027.ieee-hpsr.org/",
    "source": "comsoc"
   },
@@ -4366,6 +5788,7 @@
    "when": "14-16 June 2027",
    "date": "2026-12-30",
    "ends": "2026-12-31T11:59:59.000Z",
+   "about": "IEEE International Conference on Machine Learning for Communication and Networking (ICMLCN) brings together researchers from the disciplines of Machine Learning (ML) and Communication and Networking to focus on the latest advancements in machine learning for communication systems and networks. The program features distinguished keynotes, technical sessions, panels, and workshops on topics such as distributed machine learning, communication protocols for ML services, and AI-driven network optimization.",
    "url": "https://icmlcn2027.ieee-icmlcn.org/",
    "source": "comsoc"
   },
@@ -4382,6 +5805,7 @@
    "when": "28 June - 2 July 2027",
    "date": "2027-01-15",
    "ends": "2027-01-16T11:59:59.000Z",
+   "about": "IEEE Conference on Network Softwarization (NetSoft) addresses the challenges raised by the overall transformation trend, which is deeply impacting and bridging Telecom and IT industries. NetSoft focuses on transforming network infrastructure through software-defined networking, network function virtualization, and service function chaining. This conference covers key topics such as network architectures, service deployment, AI and automation, and security and reliability.",
    "url": "https://netsoft2027.ieee-netsoft.org/",
    "source": "comsoc"
   },
@@ -4398,6 +5822,7 @@
    "when": "5-8 July 2027",
    "date": "2027-02-26",
    "ends": "2027-02-27T11:59:59.000Z",
+   "about": "Held annually in various countries around the Mediterranean, IEEE International Mediterranean Conference on Communications and Networking (MeditCom) gathers visionary researchers in academia and industry from all over the world to the shores of the Mediterranean Sea. IEEE MeditCom features a comprehensive and timely technical program addressing the hottest topics in communications and networking, soliciting researchers in industry and academia to submit papers on a wide range of research subjects, encompassing theoretical and applied research. Key topics include 5G/6G mobile systems, AI and machine learning in wireless communications, software-defined networks, network virtualization, cloud and edge computing, IoT, cybersecurity, and vehicular networks.",
    "url": "https://meditcom2027.ieee-meditcom.org/",
    "source": "comsoc"
   },
@@ -4414,6 +5839,7 @@
    "when": "17-20 May 2027",
    "date": "2026-12-07",
    "ends": "2026-12-08T11:59:59.000Z",
+   "about": "IEEE International Symposium on Dynamic Spectrum Access Networks (DySPAN) brings together technologists from industry, academia, and government to discuss the latest advancements in spectrum technology and policy. The program features distinguished keynotes, technical sessions, panels, and workshops on topics such as spectrum management, AI-driven wireless, next-gen connectivity, and more.",
    "url": "https://dyspan2027.ieee-dyspan.org/",
    "source": "comsoc"
   },
@@ -4430,6 +5856,7 @@
    "when": "27-29 October 2027",
    "date": "2027-06-15",
    "ends": "2027-06-16T11:59:59.000Z",
+   "about": "IEEE International Symposium on the Internet of Sounds (IS2) explores the intersection of Sound and Music Computing and the Internet of Things. It covers technologies, algorithms, and applications for sound processing and transmission. The symposium features presentations, panels, and demonstrations from leading experts, fostering knowledge exchange and networking.",
    "url": "https://internetofsounds2027.ieee-internetofsounds.org/",
    "source": "comsoc"
   },
@@ -4446,6 +5873,7 @@
    "when": "7-10 September 2027",
    "date": "2027-03-12",
    "ends": "2027-03-13T11:59:59.000Z",
+   "about": "IEEE International Symposium on Personal, Indoor and Mobile Radio Communications (PIMRC) brings together leading researchers and professionals in the cellular, PCS, wireless LAN, and mobile data industries to discuss key topics such as AI and machine learning in communications, channel modeling, cooperative communications, integrated sensing, millimeter wave and terahertz communications, multi-user communications, optical wireless communications, physical layer security, and quantum communications.",
    "url": "https://pimrc2027.ieee-pimrc.org/",
    "source": "comsoc"
   },
@@ -4519,6 +5947,7 @@
    "when": "28-30 April 2027",
    "date": "2026-11-28",
    "ends": "2026-11-29T11:59:59.000Z",
+   "about": "The IEEE Latin American Conference on Internet of Things (IEEE LatinIoT) is envisioned as a key platform for advancing the development of IoT systems across Latin America and the Caribbean. It connects academia, industry, and policymakers to foster strategic partnerships and exchange ideas that strengthen the IoT ecosystem.",
    "url": "https://latiniot2027.iot.ieee.org/",
    "source": "comsoc"
   },
@@ -4690,6 +6119,7 @@
    "when": "12 May 2027",
    "date": "2027-01-10",
    "ends": "2027-01-11T11:59:59.000Z",
+   "about": "IEEE Vehicular Networking Conference (VNC) is focused on advancing vehicular communication technology. This conference brings together researchers, professionals, and practitioners to discuss key topics such as V2X communications, connected and automated driving, network softwarization, AI and machine learning applications, security and privacy, integrated sensing and communication, and next-generation network architectures.",
    "url": "https://vnc2027.ieee-vnc.org/",
    "source": "comsoc"
   },
@@ -4705,6 +6135,7 @@
    "when": "2-4 March 2027",
    "date": "2026-11-06",
    "ends": "2026-11-07T11:59:59.000Z",
+   "about": "IEEE Virtual Conference on Communications (VCC) focuses on advancements in vehicular communication technologies. Key topics include cooperative and autonomous driving, vehicular networking, and communication protocols. The conference features presentations from leading researchers and industry experts, fostering knowledge exchange and networking.",
    "url": "https://vcc2027.ieee-vcc.org/",
    "source": "comsoc"
   },
@@ -4766,6 +6197,7 @@
    "when": "26-29 July 2027",
    "date": "2027-03-01",
    "ends": "2027-03-02T11:59:59.000Z",
+   "about": "IEEE World Forum on Internet of Things (WF-IoT) seeks to investigate how progress in technologies and applications of Internet of Things can be nurtured and cultivated for the benefit of society. This conference brings together industry leaders, researchers, and practitioners to discuss key topics such as IoT sensing and communication, AI and machine learning applications, security and privacy, edge computing, IoT data management, smart cities, and sustainable IoT solutions.",
    "url": "https://wfiot2027.iot.ieee.org/",
    "source": "comsoc"
   },
@@ -6515,22 +7947,6 @@
    "org": "IEEE Computer Society",
    "when": "2 - 4 August 2027",
    "place": "College Park, Maryland, USA",
-   "source": "ieee-cs"
-  },
-  {
-   "id": "ieee-cs-cfp-ieee-jcc",
-   "publisher": "IEEE",
-   "date": "2027-01-25",
-   "ends": "2027-01-26T11:59:59.000Z",
-   "url": "https://www.computer.org/conferences/cfp-ieee-jcc",
-   "kind": "conferences",
-   "groups": [
-    "more"
-   ],
-   "title": "IEEE JCC",
-   "org": "IEEE Computer Society",
-   "when": "8-11 June 2027",
-   "place": "Oxford Brookes University, Oxford, United Kingdom",
    "source": "ieee-cs"
   },
   {

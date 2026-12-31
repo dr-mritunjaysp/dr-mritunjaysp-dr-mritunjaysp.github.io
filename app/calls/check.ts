@@ -16,6 +16,7 @@ export const stages = [
   { id: "conferences", name: "Conferences", step: "Reading conference dates", seconds: 2 },
   { id: "openings", name: "PhD and jobs", step: "Reading PhD, postdoc and job openings", seconds: 9 },
   { id: "funding", name: "Funding", step: "Reading research funding", seconds: 2 },
+  { id: "details", name: "Details", step: "Reading the details of new calls", seconds: 20 },
   { id: "save", name: "Saving", step: "Saving the list", seconds: 3 },
 ] as const;
 

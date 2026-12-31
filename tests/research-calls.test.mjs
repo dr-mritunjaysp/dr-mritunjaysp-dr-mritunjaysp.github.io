@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { nextCheck, forRow, sections, sortCalls, stateOf } from "../app/calls/model.ts";
+import { nextCheck, sections, sortCalls, stateOf } from "../app/calls/model.ts";
 import { moment, readSeries } from "../scripts/calls/ccf.mjs";
 import { readCalendar, readComputerSociety, readComSoc, readConference } from "../scripts/calls/ieee.mjs";
 import { percentOf, stageOf, stages } from "../app/calls/check.ts";
 import { readGrants } from "../scripts/calls/grants-gov.mjs";
 import { readAcademicJobs, sortOf } from "../scripts/calls/openings.mjs";
+import { blocks } from "../scripts/calls/details.mjs";
 import { day, inIndia } from "../scripts/calls/shared.mjs";
 import { isChallenge, readCollections, readJournal } from "../scripts/calls/springer.mjs";
 import { collect, tidy, readable, record } from "../scripts/update-research-calls.mjs";
@@ -21,14 +22,9 @@ test("a call is green until its last moment and red after it", () => {
   assert.equal(stateOf({ kind: "issues" }, now).state, "unknown");
 });
 
-test("open calls come first, nearest date on top, and a row keeps some closed ones", () => {
+test("open calls come first, nearest date on top", () => {
   const calls = ["2027-03-01", "2027-01-01", "2027-02-01", "2026-12-01"].map((date) => ({ kind: "issues", title: date, ends: `${date}T00:00:00Z` }));
   assert.deepEqual(sortCalls(calls, now).map((call) => call.title), ["2027-02-01", "2027-03-01", "2027-01-01", "2026-12-01"]);
-  const many = Array.from({ length: 40 }, () => calls[0]).concat(calls[1]);
-  assert.equal(forRow(many, now).length, 18);
-  assert.equal(forRow(many, now)[4].title, "2027-01-01");
-  const shown = forRow(calls, now).map((call) => call.title);
-  assert.equal(new Set(shown).size, 4);
 });
 
 test("dates and time zones are read", () => {
@@ -193,4 +189,11 @@ test("a visitor's list becomes a calendar file with whole days", async () => {
   assert.match(file.replace(/\r\n /g, ""), /SUMMARY:Closes: Edge\\, cloud\\; and/);
   assert.equal(file.match(/BEGIN:VEVENT/g).length, 1);
   assert.ok(file.split("\r\n").every((line) => line.length <= 75));
+});
+
+test("the text of an official page becomes headings, paragraphs and lists", () => {
+  assert.deepEqual(blocks('<h2>Scope</h2><p>Secure <b>networks</b></p><ul><li>5G</li><li>6G</li></ul><script>x()</script><h3>End</h3>'), {
+    text: [["h", "Scope"], ["p", "Secure networks"], ["l", ["5G", "6G"]]],
+  });
+  assert.equal(blocks(`<p>${"word ".repeat(2000)}</p>`).more, true);
 });

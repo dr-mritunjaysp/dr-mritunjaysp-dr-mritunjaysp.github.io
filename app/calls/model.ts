@@ -21,6 +21,11 @@ export type Call = {
   date?: string;
   /** The moment after which the call is closed. */
   ends?: string;
+  /** Every date by name, YYYY-MM-DD, when there are several. */
+  dates?: [string, string][];
+  /** What the conference is about, from its official page. */
+  about?: string;
+  impactYear?: number;
   /** Money offered, as printed. */
   amount?: string;
   /** The day applications start, YYYY-MM-DD, when that is still to come. */
@@ -30,52 +35,69 @@ export type Call = {
   source: string;
 };
 
+/** What the official page of a call says, as scripts/research-details.mjs writes it. */
+export type Details = {
+  facts?: [string, string][];
+  dates?: [string, string][];
+  text: (["h" | "p", string] | ["l", string[]])[];
+  /** The official page goes on. */
+  more?: boolean;
+};
+
 export type Source = { id: string; name: string; url: string; ok: boolean; checked: string; count: number };
 /** One check: when it ended, what it read and how many entries were new. */
 export type Check = { at: string; read: string[]; failed: string[]; added: number };
 export type Calls = { updated: string; checks?: Check[]; sources: Source[]; items: Call[] };
 
-export const sections: { kind: Kind; name: string; rows: { id: string; name: string }[] }[] = [
+export const sections: { kind: Kind; name: string; /** What a visitor wants to do. */ goal: string; /** How the entries are counted. */ noun: string; rows: { id: string; name: string }[] }[] = [
   {
     kind: "issues",
     name: "Special issues",
+    goal: "Publish a paper",
+    noun: "special issues",
     rows: [
       { id: "ieee", name: "IEEE" },
       { id: "elsevier", name: "Elsevier" },
       { id: "springer", name: "Springer" },
-      { id: "other", name: "Other publishers" },
+      { id: "other", name: "Others" },
     ],
   },
   {
     kind: "conferences",
     name: "Conferences",
+    goal: "Attend a conference",
+    noun: "conferences",
     rows: [
       { id: "india", name: "In India" },
       { id: "astar", name: "Rank A*" },
       { id: "a", name: "Rank A" },
       { id: "b", name: "Rank B" },
-      { id: "more", name: "Rank C and unranked" },
+      { id: "more", name: "Others" },
     ],
   },
   {
     kind: "openings",
     name: "PhD, postdoc and jobs",
+    goal: "Find a PhD or a job",
+    noun: "positions",
     rows: [
       { id: "india", name: "In India" },
-      { id: "phd", name: "PhD admissions" },
-      { id: "postdoc", name: "Postdoc positions" },
-      { id: "jobs", name: "Faculty and research jobs" },
+      { id: "phd", name: "PhD" },
+      { id: "postdoc", name: "Postdoc" },
+      { id: "jobs", name: "Jobs" },
     ],
   },
   {
     kind: "funding",
     name: "Funding",
+    goal: "Get funding",
+    noun: "grants",
     rows: [
-      { id: "india", name: "Grants in India" },
+      { id: "india", name: "In India" },
       { id: "fellowships", name: "Fellowships" },
-      { id: "travel", name: "Travel grants" },
-      { id: "world", name: "International grants" },
-      { id: "us", name: "United States agencies" },
+      { id: "travel", name: "Travel" },
+      { id: "world", name: "International" },
+      { id: "us", name: "US agencies" },
     ],
   },
 ];
@@ -108,13 +130,14 @@ export function sortCalls(calls: Call[], now: number): Call[] {
   });
 }
 
-/** Cards for a moving row: mostly open calls, with one of the latest closed ones after every four. */
-export function forRow(sorted: Call[], now: number, most = 18): Call[] {
-  const closed = sorted.filter((call) => stateOf(call, now).state === "closed");
-  const live = sorted.filter((call) => stateOf(call, now).state !== "closed");
-  const keep = Math.min(closed.length, Math.max(3, most - live.length));
-  const shown = live.slice(0, most - keep);
-  return [...shown.flatMap((call, place) => ((place + 1) % 4 ? [call] : [call, ...closed.slice((place + 1) / 4 - 1, (place + 1) / 4)])), ...closed.slice(Math.floor(shown.length / 4), keep)];
+/** "Last day", "1 day left", "12 days left" or "Closed". */
+export const timeLeft = (call: Call, now: number) => stateOf(call, now).label.replace(/^Open, /, "").replace(/^\w/, (sign) => sign.toUpperCase());
+
+/** What sets a call apart: its impact factor, its rank or the money. */
+export function meritOf(call: Call): string | undefined {
+  if (call.impactFactor !== undefined) return `Impact factor ${call.impactFactor}`;
+  if (call.rank) return `CORE rank ${call.rank}`;
+  return call.amount ?? (call.citeScore !== undefined ? `CiteScore ${call.citeScore}` : undefined);
 }
 
 const HOUR = 3_600_000;

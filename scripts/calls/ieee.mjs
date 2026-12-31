@@ -102,6 +102,7 @@ export function readConference(html, url) {
     when: between(event.startDate, event.endDate),
     date,
     ends: endOf(date),
+    about: words(event.description) || undefined,
     url: /^https?:/.test(site ?? "") ? site : new URL(url, COMSOC).href,
   };
 }

@@ -17,6 +17,18 @@ export function moment(text, zone = "UTC-12") {
 
 const rows = { "A*": "astar", A: "a", B: "b" };
 
+/** Every date of an edition by name, when it has more than one. */
+function steps({ timeline = [] }) {
+  const all = timeline.flatMap((step, place) => {
+    const round = step.comment ?? (timeline.length > 1 ? `Round ${place + 1}` : "");
+    const name = (what) => (round ? `${what} (${round})` : what);
+    return [["Abstract", step.abstract_deadline], ["Paper", step.deadline]]
+      .map(([what, date]) => [name(what), /^\d{4}-\d{2}-\d{2}/.exec(String(date ?? ""))?.[0]])
+      .filter(([, date]) => date);
+  });
+  return all.length > 1 ? all : undefined;
+}
+
 /** One entry for each yearly edition whose date is ahead, or passed in the last 60 days, or whose meeting is still to come. */
 export function readSeries(series, now) {
   return (series.confs ?? []).flatMap((edition) => {
@@ -41,6 +53,7 @@ export function readSeries(series, now) {
       when: /^(tbd|tba)$/i.test(edition.date ?? "") ? undefined : edition.date,
       date: next?.text.slice(0, 10),
       ends: next?.ends,
+      dates: steps(edition),
       url: edition.link,
     }];
   });
