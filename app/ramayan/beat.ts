@@ -3,10 +3,11 @@
  *  The beats were measured beforehand and come with the song, so the sound itself stays untouched and phones keep playing when locked.
  *  A file holds 4 bytes for each tenth of a second: loudness of six pitch bands (4 bits each), then the beat in each half of it. */
 
+import { beat, drawSmoke, type Smoke } from "./smoke";
+
 type Views = { shell: HTMLElement; aura: HTMLCanvasElement; rings: HTMLCanvasElement; line: HTMLCanvasElement };
 type Ring = { age: number; power: number };
 type Floater = { x: number; y: number; rise: number; sway: number; phase: number; age: number; life: number; size: number; tone: number; note?: string };
-type Smoke = { x: number; y: number; rise: number; phase: number; age: number; life: number; wide: number };
 export type BeatHandle = { song(data: Uint8Array | null): void; playing(on: boolean): void; refresh(): void; stop(): void };
 
 const TAU = Math.PI * 2;
@@ -47,8 +48,7 @@ export function startBeats({ shell, aura, rings, line: curve }: Views, audio: HT
   let ringList: Ring[] = [];
   let inside: Floater[] = [];
   let outside: Floater[] = [];
-  let smokeIn: Smoke[] = [];
-  let smokeOut: Smoke[] = [];
+  let smoke: Smoke[] = [];
   let puff = 0;
   const bands = new Float32Array(6);
   const size = { w: 0, h: 0, side: 0, cw: 0, ch: 0, bw: 0, bh: 0, px: 0, py: 0, stage: 0, scale: 1 };
@@ -313,116 +313,10 @@ export function startBeats({ shell, aura, rings, line: curve }: Views, audio: HT
       return true;
     });
 
-  /** राम राम turning into smoke, in steps. Each step is worked out once, when it is first needed, and then reused. */
-  const plume = { w: 420, h: 250, steps: 18 };
-  const steps = new Map<string, HTMLCanvasElement>();
-  let letters: Float32Array | null = null;
-  const spread = (source: Float32Array, radius: number) => {
-    const { w, h } = plume;
-    let from = source;
-    if (radius < 1) return from;
-    for (let pass = 0; pass < 4; pass += 1) {
-      const flat = pass % 2 === 0;
-      const to = new Float32Array(from.length);
-      const [lines, length, along, next] = flat ? [h, w, 1, w] : [w, h, w, 1];
-      for (let a = 0; a < lines; a += 1) {
-        let sum = 0;
-        for (let k = 0; k < Math.min(radius, length); k += 1) sum += from[a * next + k * along];
-        for (let k = 0; k < length; k += 1) {
-          if (k + radius < length) sum += from[a * next + (k + radius) * along];
-          if (k - radius - 1 >= 0) sum -= from[a * next + (k - radius - 1) * along];
-          to[a * next + k * along] = sum / (radius * 2 + 1);
-        }
-      }
-      from = to;
-    }
-    return from;
-  };
-  const smokeStep = (kind: "pale" | "deep", step: number) => {
-    const key = `${kind}${step}`;
-    const kept = steps.get(key);
-    if (kept) return kept;
-    const { w, h } = plume;
-    const canvas = Object.assign(document.createElement("canvas"), { width: w, height: h });
-    const pen = canvas.getContext("2d");
-    if (!pen) return null;
-    if (!letters) {
-      pen.font = '78px "Tiro Devanagari Hindi", "Noto Serif Devanagari", "Nirmala UI", "Kohinoor Devanagari", serif';
-      pen.textAlign = "center";
-      pen.textBaseline = "middle";
-      pen.fillText("राम राम", w / 2, h * 0.62);
-      const drawn = pen.getImageData(0, 0, w, h).data;
-      letters = Float32Array.from({ length: w * h }, (_, i) => drawn[i * 4 + 3]);
-      pen.clearRect(0, 0, w, h);
-    }
-    const u = step / (plume.steps - 1);
-    const mist = spread(letters, Math.round(u ** 1.2 * 8));
-    const image = pen.createImageData(w, h);
-    const tones = (kind === "pale" ? [[222, 226, 255], [255, 255, 255], [214, 255, 246]] : [[104, 84, 255], [24, 150, 245], [10, 190, 160]]);
-    const flow = u ** 1.4 * 30;
-    for (let y = 0; y < h; y += 1) {
-      for (let x = 0; x < w; x += 1) {
-        // Curling air: the upper part is carried furthest
-        const lift = 1.25 - (y / h) * 0.6;
-        const sx = x + flow * lift * (Math.sin(y * 0.034 + u * 3.1) * 0.75 + Math.sin(y * 0.071 - u * 4 + x * 0.017) * 0.42);
-        const sy = y + flow * lift * (Math.sin(x * 0.031 + u * 2.6) * 0.45 + Math.sin(x * 0.067 + y * 0.03 - u * 3) * 0.3 + 0.55);
-        if (sx < 0 || sy < 0 || sx >= w - 1 || sy >= h - 1) continue;
-        const cx = Math.floor(sx);
-        const cy = Math.floor(sy);
-        const fx = sx - cx;
-        const fy = sy - cy;
-        const k = cy * w + cx;
-        const alpha = (mist[k] * (1 - fx) + mist[k + 1] * fx) * (1 - fy) + (mist[k + w] * (1 - fx) + mist[k + w + 1] * fx) * fy;
-        if (alpha < 0.5) continue;
-        // Thin patches open in the cloud as it goes
-        const thin = 0.5 + 0.5 * Math.sin(x * 0.045 + Math.sin(y * 0.05) * 2 + u * 2) * Math.sin(y * 0.062 - x * 0.021 + u);
-        const tone = (x / w) * 1.999;
-        const low = Math.floor(tone);
-        const at = (y * w + x) * 4;
-        for (let c = 0; c < 3; c += 1) image.data[at + c] = tones[low][c] + (tones[low + 1][c] - tones[low][c]) * (tone - low);
-        image.data[at + 3] = Math.min(255, alpha * (1 + u * 1.1) * (1 - u * 0.75 * thin));
-      }
-    }
-    pen.putImageData(image, 0, 0);
-    steps.set(key, canvas);
-    return canvas;
-  };
-  document.fonts
-    ?.load('78px "Tiro Devanagari Hindi"', "राम")
-    .then(() => {
-      letters = null;
-      steps.clear();
-    })
-    .catch(() => undefined);
-
-  /** राम राम rises, widens, wavers and dissolves like smoke. */
-  const drawSmoke = (context: CanvasRenderingContext2D, list: Smoke[], kind: "pale" | "deep", strength: number, dt: number, width: number) => {
-    return list.filter((item) => {
-      item.age += dt;
-      const u = item.age / item.life;
-      if (u >= 1) return false;
-      item.y -= item.rise * (1 - u * 0.35) * dt;
-      if (item.y < 0) return false;
-      const w = item.wide * (1.25 + u * 0.75);
-      const h = (w * plume.h) / plume.w;
-      const x = Math.max(w * 0.34, Math.min(width - w * 0.34, item.x + Math.sin(item.age * 0.8 + item.phase) * 12 * u));
-      const shown = strength * Math.min(1, item.age * 1.5) * (1 - u) ** 1.1 * Math.min(1, item.y / 60);
-      const stage = Math.min(plume.steps - 1.001, u * 1.12 * (plume.steps - 1));
-      const near = Math.floor(stage);
-      ([[near, 1 - (stage - near)], [near + 1, stage - near]] as const).forEach(([step, part]) => {
-        const picture = part > 0.02 && smokeStep(kind, step);
-        if (!picture) return;
-        context.globalAlpha = Math.max(0, shown * part);
-        context.drawImage(picture, x - w / 2, item.y - h * 0.62, w, h);
-      });
-      return true;
-    });
-  };
-
   const drawRings = (now: number, dt: number) => {
     ring.clearRect(0, 0, size.cw, size.ch);
     ringList = ringList.filter((item) => (item.age += dt) < 3.4);
-    if (!ringList.length && !inside.length && !smokeIn.length && glow < 0.01) return;
+    if (!ringList.length && !inside.length && !smoke.length && glow < 0.01) return;
     const far = Math.max(size.cw * 0.42, size.ch * 0.5);
     ringList.forEach(({ age, power }) => {
       // Each ring opens and rises like a bubble while it fades
@@ -458,14 +352,14 @@ export function startBeats({ shell, aura, rings, line: curve }: Views, audio: HT
     }
     ring.stroke();
     inside = drawFloaters(ring, inside, night, dt, size.cw);
-    smokeIn = drawSmoke(ring, smokeIn, "pale", 0.62, dt, size.cw);
+    smoke = drawSmoke(ring, smoke, "pale", 0.62, dt, size.cw);
     ring.globalAlpha = 1;
   };
 
   const drawAura = (now: number, dt: number) => {
     const full = size.w + size.side * 2;
     out.clearRect(0, 0, full, size.h + ROOM.top + ROOM.bottom);
-    if (glow < 0.01 && !outside.length && !smokeOut.length) return;
+    if (glow < 0.01 && !outside.length) return;
     const colours = palette();
     const left = size.side;
     const top = ROOM.top;
@@ -511,27 +405,21 @@ export function startBeats({ shell, aura, rings, line: curve }: Views, audio: HT
     });
     out.stroke();
     outside = drawFloaters(out, outside, colours, dt, full);
-    smokeOut = drawSmoke(out, smokeOut, colours === night ? "pale" : "deep", colours === night ? 0.5 : 0.6, dt, full);
     out.globalAlpha = 1;
   };
 
-  /** One breath of राम राम: over the picture, and in turn above or beside the player. */
+  /** One breath of राम राम over the picture; the page around the player has its own. */
   const breathe = (power: number, now: number) => {
+    beat.power = power;
+    beat.at = now;
     if (now - puff < 0.42) return;
     puff = now;
     const phase = Math.random() * TAU;
     const wide = Math.max(92, Math.min(190, size.cw * 0.17)) * (0.85 + power * 0.3);
     // It starts above the captions, so they stay easy to read. Spread over the width without landing on the one before
-    const last = smokeIn.length ? smokeIn[smokeIn.length - 1].x / size.cw : 0.2;
+    const last = smoke.length ? smoke[smoke.length - 1].x / size.cw : 0.2;
     const place = (last + 0.28 + Math.random() * 0.3) % 1;
-    smokeIn.push({ x: size.cw * (0.1 + place * 0.8), y: size.stage * 0.68, rise: size.stage * 0.13, phase, age: 0, life: 5.2, wide });
-    if (smokeOut.length > 6 || Math.random() < 0.35) return;
-    if (size.side > 90 && Math.random() < 0.65) {
-      const way = Math.random() < 0.5 ? 0 : 1;
-      smokeOut.push({ x: way ? size.side + size.w + size.side * 0.55 : size.side * 0.45, y: ROOM.top + size.h * (0.3 + Math.random() * 0.6), rise: 48, phase, age: 0, life: 5.2, wide: 82 });
-    } else {
-      smokeOut.push({ x: size.side + size.w * (0.12 + Math.random() * 0.76), y: ROOM.top - 6, rise: 32, phase, age: 0, life: 4.8, wide: wide * 0.85 });
-    }
+    smoke.push({ x: size.cw * (0.1 + place * 0.8), y: size.stage * 0.68, rise: size.stage * 0.13, phase, age: 0, life: 5.2, wide });
   };
 
   const release = (power: number) => {
@@ -612,7 +500,7 @@ export function startBeats({ shell, aura, rings, line: curve }: Views, audio: HT
     last = now;
     listen(now, dt);
     draw(now, dt);
-    if (on || glow > 0.01 || inside.length || outside.length || smokeIn.length || smokeOut.length) frame = requestAnimationFrame(run);
+    if (on || glow > 0.01 || inside.length || outside.length || smoke.length) frame = requestAnimationFrame(run);
     else {
       frame = 0;
       glow = 0;

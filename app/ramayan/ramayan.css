@@ -16,6 +16,15 @@
 }
 
 
+/* राम राम rising over the whole page, below the header and its menus */
+.ram-names {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
 /* Light around the player that moves with the music */
 .rm-live {
   position: relative;

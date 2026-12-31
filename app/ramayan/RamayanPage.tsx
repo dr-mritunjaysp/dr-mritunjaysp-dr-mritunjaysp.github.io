@@ -6,6 +6,7 @@ import { SeaHeading } from "../Sea";
 import { History } from "./History";
 import { sitePublicPath } from "../site-public-path";
 import { startBeats, type BeatHandle } from "./beat";
+import { RamNames } from "./RamNames";
 import { startScene, type SceneHandle } from "./scene";
 import { kands, partAt, sceneMotion, type SceneName } from "./story";
 
@@ -375,6 +376,7 @@ export function RamayanPage() {
 
   return (
     <section className="page-section ramayan-page">
+      <RamNames />
       <SeaHeading eyebrow="श्रीरामचरितमानस" title="Ramayan">
         The complete Ramcharitmanas of Tulsidas, sung for All India Radio, with the verses in Hindi as they are sung.
       </SeaHeading>
