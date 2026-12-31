@@ -10,6 +10,7 @@ import { CallCard, CallLine } from "./CallCard";
 import { NovaEmblem } from "./NovaLogo";
 import { icons, rowIcons, type Mark } from "./icons";
 import { calendarFile, useSaved } from "./saved";
+import { SourceNote } from "./SourceNote";
 import { SECTION_NAME } from "./name";
 import { forRow, sections, sortCalls, stateOf, type Call, type Calls } from "./model";
 
@@ -228,8 +229,7 @@ export function CallsPage() {
         <div>
           <h1 className="page-intro-title">{SECTION_NAME}</h1>
           <p>
-            Find your next call, conference, position or grant in computing.
-            <a className="rc-to-star" href="#sources" aria-label="Where the information comes from" onClick={(event) => { event.preventDefault(); document.querySelector(".rc-star")?.scrollIntoView({ block: "center" }); }}>*</a>
+            Find your next call, conference, position or grant in <span className="rc-last">computing.<SourceNote sources={ready?.sources ?? []} /></span>
           </p>
         </div>
       </div>
@@ -306,16 +306,6 @@ export function CallsPage() {
               })}
             </div>
           )}
-          <p className="rc-star">
-            <b aria-hidden="true">*</b> Collected from{" "}
-            {ready.sources.map((source, number) => (
-              <span key={source.id}>
-                {number > 0 && (number === ready.sources.length - 1 ? " and " : ", ")}
-                {source.id === "hand" ? `the ${source.name}` : <a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>}
-              </span>
-            ))}
-            . Dates can change, so check the official page before you submit or apply.
-          </p>
         </>
       )}
     </section>
