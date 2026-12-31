@@ -3,8 +3,8 @@ import { LotusStem } from "../LotusStem";
 import { sitePublicPath } from "../site-public-path";
 
 const figures = [
-  { name: "ram", src: "/media/ram-side.webp", alt: "Lord Ram seated on a lotus with his bow, turned towards Hanuman Ji and holding out his hand to bless him" },
-  { name: "hanuman", src: "/media/hanuman-side.webp", alt: "Hanuman Ji seated on a lotus, turned towards Lord Ram with folded hands and saying his name" },
+  { name: "ram", src: "/media/ram-dhanush.webp", alt: "Lord Ram seated on a lotus with his strung bow, turned towards Hanuman Ji and holding out his hand to bless him" },
+  { name: "hanuman", src: "/media/hanuman-gada.webp", alt: "Hanuman Ji seated on a lotus with his mace behind him, turned towards Lord Ram with folded hands and saying his name" },
 ] as const;
 
 /** Lord Ram on the left and Hanuman Ji on the right, floating above the waves of the Ramayan page. */
