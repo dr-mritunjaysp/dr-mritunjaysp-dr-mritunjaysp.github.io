@@ -95,8 +95,8 @@ async function main(wanted) {
   const all = tidy([...items, ...hand.items.map((call) => ({ ...call, ends: endOf(call.date), source: call.groups.includes("elsevier") ? "elsevier" : "hand" }))], now)
     .map((call) => (factors[call.org] ? { ...call, impactFactor: factors[call.org] } : call));
   report.push(
-    { id: "elsevier", name: "Elsevier", url: "https://www.sciencedirect.com/browse/calls-for-papers?subject=computer-science", ok: true, checked: `${hand.checked.elsevier}T00:00:00.000Z` },
-    { id: "hand", name: "official pages of conferences, institutes and funding agencies", url: "https://dr-mritunjaysp.com/research-calls/#conferences/india", ok: true, checked: `${hand.checked.india}T00:00:00.000Z` },
+    { id: "elsevier", name: "Elsevier", url: "https://www.sciencedirect.com/browse/calls-for-papers?subject=computer-science", ok: true, checked: new Date(hand.checked.elsevier).toISOString() },
+    { id: "hand", name: "official pages of conferences, institutes and funding agencies", url: "https://dr-mritunjaysp.com/research-calls/#conferences/india", ok: true, checked: new Date(hand.checked.india).toISOString() },
   );
   const order = [...readers.map((reader) => reader.id), "elsevier", "hand"];
   const sources = report
