@@ -26,6 +26,10 @@ export function RamNames() {
     let height = 0;
     let scroll = window.scrollY;
     let lane = Math.random();
+    let looked = 0;
+    let player: DOMRect | undefined;
+    let heading: DOMRect | undefined;
+    let water: DOMRect | undefined;
 
     const fit = () => {
       const scale = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -75,10 +79,14 @@ export function RamNames() {
         return name.y > 30;
       });
 
+      // Asking where things are makes the browser lay out the page: only after a scroll, and now and then
+      if (moved || now - looked > 0.6) {
+        looked = now;
+        player = box(".rm-player");
+        heading = box(".sea-banner");
+        water = box(".site-footer .sea-surface");
+      }
       const dark = document.documentElement.dataset.theme === "dark";
-      const player = box(".rm-player");
-      const heading = box(".sea-heading, .sea-banner");
-      const water = box(".site-footer .sea-surface");
       const paint = (kind: SmokeKind, top: number, bottom: number, strength: number) => {
         if (bottom <= 0 || top >= height || bottom <= top) return;
         context.save();
@@ -93,6 +101,7 @@ export function RamNames() {
           context.clip("evenodd");
         }
         names.forEach((name) => {
+          if (name.y < top - 160 || name.y > bottom + 160) return;
           const u = Math.max(0, Math.min(1, 1 - (name.y - 30) / (height - 30)));
           const melt = Math.max(0, (u - 0.25) / 0.75);
           const shown = Math.min(1, u * 9) * (1 - melt) ** 0.8;

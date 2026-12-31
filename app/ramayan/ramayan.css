@@ -1024,6 +1024,9 @@
 .ram-figure {
   /* Each flower stands a little above the water on its stem. */
   --stem: calc(var(--tall) * 0.11);
+  /* From the foot of the figure down to the lowest water, as a part of the wave height */
+  --sink: 0.27;
+  --root: 0.25;
   position: relative;
   width: auto;
   height: calc(var(--tall) - var(--waves) * 0.72 - 6px);
@@ -1039,16 +1042,16 @@
   animation-delay: -3.2s;
 }
 
-/* The leaves lie on the water: the waves in front cover their lower edge. */
+/* The leaves lie on the water: even in a trough the waves in front cover their lower edge. */
 .ram-leaves {
   position: absolute;
-  bottom: -8px;
+  bottom: calc(var(--waves) * -1 * var(--sink));
   left: 50%;
   width: 112%;
   max-width: none;
   height: auto;
   filter: drop-shadow(0 5px 6px rgba(4, 40, 60, 0.35));
-  translate: -50% 0;
+  translate: -50% 17%;
   animation: ram-leaves 5.5s ease-in-out infinite;
 }
 
@@ -1061,6 +1064,12 @@
   50% {
     transform: translateY(4px) rotate(0.5deg);
   }
+}
+
+/* The stem goes on below the surface, also while the flower floats up */
+.ram-float .lotus-stem {
+  bottom: calc(-1.5 * var(--stem) - var(--waves) * var(--root));
+  height: calc(var(--stem) * 2.1 + var(--waves) * var(--root));
 }
 
 .ram-float img {
@@ -1198,6 +1207,8 @@
   }
 
   .ram-figure {
+    --sink: 0.05;
+    --root: 0;
     display: flex;
     width: var(--side);
     height: var(--tall);
