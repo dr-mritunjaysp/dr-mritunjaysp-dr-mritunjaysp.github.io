@@ -324,7 +324,8 @@
 .sn .sn-views button[aria-pressed="true"] { background: #fff; color: #0b1238; }
 .sn .sn-key { display: flex; flex-wrap: wrap; padding: 0; margin: 12px 0 6px; gap: 2px 18px; list-style: none; color: #c9d5f2; font-size: max(12px, 0.88rem); }
 .sn-key li::before { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 5px; background: var(--dot); content: ""; }
-.sn-stage canvas { display: block; width: 100%; height: 360px; cursor: pointer; touch-action: pan-y; }
+.sn-screen { position: relative; overflow: hidden; }
+.sn-screen > canvas[role] { position: relative; display: block; width: 100%; height: 360px; cursor: pointer; touch-action: pan-y; }
 .sn-stage.for-where { display: grid; align-items: center; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
 .sn-rank { padding: 0; margin: 0; list-style: none; }
 .sn .sn-rank button { display: grid; width: 100%; min-height: 40px; align-items: center; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--text); gap: 10px; grid-template-columns: 8.4em minmax(0, 1fr) 2em; text-align: left; }

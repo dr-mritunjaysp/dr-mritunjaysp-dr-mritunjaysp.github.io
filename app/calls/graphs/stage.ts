@@ -27,14 +27,12 @@ function sky(pen: Pen, width: number, height: number, time: number) {
 /** Runs a drawing on a canvas, only while it is on the screen. Without motion it draws the finished picture. */
 export function play(canvas: HTMLCanvasElement, drawing: Drawing, calm: boolean) {
   const pen = canvas.getContext("2d")!;
-  let [width, height, scale, frame, began, last] = [0, 0, 1, 0, 0, 0];
+  let [width, height, scale, frame, began] = [0, 0, 1, 0, 0];
   let seen = false;
   const paint = (time: number) => {
     frame = 0;
     if (!width) return;
     if (!calm && seen) frame = requestAnimationFrame(paint);
-    if (!calm && time - last < 24 && began) return;
-    last = time;
     began ||= time;
     pen.setTransform(scale, 0, 0, scale, 0, 0);
     pen.clearRect(0, 0, width, height);

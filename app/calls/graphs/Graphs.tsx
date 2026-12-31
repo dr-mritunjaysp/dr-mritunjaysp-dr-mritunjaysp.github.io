@@ -64,7 +64,7 @@ export function Graphs({ calls, now, onOpen }: { calls: Call[]; now: number; onO
   useEffect(() => {
     if (!canvas.current || (tab === "where" && !world)) return;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const drawing: Drawing = tab === "where" ? globe(live, world!.land, calm, () => show.redraw()) : tab === "when" ? months(live, calm) : topics(live, calm);
+    const drawing: Drawing = tab === "where" ? globe(canvas.current.parentElement!, live, world!.land, calm, () => show.redraw()) : tab === "when" ? months(live, calm) : topics(live, calm);
     const show = play(canvas.current, drawing, calm);
     redraw.current = () => calm && show.redraw();
     return () => { redraw.current = () => undefined; show.stop(); };
@@ -93,7 +93,7 @@ export function Graphs({ calls, now, onOpen }: { calls: Call[]; now: number; onO
       </header>
       <ul className="sn-key">{kinds.map((kind) => <li key={kind} style={{ "--dot": hues[kind] } as React.CSSProperties}>{names[kind]}</li>)}</ul>
       <div className={`sn-stage for-${tab}`}>
-        <canvas key={tab} ref={canvas} role="img" aria-label={`${view.title}. ${tab === "where" ? "The buttons beside it hold the same numbers." : groups.map((group) => `${group.name}: ${group.calls.length}`).join(", ")}`} />
+        <div key={tab} className="sn-screen"><canvas ref={canvas} role="img" aria-label={`${view.title}. ${tab === "where" ? "The buttons beside it hold the same numbers." : groups.map((group) => `${group.name}: ${group.calls.length}`).join(", ")}`} /></div>
         {tab === "where" && (
           <ol className="sn-rank">
             {all.where.slice(0, 8).map((group) => (

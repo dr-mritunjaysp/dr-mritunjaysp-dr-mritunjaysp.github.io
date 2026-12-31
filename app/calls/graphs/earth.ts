@@ -3,57 +3,73 @@ import { program } from "../../gl";
 const corner = `#version 300 es
 in vec2 a; out vec2 p; void main() { p = a; gl_Position = vec4(a, 0., 1.); }`;
 
-/** A ball seen straight on: NASA's real Earth at night in violet light, its land set with points of light, its edge glowing. */
+/**
+ * The real Earth seen straight on, from satellite pictures: sunlight from the upper left, mountains that
+ * throw shade, a sea that shines, drifting clouds with their shadows, and city lights on the night side.
+ */
 const surface = `#version 300 es
 precision highp float;
 in vec2 p; out vec4 ink;
-uniform sampler2D day, lights;
+uniform sampler2D day, lights, clouds, height;
 uniform mat3 view;
 uniform float reach, time, detail, soft;
-const float PI = 3.14159265, ROWS = 96.;
-float grain(vec2 q) { return fract(sin(dot(q, vec2(41.3, 289.1))) * 43758.5); }
-vec2 onMap(float lon, float lat) { return vec2(lon / (2. * PI) + .5, .5 - lat / PI); }
-float isLand(vec3 c) { return smoothstep(0., .05, max(c.r, c.g) - c.b * .8 - .015); }
+const float PI = 3.14159265;
+const vec3 sun = vec3(-.6, .4, .6928);
+vec2 onMap(vec3 g) { return vec2(atan(g.y, g.x) / (2. * PI) + .5, .5 - asin(clamp(g.z, -1., 1.)) / PI); }
 void main() {
   vec2 at = p * reach;
   float r = length(at);
-  // The brightest part of the edge travels round slowly.
-  float head = 1.9 + time * .35;
-  float beam = pow(.5 + .5 * cos(atan(at.y, at.x) - head), 3.);
-  vec3 violet = mix(vec3(.45, .27, 1.), vec3(.78, .6, 1.), beam);
+  float side = .5 + .5 * dot(at / max(r, .001), normalize(sun.xy));
+  vec3 sky = mix(vec3(.12, .25, .75), vec3(.36, .66, 1.), side);
   float off = max(r - 1., 0.);
-  float halo = (exp(-off * 13.) * (.34 + .4 * beam) + exp(-off * 55.) * (.4 + .6 * beam)) * smoothstep(1.18, 1.02, r);
-  vec4 outside = vec4(mix(violet, vec3(1.), exp(-off * 90.) * beam) * halo, halo * .6);
+  float halo = (exp(-off * 16.) * .55 + exp(-off * 60.) * .45) * (.12 + .88 * side * side) * smoothstep(1.18, 1.02, r);
+  vec4 outside = vec4(sky * halo, halo * .5);
   if (r >= 1. + soft) { ink = outside; return; }
 
   vec3 n = vec3(at, sqrt(max(0., 1. - r * r)));
   vec3 g = view * n;
-  float lat = asin(clamp(g.z, -1., 1.)), lon = atan(g.y, g.x);
-  vec2 uv = onMap(lon, lat);
-  vec3 ground = textureLod(day, uv, detail).rgb;
-  float land = isLand(ground);
-  float lit = .55 + .45 * clamp(dot(n, normalize(vec3(-.5, .65, .6))), 0., 1.);
-  vec3 colour = mix(vec3(.028, .03, .1), vec3(.06, .035, .17), r * r);
-  colour += ground * mix(vec3(.12, .16, .5), vec3(.62, .56, .95), land) * lit;
+  vec2 uv = onMap(g);
+  // Towards the edge one pixel covers more ground.
+  float level = detail - .7 * log2(max(n.z, .08));
+  vec3 ground = textureLod(day, uv, level).rgb;
+  float water = smoothstep(.0, .05, ground.b * .8 + .015 - max(ground.r, ground.g));
 
-  // One point of light for each step of a grid that keeps its spacing towards the poles.
-  float row = floor(lat / PI * ROWS) + .5;
-  float middle = row * PI / ROWS;
-  float around = max(3., floor(2. * ROWS * cos(middle)));
-  float place = floor((lon / (2. * PI) + .5) * around) + .5;
-  float across = (place / around - .5) * 2. * PI;
-  float gap = length(vec2((lon - across) * cos(middle), lat - middle)) * ROWS / PI;
-  float blur = clamp(soft * ROWS / PI / max(n.z, .25), .04, .5);
-  float point = 1. - smoothstep(.24 - blur * .5, .24 + blur, gap);
-  float shimmer = .55 + .45 * sin(time * (1. + grain(vec2(row, place))) + grain(vec2(place, row)) * 6.28);
-  float onLand = isLand(textureLod(day, onMap(across, middle), 2.).rgb);
-  colour += mix(vec3(.55, .45, 1.), vec3(.86, .76, 1.), shimmer) * point * onLand * (.3 + .6 * shimmer) * smoothstep(0., .35, n.z);
+  // Slopes from the heights, for hills lit on one side.
+  vec2 dot1 = vec2(1. / 2048., 1. / 1024.) * exp2(max(level, 0.));
+  float h = textureLod(height, uv, level).r;
+  float east = textureLod(height, uv + vec2(dot1.x, 0.), level).r - h;
+  float north = textureLod(height, uv - vec2(0., dot1.y), level).r - h;
+  vec3 e = normalize(vec3(-g.y, g.x, 0.00001));
+  vec3 slope = transpose(view) * (e * east + cross(g, e) * north);
+  vec3 lean = normalize(n - slope * 7. / exp2(max(level, 0.)));
 
+  float height0 = dot(n, sun);
+  float light = smoothstep(-.1, .3, height0) * (.32 + .82 * max(dot(lean, sun), 0.));
+  vec3 turn = vec3(time * .0022, 0., 0.);
+  float cover = textureLod(clouds, uv + turn.xy, level).r;
+  float shade = textureLod(clouds, uv + turn.xy + vec2(.0035, .003), level + 1.).r;
+
+  vec3 soil = pow(ground, vec3(.86)) * vec3(1.36, 1.31, 1.22);
+  vec3 sea = ground * vec3(.75, .95, 1.05) + vec3(.004, .022, .06);
+  vec3 colour = mix(soil, sea, water) * light * (1. - .5 * shade);
+  float gleam = max(0., dot(reflect(-sun, n), vec3(0., 0., 1.)));
+  colour += vec3(1., .9, .74) * (pow(gleam, 60.) * .42 + pow(gleam, 9.) * .1) * water * (1. - cover);
+
+  float night = 1. - smoothstep(-.12, .16, height0);
+  colour += ground * vec3(.035, .055, .12) * night;
   float town = textureLod(lights, uv, detail).r;
-  colour += (vec3(1., .72, .42) * town + vec3(1., .94, .86) * pow(town, 3.)) * (.85 + .15 * shimmer);
+  colour += (vec3(1., .66, .3) * town * 1.1 + vec3(1., .92, .76) * town * town * town) * night * (1. - .7 * cover);
 
+  // The clouds turn warm where the sun sets.
+  float dusk = exp(-pow((height0 - .08) * 7., 2.));
+  vec3 white = mix(vec3(1.), vec3(1., .72, .5), dusk * .7) * (smoothstep(-.12, .4, height0) * (.55 + .5 * max(height0, 0.)) + .02);
+  colour = mix(colour, white, cover * .88);
+
+  // Air: a blue veil that thickens towards the edge on the day side.
   float rim = 1. - n.z;
-  colour += violet * (pow(rim, 2.2) * (.3 + .5 * beam) + pow(rim, 9.) * (.5 + .9 * beam));
+  float lit = smoothstep(-.25, .35, height0);
+  colour = mix(colour, sky * 1.05, clamp(pow(rim, 2.4) * .85 + .035, 0., 1.) * lit);
+  colour += sky * pow(rim, 5.) * .5 * (.12 + side * side);
   float edge = 1. - smoothstep(1. - soft, 1. + soft, r);
   ink = mix(outside, vec4(min(colour, 1.), 1.), edge);
 }`;
@@ -61,7 +77,7 @@ void main() {
 /** The canvas holds this many globe radiuses from its middle to its side. */
 export const REACH = 1.2;
 
-export type Earth = { ready: () => number; paint: (size: number, lon: number, lat: number, time: number) => HTMLCanvasElement; stop: () => void };
+export type Earth = { canvas: HTMLCanvasElement; ready: () => number; paint: (size: number, lon: number, lat: number, time: number) => void; stop: () => void };
 
 /** Undefined where the device has no WebGL 2: the drawn globe stays then. */
 export function earth(place: (name: string) => string, loaded: () => void): Earth | undefined {
@@ -75,15 +91,16 @@ export function earth(place: (name: string) => string, loaded: () => void): Eart
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  let [left, since, lost] = [2, 0, false];
-  ["day", "lights"].forEach((name, unit) => {
+  let [left, since, lost] = [4, 0, false];
+  ["day", "lights", "clouds", "height"].forEach((name, unit) => {
     gl.uniform1i(at(name), unit);
     const picture = new Image();
     picture.onload = () => {
       if (lost) return;
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, picture);
+      // The grey pictures need one number a dot, which saves memory on phones.
+      gl.texImage2D(gl.TEXTURE_2D, 0, unit ? gl.R8 : gl.RGBA, unit ? gl.RED : gl.RGBA, gl.UNSIGNED_BYTE, picture);
       gl.generateMipmap(gl.TEXTURE_2D);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
@@ -97,7 +114,8 @@ export function earth(place: (name: string) => string, loaded: () => void): Eart
   const spots = { view: at("view"), reach: at("reach"), time: at("time"), detail: at("detail"), soft: at("soft") };
 
   return {
-    /** Milliseconds since both pictures arrived, 0 before. */
+    canvas,
+    /** Milliseconds since all pictures arrived, 0 before. */
     ready: () => (left || lost ? 0 : performance.now() - since + 1),
     paint(size, lon, lat, time) {
       const side = Math.round(size);
@@ -112,8 +130,7 @@ export function earth(place: (name: string) => string, loaded: () => void): Eart
       gl.uniform1f(spots.soft, 0.75 / radius);
       gl.uniform1f(spots.detail, Math.max(0, Math.log2(2048 / (2 * Math.PI * radius))));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      return canvas;
     },
-    stop() { lost = true; gl.getExtension("WEBGL_lose_context")?.loseContext(); },
+    stop() { lost = true; canvas.remove(); gl.getExtension("WEBGL_lose_context")?.loseContext(); },
   };
 }
