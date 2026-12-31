@@ -1,6 +1,22 @@
 {
- "updated": "2026-12-31T15:24:48.533Z",
+ "updated": "2026-12-31T15:49:44.816Z",
  "checks": [
+  {
+   "at": "2026-12-31T15:49:45.117Z",
+   "run": "52993717237",
+   "read": [
+    "IEEE Computer Society",
+    "IEEE Communications Society",
+    "CCF Deadlines (conference dates and CORE ranks)",
+    "AcademicJobsOnline",
+    "Nature Careers",
+    "Grants.gov"
+   ],
+   "failed": [
+    "IndiaBioscience"
+   ],
+   "added": 2
+  },
   {
    "at": "2026-12-31T15:24:53.144Z",
    "read": [
@@ -63,7 +79,7 @@
    "name": "IEEE Computer Society",
    "url": "https://www.computer.org/publications/author-resources/calls-for-papers",
    "ok": true,
-   "checked": "2026-12-31T15:23:41.695Z",
+   "checked": "2026-12-31T15:49:16.518Z",
    "count": 40
   },
   {
@@ -71,7 +87,7 @@
    "name": "IEEE Communications Society",
    "url": "https://www.comsoc.org/publications/journals",
    "ok": true,
-   "checked": "2026-12-31T15:23:41.695Z",
+   "checked": "2026-12-31T15:49:16.518Z",
    "count": 28
   },
   {
@@ -87,7 +103,7 @@
    "name": "CCF Deadlines (conference dates and CORE ranks)",
    "url": "https://github.com/ccfddl/ccf-deadlines",
    "ok": true,
-   "checked": "2026-12-31T15:24:10.130Z",
+   "checked": "2026-12-31T15:49:39.579Z",
    "count": 196
   },
   {
@@ -95,7 +111,7 @@
    "name": "AcademicJobsOnline",
    "url": "https://academicjobsonline.org/ajo/cs",
    "ok": true,
-   "checked": "2026-12-31T15:24:11.127Z",
+   "checked": "2026-12-31T15:49:40.402Z",
    "count": 84
   },
   {
@@ -103,14 +119,14 @@
    "name": "Nature Careers",
    "url": "https://www.nature.com/naturecareers/jobs/computing/",
    "ok": true,
-   "checked": "2026-12-31T15:24:11.127Z",
+   "checked": "2026-12-31T15:49:40.402Z",
    "count": 46
   },
   {
    "id": "ibs",
    "name": "IndiaBioscience",
    "url": "https://indiabioscience.org/jobs",
-   "ok": true,
+   "ok": false,
    "checked": "2026-12-31T15:24:48.533Z",
    "count": 8
   },
@@ -119,7 +135,7 @@
    "name": "Grants.gov",
    "url": "https://www.grants.gov/",
    "ok": true,
-   "checked": "2026-12-31T15:24:16.071Z",
+   "checked": "2026-12-31T15:49:44.816Z",
    "count": 23
   },
   {
