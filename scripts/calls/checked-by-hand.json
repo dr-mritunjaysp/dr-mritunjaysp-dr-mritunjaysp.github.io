@@ -1198,6 +1198,72 @@
    "date": "2027-04-13",
    "note": "Groups of institutions",
    "url": "https://rea.ec.europa.eu/funding-and-grants/horizon-europe-marie-sklodowska-curie-actions/msca-staff-exchanges_en"
+  },
+  {
+   "id": "conf-dcoss27",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE DCOSS-IoT 2027",
+   "org": "International Conference on Distributed Computing in Smart Systems and the Internet of Things",
+   "place": "Montreal, Canada",
+   "when": "21-23 June 2027",
+   "date": "2027-01-27",
+   "url": "https://dcoss.org/",
+   "note": "Register the abstract by 20 January 2027. IEEE Xplore"
+  },
+  {
+   "id": "conf-vtcfall27",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE VTC2027-Fall",
+   "org": "IEEE Vehicular Technology Conference",
+   "place": "Osaka, Japan",
+   "when": "27-30 September 2027",
+   "date": "2027-02-01",
+   "url": "https://events.vtsociety.org/vtc2027-fall/"
+  },
+  {
+   "id": "conf-eucnc27",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "EuCNC & 6G Summit 2027",
+   "org": "European Conference on Networks and Communications",
+   "place": "Dublin, Ireland",
+   "when": "7-11 June 2027",
+   "date": "2027-01-22",
+   "url": "https://www.eucnc.eu/"
+  },
+  {
+   "id": "conf-services27",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE SERVICES 2027",
+   "org": "IEEE World Congress on Services, with CLOUD, EDGE, ICWS, SSE, ICDH, QSW and ICAGENTS",
+   "place": "Abu Dhabi, United Arab Emirates",
+   "when": "5-9 July 2027",
+   "date": "2027-03-03",
+   "url": "https://services.conferences.computer.org/"
+  },
+  {
+   "id": "conf-cint27",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE CINT 2027",
+   "org": "IEEE Conference on Intelligent Networked Things",
+   "place": "Beijing, China",
+   "when": "7-9 May 2027",
+   "date": "2027-02-15",
+   "url": "https://easychair.org/cfp/cint2027"
   }
  ]
 }

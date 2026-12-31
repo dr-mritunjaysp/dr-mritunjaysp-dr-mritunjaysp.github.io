@@ -25,7 +25,7 @@ const readers = [
   { id: "grants-gov", name: "Grants.gov", url: "https://www.grants.gov/", read: grantsGov },
 ];
 
-const acronym = (title) => title.toLowerCase().replace(/\b(?:ieee|acm|cvf|20\d\d)\b|[^a-z0-9]/g, "");
+const acronym = (title) => title.toLowerCase().replace(/\b(?:ieee|acm|ifip|cvf|20\d\d)\b|[^a-z0-9]/g, "");
 
 /** Drops calls that ended over 60 days ago and conferences listed twice; the ranked entry stays. */
 export function tidy(items, now) {

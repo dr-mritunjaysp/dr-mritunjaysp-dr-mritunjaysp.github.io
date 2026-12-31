@@ -72,7 +72,61 @@ export function readComSoc(html) {
   });
 }
 
-export async function comSoc() {
+/** Conferences on the calendar of comsoc.org that have not begun yet; past ones only fill the calendar. */
+export function readCalendar(html, now) {
+  const events = [...html.matchAll(/"start":"(\d{4}-\d{2}-\d{2})"(?:(?!"start":).)*?"url":"(\\?\/conferences-events[^"]+)"/g)];
+  return [...new Set(events.filter(([, start]) => Date.parse(start) > now).map(([, , url]) => url.replaceAll("\\/", "/")))];
+}
+
+/** The page of one conference. Without a last date for papers it is not a call. */
+export function readConference(html, url) {
+  const text = words(html.slice(html.indexOf("<main")).replace(/<(script|style)[\s\S]*?<\/\1>/g, ""));
+  const date = day(/Call for (?:Technical )?Papers Deadline\s*([^:]{6,30}?20\d\d)/i.exec(text)?.[1]);
+  let event;
+  try {
+    event = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1])["@graph"].find((part) => part["@type"] === "Event");
+  } catch { /* told below */ }
+  if (!event?.name || !date) return undefined;
+  const { addressLocality, addressRegion, addressCountry } = event.location?.address ?? {};
+  const place = [addressLocality, addressRegion, addressCountry].filter(Boolean).join(", ") || undefined;
+  const short = /View all Conferences\s+([^:]{3,40}20\d\d)\s*:/.exec(text)?.[1];
+  const site = event.location?.url;
+  return {
+    id: `comsoc-${url.split("/").at(-1)}`,
+    kind: "conferences",
+    groups: [inIndia(place) ? "india" : "more"],
+    title: short ?? words(event.name),
+    org: words(event.name).replace(/\s+20\d\d$/, ""),
+    publisher: "IEEE",
+    place,
+    when: between(event.startDate, event.endDate),
+    date,
+    ends: endOf(date),
+    url: /^https?:/.test(site ?? "") ? site : new URL(url, COMSOC).href,
+  };
+}
+
+/** "26-29 July 2027" from two dates. */
+function between(from = "", to = from) {
+  const [a, b] = [from, to || from].map((date) => date.slice(0, 10).split("-").map(Number));
+  if (!a[2]) return undefined;
+  const month = (number) => new Date(Date.UTC(2000, number - 1)).toLocaleString("en-GB", { month: "long", timeZone: "UTC" });
+  if (a.join() === b.join()) return `${a[2]} ${month(a[1])} ${a[0]}`;
+  return a[1] === b[1] ? `${a[2]}-${b[2]} ${month(a[1])} ${a[0]}` : `${a[2]} ${month(a[1])} - ${b[2]} ${month(b[1])} ${b[0]}`;
+}
+
+export async function comSocConferences(now) {
+  const list = readCalendar(await page(`${COMSOC}/conferences-events/calendar`), now);
+  const calls = [];
+  for (const url of list) {
+    await pause(700);
+    const call = readConference(await page(`${COMSOC}${url}`), url);
+    if (call) calls.push(call);
+  }
+  return calls;
+}
+
+export async function comSoc(now = Date.now()) {
   const start = await page(`${COMSOC}/publications/journals`);
   const lists = [...new Set([...start.matchAll(/href="(\/publications\/(?:journals|magazines)\/[a-z0-9-]+\/(?:cfp|call-for-papers))"/g)].map((match) => match[1]))];
   if (!lists.length) throw new Error("No journals found on comsoc.org");
@@ -81,5 +135,5 @@ export async function comSoc() {
     calls.push(...readComSoc(await page(COMSOC + list)));
     await pause(1500);
   }
-  return calls;
+  return [...calls, ...await comSocConferences(now)];
 }

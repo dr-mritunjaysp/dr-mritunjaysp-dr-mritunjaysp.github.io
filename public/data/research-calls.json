@@ -1,6 +1,22 @@
 {
- "updated": "2026-12-31T15:49:44.816Z",
+ "updated": "2026-12-31T16:52:16.204Z",
  "checks": [
+  {
+   "at": "2026-12-31T16:52:17.124Z",
+   "read": [
+    "IEEE Computer Society"
+   ],
+   "failed": [],
+   "added": 6
+  },
+  {
+   "at": "2026-12-31T16:52:00.519Z",
+   "read": [
+    "IEEE Communications Society"
+   ],
+   "failed": [],
+   "added": 13
+  },
   {
    "at": "2026-12-31T15:49:45.117Z",
    "run": "52993717237",
@@ -79,16 +95,16 @@
    "name": "IEEE Computer Society",
    "url": "https://www.computer.org/publications/author-resources/calls-for-papers",
    "ok": true,
-   "checked": "2026-12-31T15:49:16.518Z",
-   "count": 40
+   "checked": "2026-12-31T16:52:16.204Z",
+   "count": 41
   },
   {
    "id": "comsoc",
    "name": "IEEE Communications Society",
    "url": "https://www.comsoc.org/publications/journals",
    "ok": true,
-   "checked": "2026-12-31T15:49:16.518Z",
-   "count": 28
+   "checked": "2026-12-31T16:51:17.617Z",
+   "count": 41
   },
   {
    "id": "springer",
@@ -104,7 +120,7 @@
    "url": "https://github.com/ccfddl/ccf-deadlines",
    "ok": true,
    "checked": "2026-12-31T15:49:39.579Z",
-   "count": 196
+   "count": 195
   },
   {
    "id": "ajo",
@@ -152,7 +168,7 @@
    "url": "https://dr-mritunjaysp.com/research-calls/#conferences/india",
    "ok": true,
    "checked": "2026-12-31T00:00:00.000Z",
-   "count": 50
+   "count": 55
   }
  ],
  "items": [
@@ -3093,21 +3109,6 @@
    "source": "ccf"
   },
   {
-   "id": "ccf-jcc2027",
-   "kind": "conferences",
-   "groups": [
-    "more"
-   ],
-   "title": "JCC 2027",
-   "org": "International Conference on JointCloud Computing",
-   "place": "Oxford Brookes University, Oxford, UK",
-   "when": "June 8-11, 2027",
-   "date": "2027-02-01",
-   "ends": "2027-02-02T11:59:59.000Z",
-   "url": "https://ieee-cisose-congress.org/2027/jcc/",
-   "source": "ccf"
-  },
-  {
    "id": "ccf-krd27",
    "kind": "conferences",
    "groups": [
@@ -4305,6 +4306,150 @@
    "source": "comsoc"
   },
   {
+   "id": "comsoc-ieee-international-conference-communications-control-and-computing-technologies-smart-grids-2027",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE SmartGridComm 2027",
+   "org": "IEEE International Conference on Communications, Control, and Computing Technologies for Smart Grids",
+   "publisher": "IEEE",
+   "place": "Japan",
+   "when": "25-28 October 2027",
+   "date": "2027-03-31",
+   "ends": "2027-04-01T11:59:59.000Z",
+   "url": "https://sgc2027.ieee-smartgridcomm.org/",
+   "source": "comsoc"
+  },
+  {
+   "id": "comsoc-ieee-international-conference-e-health-networking-application-services-2027",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE HEALTHCOM 2027",
+   "org": "IEEE International Conference on E-health Networking, Application & Services",
+   "publisher": "IEEE",
+   "place": "London, United Kingdom",
+   "when": "1-3 November 2027",
+   "date": "2027-06-08",
+   "ends": "2027-06-09T11:59:59.000Z",
+   "url": "https://healthcom2027.ieee-healthcom.org/",
+   "source": "comsoc"
+  },
+  {
+   "id": "comsoc-ieee-international-conference-high-performance-switching-and-routing-2027",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE HPSR 2027",
+   "org": "IEEE International Conference on High-Performance Switching and Routing",
+   "publisher": "IEEE",
+   "place": "Paris, France",
+   "when": "15-18 June 2027",
+   "date": "2026-11-30",
+   "ends": "2026-12-01T11:59:59.000Z",
+   "url": "https://hpsr2027.ieee-hpsr.org/",
+   "source": "comsoc"
+  },
+  {
+   "id": "comsoc-ieee-international-conference-machine-learning-communication-and-networking-2027",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE ICMLCN 2027",
+   "org": "IEEE International Conference on Machine Learning for Communication and Networking",
+   "publisher": "IEEE",
+   "place": "Paris, France",
+   "when": "14-16 June 2027",
+   "date": "2026-12-30",
+   "ends": "2026-12-31T11:59:59.000Z",
+   "url": "https://icmlcn2027.ieee-icmlcn.org/",
+   "source": "comsoc"
+  },
+  {
+   "id": "comsoc-ieee-international-conference-network-softwarization-2027",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE NetSoft 2027",
+   "org": "IEEE International Conference on Network Softwarization",
+   "publisher": "IEEE",
+   "place": "South Korea",
+   "when": "28 June - 2 July 2027",
+   "date": "2027-01-15",
+   "ends": "2027-01-16T11:59:59.000Z",
+   "url": "https://netsoft2027.ieee-netsoft.org/",
+   "source": "comsoc"
+  },
+  {
+   "id": "comsoc-ieee-international-mediterranean-conference-communications-and-networking-2027",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE MeditCom 2027",
+   "org": "IEEE International Mediterranean Conference on Communications and Networking",
+   "publisher": "IEEE",
+   "place": "Tunis, Tunisia",
+   "when": "5-8 July 2027",
+   "date": "2027-02-26",
+   "ends": "2027-02-27T11:59:59.000Z",
+   "url": "https://meditcom2027.ieee-meditcom.org/",
+   "source": "comsoc"
+  },
+  {
+   "id": "comsoc-ieee-international-symposium-dynamic-spectrum-access-networks-2027",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE DYSPAN 2027",
+   "org": "IEEE International Symposium on Dynamic Spectrum Access Networks",
+   "publisher": "IEEE",
+   "place": "Ottawa, Canada",
+   "when": "17-20 May 2027",
+   "date": "2026-12-07",
+   "ends": "2026-12-08T11:59:59.000Z",
+   "url": "https://dyspan2027.ieee-dyspan.org/",
+   "source": "comsoc"
+  },
+  {
+   "id": "comsoc-ieee-international-symposium-internet-sounds-2027",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE IS2 2027",
+   "org": "IEEE International Symposium on the Internet of Sounds",
+   "publisher": "IEEE",
+   "place": "Lugano, Switzerland",
+   "when": "27-29 October 2027",
+   "date": "2027-06-15",
+   "ends": "2027-06-16T11:59:59.000Z",
+   "url": "https://internetofsounds2027.ieee-internetofsounds.org/",
+   "source": "comsoc"
+  },
+  {
+   "id": "comsoc-ieee-international-symposium-personal-indoor-and-mobile-radio-communications-2027",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE PIMRC 2027",
+   "org": "IEEE International Symposium on Personal, Indoor and Mobile Radio Communications",
+   "publisher": "IEEE",
+   "place": "Lisbon, Portugal",
+   "when": "7-10 September 2027",
+   "date": "2027-03-12",
+   "ends": "2027-03-13T11:59:59.000Z",
+   "url": "https://pimrc2027.ieee-pimrc.org/",
+   "source": "comsoc"
+  },
+  {
    "id": "comsoc-ieee-internet-things-magazine-cfp-decentralized-identity-and-digital-trust-scalable-iot-systems-6g-era",
    "kind": "issues",
    "groups": [
@@ -4360,6 +4505,22 @@
    "url": "https://www.comsoc.org/publications/journals/ieee-jsac/cfp/next-generation-underwater-acoustic-communication-systems",
    "source": "comsoc",
    "impactFactor": 16.8
+  },
+  {
+   "id": "comsoc-ieee-latin-american-conference-internet-things-2027",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE LatinIoT 2027",
+   "org": "IEEE Latin American Conference on Internet of Things",
+   "publisher": "IEEE",
+   "place": "Santiago, Chile",
+   "when": "28-30 April 2027",
+   "date": "2026-11-28",
+   "ends": "2026-11-29T11:59:59.000Z",
+   "url": "https://latiniot2027.iot.ieee.org/",
+   "source": "comsoc"
   },
   {
    "id": "comsoc-ieee-lnet-cfp-security-and-privacy-emerging-communication-technologies-generative-ai-era",
@@ -4517,6 +4678,37 @@
    "source": "comsoc"
   },
   {
+   "id": "comsoc-ieee-vehicular-networking-conference-2027",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE VNC 2027",
+   "org": "IEEE Vehicular Networking Conference",
+   "publisher": "IEEE",
+   "place": "Japan",
+   "when": "12 May 2027",
+   "date": "2027-01-10",
+   "ends": "2027-01-11T11:59:59.000Z",
+   "url": "https://vnc2027.ieee-vnc.org/",
+   "source": "comsoc"
+  },
+  {
+   "id": "comsoc-ieee-virtual-conference-communications-2027",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE VCC 2027",
+   "org": "IEEE Virtual Conference on Communications",
+   "publisher": "IEEE",
+   "when": "2-4 March 2027",
+   "date": "2026-11-06",
+   "ends": "2026-11-07T11:59:59.000Z",
+   "url": "https://vcc2027.ieee-vcc.org/",
+   "source": "comsoc"
+  },
+  {
    "id": "comsoc-ieee-wireless-communications-cfp-3d-metasurface-assisted-wireless-communications-model-based-designs-ai-driven-approaches",
    "kind": "issues",
    "groups": [
@@ -4560,6 +4752,98 @@
    "url": "https://www.comsoc.org/publications/magazines/ieee-wireless-communications/cfp/radio-environment-intelligence-autonomous-spectrum-operations-6g-perception-closed-loop-adaptation",
    "source": "comsoc",
    "impactFactor": 13.4
+  },
+  {
+   "id": "comsoc-ieee-world-forum-internet-things-2027",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE WF-IoT 2027",
+   "org": "IEEE World Forum on Internet of Things",
+   "publisher": "IEEE",
+   "place": "Calgary, Canada",
+   "when": "26-29 July 2027",
+   "date": "2027-03-01",
+   "ends": "2027-03-02T11:59:59.000Z",
+   "url": "https://wfiot2027.iot.ieee.org/",
+   "source": "comsoc"
+  },
+  {
+   "id": "conf-cint27",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE CINT 2027",
+   "org": "IEEE Conference on Intelligent Networked Things",
+   "place": "Beijing, China",
+   "when": "7-9 May 2027",
+   "date": "2027-02-15",
+   "url": "https://easychair.org/cfp/cint2027",
+   "ends": "2027-02-16T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "conf-dcoss27",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE DCOSS-IoT 2027",
+   "org": "International Conference on Distributed Computing in Smart Systems and the Internet of Things",
+   "place": "Montreal, Canada",
+   "when": "21-23 June 2027",
+   "date": "2027-01-27",
+   "url": "https://dcoss.org/",
+   "note": "Register the abstract by 20 January 2027. IEEE Xplore",
+   "ends": "2027-01-28T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "conf-eucnc27",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "EuCNC & 6G Summit 2027",
+   "org": "European Conference on Networks and Communications",
+   "place": "Dublin, Ireland",
+   "when": "7-11 June 2027",
+   "date": "2027-01-22",
+   "url": "https://www.eucnc.eu/",
+   "ends": "2027-01-23T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "conf-services27",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE SERVICES 2027",
+   "org": "IEEE World Congress on Services, with CLOUD, EDGE, ICWS, SSE, ICDH, QSW and ICAGENTS",
+   "place": "Abu Dhabi, United Arab Emirates",
+   "when": "5-9 July 2027",
+   "date": "2027-03-03",
+   "url": "https://services.conferences.computer.org/",
+   "ends": "2027-03-04T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "conf-vtcfall27",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE VTC2027-Fall",
+   "org": "IEEE Vehicular Technology Conference",
+   "place": "Osaka, Japan",
+   "when": "27-30 September 2027",
+   "date": "2027-02-01",
+   "url": "https://events.vtsociety.org/vtc2027-fall/",
+   "ends": "2027-02-02T11:59:59.000Z",
+   "source": "hand"
   },
   {
    "id": "elsevier-331512",
@@ -6231,6 +6515,22 @@
    "org": "IEEE Computer Society",
    "when": "2 - 4 August 2027",
    "place": "College Park, Maryland, USA",
+   "source": "ieee-cs"
+  },
+  {
+   "id": "ieee-cs-cfp-ieee-jcc",
+   "publisher": "IEEE",
+   "date": "2027-01-25",
+   "ends": "2027-01-26T11:59:59.000Z",
+   "url": "https://www.computer.org/conferences/cfp-ieee-jcc",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "IEEE JCC",
+   "org": "IEEE Computer Society",
+   "when": "8-11 June 2027",
+   "place": "Oxford Brookes University, Oxford, United Kingdom",
    "source": "ieee-cs"
   },
   {

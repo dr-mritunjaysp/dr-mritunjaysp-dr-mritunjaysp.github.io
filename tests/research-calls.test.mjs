@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { nextCheck, forRow, sections, sortCalls, stateOf } from "../app/calls/model.ts";
 import { moment, readSeries } from "../scripts/calls/ccf.mjs";
-import { readComputerSociety, readComSoc } from "../scripts/calls/ieee.mjs";
+import { readCalendar, readComputerSociety, readComSoc, readConference } from "../scripts/calls/ieee.mjs";
 import { percentOf, stageOf, stages } from "../app/calls/check.ts";
 import { readGrants } from "../scripts/calls/grants-gov.mjs";
 import { readAcademicJobs, sortOf } from "../scripts/calls/openings.mjs";
@@ -70,6 +70,15 @@ test("publisher pages are read", () => {
   assert.deepEqual([job.groups[0], job.date], ["postdoc", "2027-02-01"]);
   assert.equal(sortOf("PhD admission 2027"), "phd");
   assert.equal(sortOf("Assistant Professor (PhD required)"), "jobs");
+});
+
+test("conferences of the Communications Society come from its calendar and their own pages", () => {
+  const event = (start, name) => `{"id":"1","start":"${start}","end":"2027-07-30","title":"X","url":"\\/conferences-events\\/${name}","textColor":"#fff"}`;
+  assert.deepEqual(readCalendar(`[${event("2020-01-01", "old")},${event("2027-07-26", "new")}]`, now), ["/conferences-events/new"]);
+  const html = (deadline) => `<script type="application/ld+json">{"@graph":[{"@type":"Event","name":"IEEE World Forum on IoT 2027","startDate":"2027-07-26T00:00:00-04:00","endDate":"2027-07-29T23:59:00-04:00","location":{"url":"https://example.org/","address":{"addressLocality":"Calgary","addressCountry":"Canada"}}}]}</script><main>View all Conferences <h1>IEEE WF-IoT 2027: IEEE World Forum</h1>${deadline}</main>`;
+  const call = readConference(html("Call for Technical Papers Deadline <b>1 March 2027</b>"), "/conferences-events/new");
+  assert.deepEqual([call.title, call.org, call.place, call.when, call.date], ["IEEE WF-IoT 2027", "IEEE World Forum on IoT", "Calgary, Canada", "26-29 July 2027", "2027-03-01"]);
+  assert.equal(readConference(html(""), "/conferences-events/new"), undefined);
 });
 
 test("a source that fails or comes back empty keeps its earlier entries", async () => {
