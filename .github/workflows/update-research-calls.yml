@@ -1,42 +1,17 @@
 name: Update research calls
-
 on:
-  schedule:
-    # Every day at 06:07 in India.
-    - cron: "37 0 * * *"
   workflow_dispatch:
-
 permissions:
-  contents: write
-
-concurrency:
-  group: research-calls
-  cancel-in-progress: false
-
+  contents: read
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: npm
-
-      - run: npm ci --ignore-scripts
-
-      - name: Read the calls
-        run: node scripts/update-research-calls.mjs
-
-      # The page reads this file from GitHub, so the website is not rebuilt for it.
-      - name: Save the list
+      - name: See what Springer answers
         run: |
-          git add public/data/research-calls.json
-          if git diff --cached --quiet; then exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update research calls"
-          git pull --rebase origin main
-          git push
+          curl -sSL --max-time 40 -b "" -A "Mozilla/5.0 (compatible; ResearchCallsReader/1.0; reads once a day)" -D head.txt -o page.html -w '%{http_code} %{num_redirects} %{url_effective}\n' "https://link.springer.com/journal/10586/collections?filter=Open"
+          grep -iE '^(HTTP|location|server|retry-after|x-)' head.txt | cut -c1-200
+          wc -c page.html; grep -oiE '<title>[^<]*' page.html | head -3
+          sed 's/<[^>]*>/ /g' page.html | tr -s ' \n' ' ' | cut -c1-900
+          curl -s --max-time 20 https://link.springer.com/robots.txt | head -40
