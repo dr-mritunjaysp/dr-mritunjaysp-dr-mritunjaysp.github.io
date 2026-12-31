@@ -3,11 +3,15 @@
 import { Check, RotateCcw, X } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { hashBlock, meets, type Block } from "./crypto";
+import { Tour } from "./Tour";
+import { TOURS } from "./tours";
 
 /** A working model the reader can use. */
 export function Demo({ title, hint, onReset, children }: { title: string; hint: ReactNode; onReset?: () => void; children: ReactNode }) {
+  const root = useRef<HTMLElement>(null);
+  const tour = TOURS[title];
   return (
-    <section className="bc-demo" aria-label={title}>
+    <section className="bc-demo" aria-label={title} ref={root}>
       <header>
         <div>
           <span className="bc-demo-mark">Live demo</span>
@@ -20,6 +24,7 @@ export function Demo({ title, hint, onReset, children }: { title: string; hint: 
         )}
       </header>
       <p className="bc-hint">{hint}</p>
+      {tour && <Tour root={root} steps={tour} onReset={onReset} />}
       {children}
     </section>
   );

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createHash, createVerify, createPublicKey } from "node:crypto";
 import test from "node:test";
 import * as c from "../app/blockchain/crypto.ts";
@@ -71,4 +72,88 @@ test("other models follow their rules", () => {
   assert.equal(m.bb84(500, false, random).filter((p) => p.error).length, 0);
   const spied = m.bb84(20000, true, random).filter((p) => p.kept);
   assert.ok(Math.abs(spied.filter((p) => p.error).length / spied.length - 0.25) < 0.02);
+});
+
+test("the round by round SHA-256 ends in the same hash", () => {
+  for (const text of ["", "abc", "x".repeat(55)]) {
+    const { digest } = c.shaSteps(text);
+    assert.equal(digest.map((word) => word.toString(16).padStart(8, "0")).join(""), c.sha256(text));
+  }
+});
+
+test("the small curve has 79 points, and small signatures pass, fail and leak as the lesson says", () => {
+  const dots = m.curveDots();
+  assert.equal(new Set(dots.map(String)).size, 78);
+  assert.ok(dots.every(([x, y]) => (y * y - x ** 3 - 7) % 67 === 0));
+  assert.equal(m.timesDot(79, m.CURVE.G), null);
+  let leaks = 0;
+  for (let d = 1; d < 79; d += 7) {
+    const Q = m.timesDot(d, m.CURVE.G);
+    for (let k = 1; k < 79; k += 5) {
+      for (let z = 0; z < 79; z += 11) {
+        const { r, s } = m.smallSign(z, d, k);
+        if (!r || !s) continue;
+        assert.ok(m.smallCheck(z, r, s, Q).ok);
+        const other = m.smallSign((z + 3) % 79, d, k);
+        if (!other.s) continue;
+        assert.deepEqual(m.stealKey(z, s, (z + 3) % 79, other.s, r), { k, d });
+        leaks += 1;
+      }
+    }
+  }
+  assert.ok(leaks > 500);
+});
+
+test("the tiny machine computes, counts gas and stops endless loops", () => {
+  const sum = m.runStack(m.PROGRAMS.sum, 30000);
+  assert.equal(sum.end, "done");
+  assert.equal(sum.frames.at(-1).stored, 35);
+  assert.equal(30000 - sum.frames.at(-1).gas, 22120);
+  assert.equal(m.runStack(m.PROGRAMS.sum, 15000).frames.at(-1).stored, null);
+  const loop = m.runStack(m.PROGRAMS.loop, 120);
+  assert.equal(loop.end, "dry");
+  assert.equal(loop.frames.length, 32);
+});
+
+test("any four of eight pieces give the word back", () => {
+  const word = [72, 69, 76, 80];
+  const all = Array.from({ length: 8 }, (_, i) => [i + 1, m.through(word.map((y, x) => [x + 1, y]), i + 1, 97)]);
+  assert.deepEqual(all.slice(0, 4).map(([, y]) => y), word);
+  for (let mask = 0; mask < 256; mask += 1) {
+    const left = all.filter((_, i) => mask & (1 << i));
+    if (left.length === 4) assert.deepEqual(word.map((_, i) => m.through(left, i + 1, 97)), word);
+  }
+});
+
+test("pool loss is never positive and symmetric; the exact attack table is right", () => {
+  assert.ok(Math.abs(m.poolLoss(2) + 0.0572) < 1e-4);
+  assert.ok(Math.abs(m.poolLoss(0.2) - m.poolLoss(5)) < 1e-12);
+  assert.ok(m.attackChance(0.2, 8) < 0.01 && m.attackChance(0.2, 7) > 0.01);
+});
+
+test("in Cosmos each validator proposes exactly in proportion to its power", () => {
+  const power = [40, 25, 15, 12, 8];
+  const turns = power.map(() => 0);
+  let priority = power.map(() => 0);
+  for (let round = 0; round < 100; round += 1) {
+    const next = m.nextProposer(priority, power);
+    turns[next.proposer] += 1;
+    priority = next.priority;
+    assert.equal(priority.reduce((a, b) => a + b), 0);
+    assert.ok(Math.min(...priority) > -100);
+  }
+  assert.deepEqual(turns, power);
+  assert.deepEqual(priority, power.map(() => 0));
+});
+
+test("every formula in the maths texts has been prepared, every box is closed and every lesson has maths", async () => {
+  const { formulasIn } = await import("../app/blockchain/markup.ts");
+  const ready = JSON.parse(readFileSync(new URL("../app/blockchain/formulas.json", import.meta.url), "utf8"));
+  const texts = {};
+  for (const name of ["foundations", "building", "agreement", "programs", "use"]) Object.assign(texts, (await import(`../app/blockchain/maths/${name}.ts`))[name]);
+  assert.equal(Object.keys(texts).length, 27);
+  for (const [id, text] of Object.entries(texts)) {
+    for (const { key } of formulasIn(text)) assert.ok(ready[key], `${id}: run scripts/blockchain-formulas.mjs for ${key}`);
+    assert.equal(text.match(/^\[\/\]$/gm)?.length ?? 0, text.match(/^\[(proof|logic|example|try) .+\]$/gm)?.length ?? 0, id);
+  }
 });

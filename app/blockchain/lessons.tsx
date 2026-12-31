@@ -5,9 +5,10 @@ import { PYTHON } from "./code";
 import { BlockDemo, ChainDemo, CoinsDemo, HashDemo, KeysDemo, MerkleDemo, PeersDemo } from "./demos/basics";
 import { AttackDemo, GossipDemo, MiningRace, PbftDemo, RetargetDemo, StakeDemo } from "./demos/consensus";
 import { AmmDemo, Bb84Demo, CaveDemo, ChannelDemo, EscrowDemo, FeeDemo, ReentrancyDemo, SchnorrDemo, SwapDemo, ThroughputDemo, UtxoDemo } from "./demos/apps";
+import { CometDemo, IbcDemo } from "./demos/cosmos";
 import { ChooseDemo, Glossary, Quiz } from "./demos/review";
 import {
-  BlockFigure, BridgeFigure, FabricFigure, FinalityFigure, ForkFigure, HashFigure, IotFigure, LayersFigure, QkdFigure, RollupFigure, SignFigure, SupplyFigure,
+  BlockFigure, BridgeFigure, CosmosMapFigure, CosmosStackFigure, FabricFigure, FinalityFigure, ForkFigure, HashFigure, IotFigure, LayersFigure, QkdFigure, RollupFigure, SignFigure, SupplyFigure,
   TimelineFigure, TrilemmaFigure, TrustFigure,
 } from "./figures";
 import { Code, Figure, Flow, Table } from "./ui";
@@ -414,7 +415,7 @@ const parts: Part[] = [
         body: () => (
           <>
             <p>
-              Work is measured in <strong>gas</strong>. A simple payment costs 21,000 gas. Writing new data costs much more than adding two numbers. Your fee is the gas used times the price per gas, and the price is given in <strong>gwei</strong>, a billionth
+              Work is measured in <strong>gas</strong>. A simple payment to an account already in use costs 21,000 gas. Writing new data costs much more than adding two numbers. Your fee is the gas used times the price per gas, and the price is given in <strong>gwei</strong>, a billionth
               of an ETH. If the gas runs out, all changes are undone, but the fee is still lost, because the work was done.
             </p>
             <FeeDemo />
@@ -534,6 +535,71 @@ const parts: Part[] = [
           </>
         ),
         ask: { q: "In an atomic swap, why does Bala's lock run out before Alice's?", options: ["Chain B is faster", "So that he still has time to use the secret after she reveals it", "To pay less gas", "It makes no difference"], answer: 1, why: "Alice reveals the secret when she claims on chain B. Bala then needs time to claim on chain A." },
+      },
+      {
+        id: "cosmos",
+        title: "Cosmos, a network of blockchains",
+        lead: "Most projects build a program on somebody else's chain. Cosmos gives you the parts to build a whole chain of your own, and a common language to talk to the others.",
+        demo: "Run validators, send ATOM",
+        body: () => (
+          <>
+            <p>
+              On a shared chain all programs compete for the same space and live by the same rules. A chain of its own can choose its fees, its speed and its members. The price is that it must find its own validators. Cosmos lowers that
+              price with three building blocks:
+            </p>
+            <ul>
+              <li><strong>CometBFT</strong> (formerly Tendermint) spreads transactions and brings the validators to agreement. You do not have to write consensus yourself.</li>
+              <li><strong>The Cosmos SDK</strong> is a kit of modules for accounts, staking, votes and more. You add the one that makes your chain special.</li>
+              <li><strong>IBC</strong>, short for Inter-Blockchain Communication, carries coins and messages between chains without a trusted middleman.</li>
+            </ul>
+            <CosmosStackFigure />
+            <h3>How a block is agreed on</h3>
+            <p>A known set of validators votes in two rounds. More than two thirds of the voting power is needed each time. A block that gets there is final at once: there is no waiting for confirmations and there are no forks to choose from.</p>
+            <CometDemo />
+            <h3>Many chains, one language</h3>
+            <CosmosMapFigure />
+            <p>
+              Each chain keeps a small <strong>light client</strong> of the other: the headers and the validators who sign them. A <strong>relayer</strong> is only a messenger. It cannot cheat, because every packet comes with a Merkle proof
+              that the receiving chain checks by itself.
+            </p>
+            <IbcDemo />
+            <p>
+              The vouchers on the other chain are as good as the chain they come from and the chain they sit on. If a chain is taken over by its own validators, IBC cannot repair that. It only keeps the damage from
+              creating coins on other chains out of nothing.
+            </p>
+            <h3>The Cosmos Hub and ATOM</h3>
+            <p>
+              The idea was described by Jae Kwon and Ethan Buchman in 2016, and the first chain, the <strong>Cosmos Hub</strong>, started on 13 March 2019. IBC arrived there in February 2021. Its coin ATOM is staked by the validators and by
+              people who delegate to them. Delegators share in the rewards, and also in the punishment.
+            </p>
+            <Table
+              caption="Settings of the Cosmos Hub, as reported at the end of October 2026"
+              head={["Setting", "Value", "What it does"]}
+              rows={[
+                ["Active validators", "Up to 180", "Only those with the most stake vote"],
+                ["Time to take stake back", "21 days", "Cheats can still be punished in this time"],
+                ["Signing two blocks at one height", "5% of the stake is lost", "Makes cheating dear"],
+                ["Being offline too long", "0.01% is lost, and a pause of 10 minutes", "A small push to stay awake"],
+                ["New ATOM per year", "7% to 10%", "Rises when less than 67% is staked"],
+              ]}
+            />
+            <p>
+              Not everything went as planned. The Hub once offered its validators to protect smaller chains, but this service was removed in September 2026. In the same month the Hub stood still for about a day after an attack on Neutron,
+              one of its neighbours. In 2025 a new version, IBC v2, made the protocol simpler and opened the way to Ethereum.
+            </p>
+            <Table
+              caption="Three ways to live with many chains"
+              head={["", "Cosmos", "Polkadot", "Ethereum rollups"]}
+              rows={[
+                ["Who protects a chain", "Its own validators", "The shared relay chain", "Ethereum"],
+                ["Freedom of design", "Greatest", "Great", "Within the limits of the rollup"],
+                ["How they talk", "IBC, chain to chain", "Through the relay chain", "Through Ethereum or bridges"],
+                ["Main weakness", "A small chain is cheap to attack", "Depends on one centre", "Many still have a single operator"],
+              ]}
+            />
+          </>
+        ),
+        ask: { q: "Validators with 40% of the voting power of a Cosmos chain go offline. What happens?", options: ["The chain splits in two", "The other 60% go on as before", "The chain stops until more than two thirds are back", "All coins are lost"], answer: 2, why: "More than two thirds must sign. CometBFT stops rather than risk two different histories. The coins are safe, but nobody can move them for a while." },
       },
     ],
   },
@@ -696,8 +762,8 @@ const parts: Part[] = [
       },
       {
         id: "glossary",
-        title: "Words and further reading",
-        lead: "Short meanings of the words in this course, and the original papers behind it.",
+        title: "Words, formulas and sources",
+        lead: "Short meanings of the words in this course, the original papers behind it, and all formulas on one page.",
         body: () => (
           <>
             <Glossary />
@@ -726,6 +792,10 @@ const SOURCES: [string, string, string][] = [
   ["Analysis of hashrate-based double-spending", "M. Rosenfeld, 2014", "https://arxiv.org/abs/1402.2009"],
   ["Ethereum: A Secure Decentralised Generalised Transaction Ledger", "G. Wood", "https://ethereum.github.io/yellowpaper/paper.pdf"],
   ["EIP-1559: Fee market change", "V. Buterin and others", "https://eips.ethereum.org/EIPS/eip-1559"],
+  ["The latest gossip on BFT consensus (Tendermint)", "E. Buchman, J. Kwon and Z. Milosevic, 2018", "https://arxiv.org/abs/1807.04938"],
+  ["The Interblockchain Communication Protocol", "C. Goes, 2020", "https://arxiv.org/abs/2006.15918"],
+  ["Majority is not Enough: Bitcoin Mining is Vulnerable", "I. Eyal and E. G. Sirer, 2013", "https://arxiv.org/abs/1311.0243"],
+  ["Impossibility of Distributed Consensus with One Faulty Process", "M. Fischer, N. Lynch and M. Paterson, 1985", "https://doi.org/10.1145/3149.214121"],
   ["Hyperledger Fabric", "E. Androulaki and others, EuroSys 2018", "https://doi.org/10.1145/3190508.3190538"],
   ["Efficient signature generation by smart cards", "C. P. Schnorr, Journal of Cryptology, 1991", "https://doi.org/10.1007/BF00196725"],
   ["How to Explain Zero-Knowledge Protocols to Your Children", "J.-J. Quisquater, L. Guillou and others, CRYPTO '89", "https://doi.org/10.1007/0-387-34805-0_60"],

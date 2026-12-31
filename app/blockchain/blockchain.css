@@ -2343,6 +2343,579 @@
   font-weight: 500;
 }
 
+/* ---------- The maths and logic behind a lesson ---------- */
+@font-face {
+  font-family: "STIX Two Math";
+  src: url("/fonts/stix-two-math-subset.woff2") format("woff2");
+  font-display: swap;
+}
+
+.bc-page :is(math, math *) {
+  font-family: "STIX Two Math", "Cambria Math", math !important;
+}
+
+.bc-page math {
+  font-size: 1.1em;
+  line-height: normal;
+}
+
+.bc-page math.tml-display {
+  display: block;
+  width: 100%;
+}
+
+.bc-page mtd.tml-right {
+  text-align: right;
+}
+
+.bc-page mtd.tml-left {
+  text-align: left;
+}
+
+.bc-page mtable.tml-jot mtd {
+  padding-top: 0.32em;
+  padding-bottom: 0.32em;
+}
+
+.bc-maths {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  gap: 16px;
+}
+
+.bc-maths > h3 {
+  font-size: 1.55rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.bc-maths h4 {
+  margin-top: 16px;
+  font-size: 1.18rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.bc-maths :is(p, ul, ol):not(.bc-demo *, .bc-figure *) {
+  max-width: 70ch;
+}
+
+.bc-maths > :is(ul, ol),
+.bc-box-text :is(ul, ol),
+.bc-try :is(ul, ol) {
+  display: grid;
+  padding-left: 1.3em;
+  gap: 7px;
+}
+
+.bc-maths > ul,
+.bc-box-text ul {
+  list-style: disc;
+}
+
+.bc-maths > ol,
+.bc-box-text ol {
+  list-style: decimal;
+}
+
+.bc-formula {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 6px 2px;
+  scrollbar-width: thin;
+}
+
+.bc-box-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--main-soft);
+  gap: 12px;
+}
+
+.bc-box-text.is-logic {
+  background: var(--tint);
+}
+
+.bc-box-text.is-example {
+  background: var(--warm-soft);
+}
+
+.bc-box-text h5 {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.bc-box-text h5 > span:first-child {
+  display: block;
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.bc-box-text.is-example h5 > span:first-child {
+  color: var(--warm);
+}
+
+.bc-try {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.bc-try summary {
+  display: grid;
+  padding: 16px 20px;
+  cursor: pointer;
+  gap: 4px;
+  list-style: none;
+}
+
+.bc-try summary::-webkit-details-marker {
+  display: none;
+}
+
+.bc-try summary b {
+  color: var(--accent);
+  font-size: 0.88rem;
+}
+
+.bc-try summary i {
+  color: var(--accent);
+  font-size: 0.93rem;
+  font-style: normal;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bc-try[open] summary i {
+  display: none;
+}
+
+.bc-try > div {
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px 18px;
+  gap: 12px;
+}
+
+/* ---------- A demo that plays by itself ---------- */
+.bc-demo {
+  position: relative;
+}
+
+.bc-page .bc-demo > .bc-watch {
+  border-color: transparent;
+  background: linear-gradient(100deg, var(--accent), color-mix(in srgb, var(--accent) 62%, var(--s3)));
+  color: var(--button-text);
+}
+
+.bc-hand {
+  position: absolute;
+  z-index: 6;
+  fill: var(--s4);
+  color: #1c1200;
+  filter: drop-shadow(0 2px 5px rgb(0 0 0 / 35%));
+  pointer-events: none;
+  transition: left 0.6s cubic-bezier(0.3, 0.7, 0.2, 1), top 0.6s cubic-bezier(0.3, 0.7, 0.2, 1), transform 0.15s;
+}
+
+.bc-hand.is-down {
+  transform: scale(0.8);
+  transition-duration: 0.06s;
+}
+
+.bc-tour {
+  position: sticky;
+  z-index: 5;
+  bottom: 12px;
+  display: grid;
+  overflow: hidden;
+  align-items: center;
+  order: 99;
+  padding: 14px 16px 17px;
+  border-radius: 14px;
+  background: #0d2340;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 28%);
+  color: #fff;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 6px 14px;
+}
+
+.bc-tour span {
+  color: #b9cbe4;
+  font-size: 0.86rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.bc-tour p {
+  font-size: 1.02rem;
+  line-height: 1.4;
+}
+
+.bc-page .bc-tour button {
+  min-height: 38px;
+  padding: 4px 14px;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 10px;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.bc-tour i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: var(--s4);
+  transition: width 0.4s;
+}
+
+/* ---------- Maths demos ---------- */
+.bc-words {
+  display: grid;
+  padding: 0;
+  margin-top: 6px !important;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+  list-style: none;
+}
+
+.bc-words li {
+  padding: 3px 0;
+  border-radius: 5px;
+  background: var(--tint);
+  font-family: var(--mono) !important;
+  font-size: 0.74rem;
+  text-align: center;
+  transition: background 0.2s;
+}
+
+.bc-words li.is-text,
+.bc-words li.is-edge,
+.bc-label i.is-text {
+  background: color-mix(in srgb, var(--s1) 30%, var(--surface));
+}
+
+.bc-words li.is-length,
+.bc-label i.is-length {
+  background: color-mix(in srgb, var(--s3) 34%, var(--surface));
+}
+
+.bc-label i {
+  padding: 0 5px;
+  border-radius: 4px;
+  color: var(--text);
+  font-style: normal;
+}
+
+.bc-words li.is-source {
+  box-shadow: inset 0 0 0 2px var(--s4);
+}
+
+.bc-words li.is-now {
+  background: var(--s2);
+  color: #1c0b00;
+  font-weight: 700;
+}
+
+.bc-registers {
+  display: grid;
+  padding: 0;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+  list-style: none;
+}
+
+.bc-registers li {
+  display: grid;
+  padding: 7px 4px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  text-align: center;
+  transition: background 0.2s;
+}
+
+.bc-registers code {
+  font-size: 0.78rem;
+}
+
+.bc-registers .is-new {
+  border-color: var(--s2);
+  background: color-mix(in srgb, var(--s2) 16%, var(--surface));
+}
+
+.bc-math mark {
+  background: color-mix(in srgb, var(--s4) 45%, transparent);
+  color: inherit;
+}
+
+.bc-speck {
+  fill: color-mix(in srgb, var(--s1) 55%, transparent);
+}
+
+.bc-speck.is-now {
+  fill: var(--s2);
+}
+
+.bc-line-dot {
+  fill: var(--muted);
+}
+
+.bc-trail {
+  fill: none;
+  stroke: color-mix(in srgb, var(--s2) 60%, transparent);
+  stroke-width: 1.4;
+}
+
+.bc-theory,
+.bc-curve {
+  fill: none;
+  stroke: var(--s2);
+  stroke-width: 2.2;
+}
+
+.bc-curve {
+  stroke: var(--s1);
+}
+
+.bc-machine {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 18px;
+}
+
+.bc-machine ol {
+  display: grid;
+  align-content: start;
+  padding: 0;
+  gap: 3px;
+  list-style: none;
+}
+
+.bc-machine li {
+  display: grid;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--tint);
+  grid-template-columns: 24px 1fr auto;
+  gap: 8px;
+}
+
+.bc-machine li.is-now {
+  background: var(--main-soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.bc-machine small {
+  color: var(--muted);
+}
+
+.bc-machine .bc-pile {
+  display: grid;
+  min-height: 92px;
+  align-content: start;
+  padding: 0;
+  margin: 6px 0 14px;
+  gap: 4px;
+  list-style: none;
+}
+
+.bc-machine .bc-pile li {
+  display: block;
+  border: 1px solid var(--s1);
+  background: color-mix(in srgb, var(--s1) 14%, var(--surface));
+  font-weight: 650;
+  text-align: center;
+  animation: bc-drop 0.3s ease-out;
+}
+
+.bc-machine .bc-pile .is-none {
+  border: 1px dashed var(--line);
+  background: none;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.bc-machine > div > b {
+  display: block;
+}
+
+@keyframes bc-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+.bc-gas {
+  overflow: hidden;
+  height: 10px;
+  border-radius: 6px;
+  background: var(--line);
+}
+
+.bc-gas i {
+  display: block;
+  height: 100%;
+  background: var(--s3);
+  transition: width 0.35s;
+}
+
+.bc-pieces {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bc-page .bc-pieces button {
+  display: grid;
+  padding: 10px 2px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface-strong);
+  cursor: pointer;
+  text-align: center;
+}
+
+.bc-pieces small {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.bc-page .bc-pieces button[aria-pressed="true"] {
+  border-style: dashed;
+  border-color: var(--bad);
+  background: none;
+}
+
+.bc-pieces button[aria-pressed="true"] b {
+  color: var(--bad);
+}
+
+/* ---------- Cosmos ---------- */
+.bc-phases {
+  display: grid;
+  padding: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  list-style: none;
+}
+
+.bc-phases li {
+  padding: 6px 2px;
+  border-radius: 9px;
+  background: var(--tint);
+  color: var(--muted);
+  font-size: 0.92rem;
+  text-align: center;
+  transition: background 0.25s;
+}
+
+.bc-phases [aria-current] {
+  background: var(--accent);
+  color: var(--button-text);
+  font-weight: 650;
+}
+
+.bc-seat circle {
+  fill: var(--surface-strong);
+  stroke: var(--s1);
+  stroke-width: 2;
+}
+
+.bc-seat.is-proposer circle {
+  stroke: var(--s2);
+  stroke-width: 5;
+}
+
+.bc-seat.is-off {
+  opacity: 0.5;
+}
+
+.bc-seat.is-off circle {
+  stroke-dasharray: 5 4;
+}
+
+.bc-comet-block {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 2;
+  transition: fill 0.3s, stroke 0.3s;
+}
+
+.bc-comet-block.is-seen {
+  stroke: var(--s2);
+}
+
+.bc-comet-block.is-step-2 {
+  fill: color-mix(in srgb, var(--s1) 14%, var(--surface));
+}
+
+.bc-comet-block.is-step-3 {
+  fill: var(--ok-soft);
+  stroke: var(--ok);
+}
+
+.bc-ballot {
+  fill: var(--s1);
+  animation: bc-vote-in 0.8s ease-in forwards;
+}
+
+.bc-ballot.is-second {
+  fill: var(--s3);
+}
+
+@keyframes bc-vote-in {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    opacity: 0;
+    offset-distance: 82%;
+  }
+}
+
+.bc-hub {
+  fill: var(--main-soft);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.bc-packet {
+  opacity: 0;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s;
+}
+
+.bc-packet.is-on {
+  opacity: 1;
+}
+
+.bc-packet rect {
+  fill: var(--s4);
+}
+
+.bc-packet text {
+  fill: #1c1200;
+  font-weight: 700;
+}
+
+.bc-pop {
+  font-weight: 700;
+  animation: bc-in 0.4s;
+}
+
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1000px) {
   .bc-course {
@@ -2476,6 +3049,61 @@
   .bc-math li {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
+  }
+
+  .bc-registers,
+  .bc-pieces {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .bc-words li {
+    font-size: 0.58rem;
+  }
+
+  .bc-machine {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .bc-machine li {
+    padding: 6px;
+    font-size: 0.86rem;
+    grid-template-columns: 14px 1fr auto;
+    gap: 5px;
+  }
+
+  .bc-page math {
+    font-size: 1.02em;
+  }
+
+  .bc-box-text {
+    padding: 16px 14px;
+  }
+
+  .bc-try summary {
+    padding: 15px 14px;
+  }
+
+  .bc-try > div {
+    padding: 0 14px 16px;
+  }
+
+  .bc-page .bc-demo > .bc-watch {
+    align-self: stretch;
+  }
+
+  .bc-tour {
+    padding: 12px 12px 15px;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .bc-tour span {
+    grid-column: 1;
+  }
+
+  .bc-tour p {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 
   .bc-next {

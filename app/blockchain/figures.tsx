@@ -96,7 +96,7 @@ function Ledger({ x, y, big }: { x: number; y: number; big?: boolean }) {
 
 export function LayersFigure() {
   const layers = [
-    ["Application", "Wallets, voting, supply chains, exchanges", "Lessons 17, 24"],
+    ["Application", "Wallets, voting, supply chains, exchanges", "Lessons 17, 25"],
     ["Contract", "Programs that run on every node", "Lessons 15, 16"],
     ["Consensus", "How strangers agree on the next block", "Lessons 11 to 14"],
     ["Network", "How blocks and payments spread", "Lesson 10"],
@@ -408,3 +408,82 @@ export function IotFigure() {
   );
 }
 
+
+/* ---------- Adding points on the real curve ---------- */
+
+export function CurveFigure() {
+  const x = (value: number) => 150 + value * 58;
+  const y = (value: number) => 150 - value * 20;
+  const half = Array.from({ length: 111 }, (_, index) => -Math.cbrt(7) + (index / 110) ** 2 * 5.35);
+  const arm = (sign: number) => half.map((value) => `${x(value).toFixed(1)},${y(sign * Math.sqrt(Math.max(0, value ** 3 + 7))).toFixed(1)}`);
+  const P: [number, number] = [-1.8, Math.sqrt(7 - 5.832)];
+  const Q: [number, number] = [0, Math.sqrt(7)];
+  const slope = (Q[1] - P[1]) / (Q[0] - P[0]);
+  const rx = slope * slope - P[0] - Q[0];
+  const ry = Q[1] + slope * rx;
+  const line = `M${x(-2.45)} ${y(Q[1] - 2.45 * slope)}L${x(3.4)} ${y(Q[1] + 3.4 * slope)}`;
+  const drop = `M${x(rx)} ${y(ry)}L${x(rx)} ${y(-ry)}`;
+  return (
+    <Figure caption="Adding two points of y² = x³ + 7, drawn over the ordinary numbers. The line through P and Q meets the curve a third time. Its mirror image is P + Q.">
+      <svg className="bc-svg" viewBox="0 0 400 300" role="img" aria-label="A line through P and Q meets the curve at a third point, which is mirrored to give P plus Q">
+        <line className="bc-axis" x1={10} x2={390} y1={150} y2={150} />
+        <polyline className="bc-curve" points={[...arm(1).reverse(), ...arm(-1)].join(" ")} />
+        <Wire d={line} />
+        <Wire d={drop} dashed />
+        <Go d={`${line.replace(/L.*/, "")}L${x(rx)} ${y(ry)}L${x(rx)} ${y(-ry)}`} time={5} r={5} />
+        <circle cx={x(P[0])} cy={y(P[1])} r={6} fill="var(--s1)" />
+        <circle cx={x(Q[0])} cy={y(Q[1])} r={6} fill="var(--s3)" />
+        <circle cx={x(rx)} cy={y(ry)} r={5} fill="none" stroke="var(--s2)" strokeWidth={2} />
+        <circle cx={x(rx)} cy={y(-ry)} r={7} fill="var(--s2)" />
+        <text x={x(P[0]) - 4} y={y(P[1]) - 14} textAnchor="middle">P</text>
+        <text x={x(Q[0]) - 4} y={y(Q[1]) - 14} textAnchor="middle">Q</text>
+        <text x={x(rx) + 14} y={y(ry) + 16}>third point</text>
+        <text x={x(rx) + 14} y={y(-ry) + 2}>P + Q</text>
+      </svg>
+    </Figure>
+  );
+}
+
+/* ---------- Cosmos ---------- */
+
+export function CosmosMapFigure() {
+  const zones: [string, string, number, number][] = [["Osmosis", "exchange", 62, 58], ["dYdX", "futures", 338, 58], ["Celestia", "data", 46, 172], ["Injective", "finance", 354, 172], ["Your chain", "your rules", 118, 262], ["Ethereum", "over IBC v2", 282, 262]];
+  return (
+    <Figure caption="Every chain has its own validators, coin and rules. IBC carries packets between any two of them. The Cosmos Hub is one chain among the others, not their master.">
+      <svg className="bc-svg" viewBox="0 0 400 300" role="img" aria-label="The Cosmos Hub in the middle, connected with Osmosis, dYdX, Celestia, Injective, Ethereum and your own chain">
+        <Wire d="M62 58L338 58" dashed />
+        <Wire d="M46 172L62 58" dashed />
+        <Wire d="M354 172L338 58" dashed />
+        <Wire d="M118 262L46 172" dashed />
+        {zones.map(([name, , x, y], index) => <g key={name}><Wire d={`M200 158L${x} ${y}`} /><Go d={index % 2 ? `M200 158L${x} ${y}` : `M${x} ${y}L200 158`} time={2.6} wait={index * 0.4} tone={index % 2 ? "warm" : undefined} /></g>)}
+        <circle className="bc-hub" cx={200} cy={158} r={42} />
+        <text x={200} y={155} textAnchor="middle">Cosmos</text>
+        <text x={200} y={171} textAnchor="middle">Hub</text>
+        {zones.map(([name, sub, x, y]) => <Box key={name} x={x - 43} y={y - 21} w={86} h={42} title={name} sub={sub} />)}
+      </svg>
+    </Figure>
+  );
+}
+
+export function CosmosStackFigure() {
+  return (
+    <Figure caption="Inside one Cosmos chain. CometBFT puts the transactions in order and knows nothing about their meaning. The application, built from ready modules, gives them meaning. They talk through a small interface called ABCI.">
+      <svg className="bc-svg" viewBox="0 0 400 274" role="img" aria-label="Three layers of a Cosmos chain: application modules, ABCI, and CometBFT with consensus and network">
+        <rect className="bc-frame" x={14} y={10} width={372} height={104} rx={12} />
+        <text x={28} y={31}>Application, built with the Cosmos SDK</text>
+        {["bank", "staking", "gov", "ibc", "yours"].map((name, index) => <Box key={name} x={26 + index * 71} y={46} w={64} h={36} title={name} tone={name === "yours" ? "warm" : undefined} />)}
+        <text x={200} y={102} textAnchor="middle" className="is-small">modules: change the state</text>
+        <Wire d="M110 114L110 172" />
+        <Wire d="M290 172L290 114" />
+        <Go d="M110 172L110 114" time={1.8} />
+        <Go d="M290 114L290 172" time={1.8} wait={0.9} tone="warm" />
+        <text x={200} y={140} textAnchor="middle">ABCI</text>
+        <text x={200} y={156} textAnchor="middle" className="is-small">block in, new state hash out</text>
+        <rect className="bc-frame" x={14} y={172} width={372} height={90} rx={12} />
+        <text x={28} y={193}>CometBFT</text>
+        <Box x={26} y={206} w={168} h={42} title="Consensus" sub="propose, vote, commit" />
+        <Box x={206} y={206} w={168} h={42} title="Network" sub="gossip of blocks and votes" />
+      </svg>
+    </Figure>
+  );
+}

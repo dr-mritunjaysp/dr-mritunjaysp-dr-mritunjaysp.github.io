@@ -6,6 +6,7 @@ import { SeaHeading } from "../Sea";
 import { Ask } from "./demos/review";
 import { GrowingChain } from "./figures";
 import { parts, type Paper } from "./lessons";
+import { Maths } from "./maths";
 
 const lessons = parts.flatMap((part) => part.lessons.map((lesson) => ({ ...lesson, part: part.name })));
 const demos = lessons.filter((lesson) => lesson.demo).length;
@@ -70,7 +71,7 @@ export function BlockchainPage({ papers }: { papers: Paper[] }) {
   return (
     <section className="page-section bc-page">
       <SeaHeading eyebrow="Tutorial and live demos" title="Blockchain">
-        Learn how a blockchain works by using one. {lessons.length} short lessons, from the first hash to quantum-safe signatures, with working models you can break and repair.
+        Learn how a blockchain works by using one. {lessons.length} lessons, from the first hash to quantum-safe signatures, with the maths and logic behind each and working models that you can use yourself or watch.
       </SeaHeading>
       <GrowingChain />
       <div className="bc-course">
@@ -108,6 +109,7 @@ export function BlockchainPage({ papers }: { papers: Paper[] }) {
           <h2>{lesson.title}</h2>
           <p className="bc-lead">{lesson.lead}</p>
           {lesson.body(papers)}
+          <Maths id={lesson.id} />
           {lesson.ask && (
             <section className="bc-demo is-ask" aria-label="Check yourself">
               <h3>Check yourself</h3>
@@ -118,7 +120,7 @@ export function BlockchainPage({ papers }: { papers: Paper[] }) {
             {before ? <a href={`#${before.id}`}><ArrowLeft size={18} aria-hidden="true" /><span><small>Previous</small>{before.title}</span></a> : <span />}
             {after && <a className="is-next" href={`#${after.id}`} onClick={mark}><span><small>Next</small>{after.title}</span><ArrowRight size={18} aria-hidden="true" /></a>}
           </nav>
-          {at === 0 && <p className="bc-note">{demos} lessons have live demos. They run on your device, nothing is sent anywhere, and no real money is involved.</p>}
+          {at === 0 && <p className="bc-note">{demos} lessons have live demos. Press &ldquo;Watch how it works&rdquo; and a demo plays by itself. They run on your device, nothing is sent anywhere, and no real money is involved.</p>}
         </article>
       </div>
     </section>

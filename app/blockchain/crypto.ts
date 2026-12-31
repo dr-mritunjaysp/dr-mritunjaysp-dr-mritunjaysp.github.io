@@ -212,3 +212,40 @@ export function verify(message: string, signature: string, publicKey: string): b
 
 /** A short classroom address: the last 40 digits of the hash of the public key. Real chains use their own rules. */
 export const addressOf = (publicKey: string) => `0x${sha256(publicKey).slice(-40)}`;
+
+/* ---------- SHA-256, one round at a time ---------- */
+
+export type ShaRound = { before: number[]; after: number[]; S1: number; ch: number; k: number; w: number; t1: number; S0: number; maj: number; t2: number };
+
+/** Every step of SHA-256 for a text of at most 55 bytes, which fits into one block of 512 bits. */
+export function shaSteps(text: string) {
+  const input = encoder.encode(text).slice(0, 55);
+  const bytes = new Uint8Array(64);
+  bytes.set(input);
+  bytes[input.length] = 0x80;
+  const view = new DataView(bytes.buffer);
+  view.setUint32(60, input.length * 8);
+  const turn = (x: number, by: number) => (x >>> by) | (x << (32 - by));
+  const words = Array.from({ length: 16 }, (_, i) => view.getUint32(i * 4));
+  for (let i = 16; i < 64; i += 1) {
+    const x = words[i - 15], y = words[i - 2];
+    words.push((words[i - 16] + (turn(x, 7) ^ turn(x, 18) ^ (x >>> 3)) + words[i - 7] + (turn(y, 17) ^ turn(y, 19) ^ (y >>> 10))) >>> 0);
+  }
+  const start = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+  const rounds: ShaRound[] = [];
+  let now = start;
+  for (let i = 0; i < 64; i += 1) {
+    const [a, b, c, d, e, f, g, h] = now;
+    const S1 = (turn(e, 6) ^ turn(e, 11) ^ turn(e, 25)) >>> 0;
+    const ch = ((e & f) ^ (~e & g)) >>> 0;
+    const k = K[i] >>> 0;
+    const t1 = (h + S1 + ch + k + words[i]) >>> 0;
+    const S0 = (turn(a, 2) ^ turn(a, 13) ^ turn(a, 22)) >>> 0;
+    const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+    const t2 = (S0 + maj) >>> 0;
+    const after = [(t1 + t2) >>> 0, a, b, c, (d + t1) >>> 0, e, f, g];
+    rounds.push({ before: now, after, S1, ch, k, w: words[i], t1, S0, maj, t2 });
+    now = after;
+  }
+  return { length: input.length, words, start, rounds, digest: start.map((word, i) => (word + now[i]) >>> 0) };
+}
