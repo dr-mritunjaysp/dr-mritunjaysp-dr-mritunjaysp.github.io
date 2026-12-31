@@ -23,6 +23,12 @@ export function generateMetadata({ params }: { params: Promise<{ section: string
         description: "Listen to the complete Ramcharitmanas by All India Radio, with the verses in Hindi as they are sung and a moving picture for each part of the story.",
       };
     }
+    if (section === "blockchain") {
+      return {
+        title: "Blockchain tutorial with live demos · Dr. Mritunjay Shall Peelam",
+        description: "Learn blockchain by using it: hashing, signatures, mining, consensus, smart contracts, zero-knowledge proofs and quantum safety, with live demos and animated figures.",
+      };
+    }
     if (section === "posture-coach") {
       return {
         title: "Posture Coach · Private AI Exercise Form Tracking",

@@ -82,6 +82,7 @@ import { FingerCounterPage } from "./finger-counter/FingerCounterPage";
 import { PostureCoachApp } from "./posture-coach/PostureCoachApp";
 import { FlipClockPage } from "./flip-clock/FlipClockPage";
 import { RamayanPage } from "./ramayan/RamayanPage";
+import { BlockchainPage } from "./blockchain/BlockchainPage";
 import { sitePublicPath, stripSiteBasePath } from "./site-public-path";
 
 type SectionKey =
@@ -4270,7 +4271,7 @@ export function PortfolioApp({ section = "home" }: { section?: string }) {
       content = <ComingSoonPage kind="Quantum Computing" />;
       break;
     case "blockchain":
-      content = <ComingSoonPage kind="Blockchain" />;
+      content = <BlockchainPage papers={publications.filter((paper) => /block-?chain/i.test(paper.title))} />;
       break;
     case "poems":
       content = <ComingSoonPage kind="Poems" />;
