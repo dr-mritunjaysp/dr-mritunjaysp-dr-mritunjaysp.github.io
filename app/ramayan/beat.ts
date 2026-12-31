@@ -1,18 +1,17 @@
 /** Animation that follows the music: the progress line is the loudness of the song itself, with a light running along it,
- *  and on each beat rings, notes and small balloons leave the player and float slowly upward.
+ *  and on each beat bars of light stand up around the player and notes float slowly upward.
  *  The beats were measured beforehand and come with the song, so the sound itself stays untouched and phones keep playing when locked.
  *  A file holds 4 bytes for each tenth of a second: loudness of six pitch bands (4 bits each), then the beat in each half of it. */
 
 import { beat, drawSmoke, type Smoke } from "./smoke";
 
 type Views = { shell: HTMLElement; aura: HTMLCanvasElement; rings: HTMLCanvasElement; line: HTMLCanvasElement };
-type Ring = { age: number; power: number };
-type Floater = { x: number; y: number; rise: number; sway: number; phase: number; age: number; life: number; size: number; tone: number; note?: string };
+type Floater = { x: number; y: number; rise: number; sway: number; phase: number; age: number; life: number; size: number; tone: number; note: string };
 export type BeatHandle = { song(data: Uint8Array | null): void; playing(on: boolean): void; refresh(): void; stop(): void };
 
 const TAU = Math.PI * 2;
 const notes = ["♪", "♫", "♩", "♬"];
-/** Room around the player for the light, in CSS pixels. Balloons need more of it above. */
+/** Room around the player for the light, in CSS pixels. Notes need more of it above. */
 const ROOM = { top: 230, bottom: 38, side: 120 };
 const BARS = 40;
 
@@ -45,7 +44,6 @@ export function startBeats({ shell, aura, rings, line: curve }: Views, audio: HT
   /** Falls more slowly than the pulse: the bars sink back gently */
   let swell = 0;
   let shape: number[] = [];
-  let ringList: Ring[] = [];
   let inside: Floater[] = [];
   let outside: Floater[] = [];
   let smoke: Smoke[] = [];
@@ -257,7 +255,7 @@ export function startBeats({ shell, aura, rings, line: curve }: Views, audio: HT
     line.fill();
   };
 
-  /** Balloons, notes and soft lights drift upward, sway a little and fade out gradually. */
+  /** Notes drift upward, sway a little and fade out gradually. */
   const drawFloaters = (context: CanvasRenderingContext2D, list: Floater[], colours: number[][], dt: number, width: number) =>
     list.filter((item) => {
       item.age += dt;
@@ -271,69 +269,21 @@ export function startBeats({ shell, aura, rings, line: curve }: Views, audio: HT
       context.save();
       context.translate(x, item.y);
       context.rotate(Math.cos(item.age * 1.1 + item.phase) * 0.16);
-      if (item.note) {
-        const ink = context.createLinearGradient(-s / 2, s / 2, s / 2, -s / 2);
-        ink.addColorStop(0, tint(colours, item.tone));
-        ink.addColorStop(1, tint(colours, item.tone + 0.3));
-        context.font = `${s * 1.5}px "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif`;
-        context.textAlign = "center";
-        context.textBaseline = "middle";
-        context.fillStyle = ink;
-        context.fillText(item.note, 0, 0);
-      } else {
-        const skin = context.createLinearGradient(-s * 0.7, -s * 0.8, s * 0.6, s);
-        skin.addColorStop(0, tint(colours, item.tone + 0.28, 0.95));
-        skin.addColorStop(1, tint(colours, item.tone, 0.8));
-        context.strokeStyle = tint(colours, item.tone, 0.7);
-        context.lineWidth = 1.1;
-        context.beginPath();
-        context.moveTo(0, s * 1.12);
-        const bend = Math.sin(item.age * 2 + item.phase) * s * 0.3;
-        context.bezierCurveTo(bend, s * 1.6, -bend, s * 2, bend * 0.6, s * 2.5);
-        context.stroke();
-        context.fillStyle = skin;
-        context.beginPath();
-        context.moveTo(0, s * 1.02);
-        context.bezierCurveTo(-s * 0.5, s * 0.85, -s * 0.86, s * 0.3, -s * 0.86, -s * 0.16);
-        context.bezierCurveTo(-s * 0.86, -s * 0.68, -s * 0.48, -s, 0, -s);
-        context.bezierCurveTo(s * 0.48, -s, s * 0.86, -s * 0.68, s * 0.86, -s * 0.16);
-        context.bezierCurveTo(s * 0.86, s * 0.3, s * 0.5, s * 0.85, 0, s * 1.02);
-        context.fill();
-        context.beginPath();
-        context.moveTo(0, s * 0.96);
-        context.lineTo(-s * 0.15, s * 1.18);
-        context.lineTo(s * 0.15, s * 1.18);
-        context.fill();
-        context.fillStyle = "rgba(255,255,255,0.6)";
-        context.beginPath();
-        context.ellipse(-s * 0.36, -s * 0.46, s * 0.13, s * 0.25, 0.5, 0, TAU);
-        context.fill();
-      }
+      const ink = context.createLinearGradient(-s / 2, s / 2, s / 2, -s / 2);
+      ink.addColorStop(0, tint(colours, item.tone));
+      ink.addColorStop(1, tint(colours, item.tone + 0.3));
+      context.font = `${s * 1.5}px "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif`;
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      context.fillStyle = ink;
+      context.fillText(item.note, 0, 0);
       context.restore();
       return true;
     });
 
-  const drawRings = (now: number, dt: number) => {
+  const drawRays = (now: number, dt: number) => {
     ring.clearRect(0, 0, size.cw, size.ch);
-    ringList = ringList.filter((item) => (item.age += dt) < 3.4);
-    if (!ringList.length && !inside.length && !smoke.length && glow < 0.01) return;
-    const far = Math.max(size.cw * 0.42, size.ch * 0.5);
-    ringList.forEach(({ age, power }) => {
-      // Each ring opens and rises like a bubble while it fades
-      const u = age / 3.4;
-      const open = 1 - (1 - u) ** 2;
-      const radius = 31 + (far - 31) * open;
-      const y = size.py - u * u * size.ch * 0.3;
-      ring.strokeStyle = across(ring, night, size.px - radius, size.px + radius, now * 0.05);
-      ring.globalAlpha = (1 - u) ** 2 * (0.22 + power * 0.3);
-      ring.lineWidth = 2 + power * 6 * (1 - u);
-      ring.beginPath();
-      ring.arc(size.px, y, radius, 0, TAU);
-      ring.stroke();
-      ring.globalAlpha *= 1.5;
-      ring.lineWidth = 1.2;
-      ring.stroke();
-    });
+    if (!inside.length && !smoke.length && glow < 0.01) return;
     // Rays of the six pitch bands around the play button
     const count = 48;
     ring.lineCap = "round";
@@ -434,18 +384,15 @@ export function startBeats({ shell, aura, rings, line: curve }: Views, audio: HT
       life: life * (0.8 + Math.random() * 0.4),
       size: 8 + Math.random() * 6 + power * 4,
       tone: Math.random(),
-      note: Math.random() < 0.42 ? notes[Math.floor(Math.random() * notes.length)] : undefined,
+      note: notes[Math.floor(Math.random() * notes.length)],
     });
     // From the play button, up over the picture
-    if (inside.length < 10) {
-      const amount = power > 0.75 ? 2 : 1;
-      for (let i = 0; i < amount; i += 1) {
-        inside.push(make(size.px + (Math.random() - 0.5) * size.cw * 0.8, size.ch - 150 - Math.random() * 50, size.ch * 0.085, 6));
-      }
+    if (inside.length < 5 && Math.random() < 0.55) {
+      inside.push(make(size.px + (Math.random() - 0.5) * size.cw * 0.8, size.ch - 150 - Math.random() * 50, size.ch * 0.085, 6));
     }
     // From the edges of the player
-    const amount = Math.round(1 + power * 2);
-    for (let i = 0; i < amount && outside.length < (wide ? 34 : 14); i += 1) {
+    const amount = Math.random() < power ? 1 : 0;
+    for (let i = 0; i < amount && outside.length < (wide ? 14 : 6); i += 1) {
       const side = wide && Math.random() < 0.6;
       const way = Math.random() < 0.5 ? 0 : 1;
       outside.push(
@@ -479,7 +426,6 @@ export function startBeats({ shell, aura, rings, line: curve }: Views, audio: HT
       if (power) {
         pulse = Math.max(pulse, power);
         swell = Math.max(swell, power);
-        if (power > 0.42 && ringList.every(({ age }) => age > 0.9)) ringList.push({ age: 0, power });
         if (power > 0.55) release(power);
         breathe(power, now);
       }
@@ -489,7 +435,7 @@ export function startBeats({ shell, aura, rings, line: curve }: Views, audio: HT
 
   const draw = (now = last, dt = 0) => {
     drawLine(now);
-    drawRings(now, dt);
+    drawRays(now, dt);
     if (!document.fullscreenElement) drawAura(now, dt);
     button?.style.setProperty("--beat", (glow * pulse).toFixed(3));
   };
@@ -504,7 +450,6 @@ export function startBeats({ shell, aura, rings, line: curve }: Views, audio: HT
     else {
       frame = 0;
       glow = 0;
-      ringList = [];
       draw(now, 0);
     }
   };
