@@ -129,7 +129,7 @@ export function globe(host: HTMLElement, live: { current: Live }, land: GeoPermi
         if (canvas.parentElement !== host) host.prepend(canvas);
         canvas.style.cssText = `position:absolute;left:${cx - side}px;top:${cy - side}px;width:${side * 2}px;height:${side * 2}px;opacity:${shown};pointer-events:none`;
         pace += (step - pace) * 0.04;
-        if (pace > 0.026 && sharp > 0.55) { sharp *= 0.8; pace = 0.016; }
+        if (pace > 0.028 && sharp > 0.7) { sharp *= 0.8; pace = 0.016; }
         ball.paint(side * 2 * pen.getTransform().a * (calm ? 1 : sharp), lon, lat, calm ? 0 : time);
       }
 
