@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-31T15:01:55.611Z",
+ "updated": "2026-12-31T15:10:02.403Z",
  "checks": [
+  {
+   "at": "2026-12-31T15:10:06.360Z",
+   "run": "52987789407",
+   "read": [
+    "IEEE Computer Society",
+    "IEEE Communications Society",
+    "CCF Deadlines (conference dates and CORE ranks)",
+    "AcademicJobsOnline",
+    "IndiaBioscience",
+    "Nature Careers"
+   ],
+   "failed": [],
+   "added": 2
+  },
   {
    "at": "2026-12-31T15:01:56.831Z",
    "read": [
@@ -17,7 +31,7 @@
    "name": "IEEE Computer Society",
    "url": "https://www.computer.org/publications/author-resources/calls-for-papers",
    "ok": true,
-   "checked": "2026-12-31T14:53:15.974Z",
+   "checked": "2026-12-31T15:09:38.887Z",
    "count": 40
   },
   {
@@ -25,8 +39,8 @@
    "name": "IEEE Communications Society",
    "url": "https://www.comsoc.org/publications/journals",
    "ok": true,
-   "checked": "2026-12-31T14:53:15.974Z",
-   "count": 29
+   "checked": "2026-12-31T15:09:38.887Z",
+   "count": 28
   },
   {
    "id": "springer",
@@ -41,7 +55,7 @@
    "name": "CCF Deadlines (conference dates and CORE ranks)",
    "url": "https://github.com/ccfddl/ccf-deadlines",
    "ok": true,
-   "checked": "2026-12-31T15:01:55.611Z",
+   "checked": "2026-12-31T15:10:01.689Z",
    "count": 196
   },
   {
@@ -49,7 +63,7 @@
    "name": "AcademicJobsOnline",
    "url": "https://academicjobsonline.org/ajo/cs",
    "ok": true,
-   "checked": "2026-12-31T15:01:55.611Z",
+   "checked": "2026-12-31T15:10:02.403Z",
    "count": 84
   },
   {
@@ -57,7 +71,7 @@
    "name": "Nature Careers",
    "url": "https://www.nature.com/naturecareers/jobs/computing/",
    "ok": true,
-   "checked": "2026-12-31T14:53:15.974Z",
+   "checked": "2026-12-31T15:10:02.403Z",
    "count": 46
   },
   {
@@ -65,7 +79,7 @@
    "name": "IndiaBioscience",
    "url": "https://indiabioscience.org/jobs",
    "ok": true,
-   "checked": "2026-12-31T14:53:15.974Z",
+   "checked": "2026-12-31T15:10:02.403Z",
    "count": 7
   },
   {
@@ -4388,20 +4402,6 @@
    "date": "2027-01-31",
    "ends": "2027-02-01T11:59:59.000Z",
    "url": "https://www.comsoc.org/publications/journals/ieee-tmbmc/cfp/advanced-microfluidic-systems-information-transfer-and-processing",
-   "source": "comsoc"
-  },
-  {
-   "id": "comsoc-ieee-tmbmc-cfp-agentic-ai-autonomous-bio-cyber-interfaces-molecular-communications-and-iobnt",
-   "kind": "issues",
-   "groups": [
-    "ieee"
-   ],
-   "title": "Agentic AI for Autonomous Bio-Cyber Interfaces in Molecular Communications and IoBNT",
-   "org": "IEEE Transactions on Molecular, Biological, and Multi-Scale Communications",
-   "publisher": "IEEE",
-   "date": "2026-12-30",
-   "ends": "2026-12-31T11:59:59.000Z",
-   "url": "https://www.comsoc.org/publications/journals/ieee-tmbmc/cfp/agentic-ai-autonomous-bio-cyber-interfaces-molecular-communications-and-iobnt",
    "source": "comsoc"
   },
   {
