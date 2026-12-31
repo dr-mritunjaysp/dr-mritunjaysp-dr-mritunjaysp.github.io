@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-31T14:50:14.215Z",
+ "updated": "2026-12-31T14:53:15.974Z",
  "sources": [
   {
    "id": "ieee-cs",
    "name": "IEEE Computer Society calls for papers",
    "url": "https://www.computer.org/publications/author-resources/calls-for-papers",
    "ok": true,
-   "checked": "2026-12-31T14:50:14.215Z",
+   "checked": "2026-12-31T14:53:15.974Z",
    "count": 41
   },
   {
@@ -14,7 +14,7 @@
    "name": "IEEE Communications Society calls for papers",
    "url": "https://www.comsoc.org/publications/journals",
    "ok": true,
-   "checked": "2026-12-31T14:50:14.215Z",
+   "checked": "2026-12-31T14:53:15.974Z",
    "count": 29
   },
   {
@@ -30,7 +30,7 @@
    "name": "CCF Deadlines, with CORE ranks",
    "url": "https://github.com/ccfddl/ccf-deadlines",
    "ok": true,
-   "checked": "2026-12-31T14:50:14.215Z",
+   "checked": "2026-12-31T14:53:15.974Z",
    "count": 195
   },
   {
@@ -38,7 +38,7 @@
    "name": "AcademicJobsOnline, computer science",
    "url": "https://academicjobsonline.org/ajo/cs",
    "ok": true,
-   "checked": "2026-12-31T14:50:14.215Z",
+   "checked": "2026-12-31T14:53:15.974Z",
    "count": 84
   },
   {
@@ -46,7 +46,7 @@
    "name": "Nature Careers, computing",
    "url": "https://www.nature.com/naturecareers/jobs/computing/",
    "ok": true,
-   "checked": "2026-12-31T14:50:14.215Z",
+   "checked": "2026-12-31T14:53:15.974Z",
    "count": 46
   },
   {
@@ -54,7 +54,7 @@
    "name": "IndiaBioscience jobs",
    "url": "https://indiabioscience.org/jobs",
    "ok": true,
-   "checked": "2026-12-31T14:50:14.215Z",
+   "checked": "2026-12-31T14:53:15.974Z",
    "count": 7
   },
   {
