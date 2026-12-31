@@ -295,8 +295,14 @@
 .rc-bar small { color: var(--muted); font-size: max(12px, 0.78rem); font-variant-numeric: tabular-nums; }
 .rc-bar nav a:hover { background: color-mix(in srgb, var(--hue) 12%, transparent); }
 .rc-bar nav a[aria-current] { background: var(--hue); color: var(--on-leaf); }
+/* The website turns every link blue under the pointer; filled links keep their own colour. */
+:root:root .rc-bar nav a[aria-current]:is(:hover, :focus-visible) { color: var(--on-leaf); }
+:root:root .rc-bar nav a:not([aria-current]):hover { color: var(--text); }
+:root:root .rc-focus-buttons a:is(:hover, :focus-visible) { background: #ffd876; color: var(--button-text); }
+:root:root .rc-lane:hover { color: #fff; }
+:root:root .rc-note a:hover { color: #fff; }
 .rc-bar nav a[aria-current] :is(svg, small) { color: inherit; }
-:root[data-theme="dark"] .rc-bar nav a[aria-current] { color: #0d141f; }
+:root[data-theme="dark"]:root .rc-bar nav a[aria-current]:is(*, :hover, :focus-visible) { color: #0d141f; }
 
 .rc-bar label { display: flex; width: 240px; height: 40px; flex: none; align-items: center; padding: 0 6px 0 16px; border: 1px solid var(--line); border-radius: 23px; background: var(--surface); gap: 10px; }
 .rc-bar label:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
