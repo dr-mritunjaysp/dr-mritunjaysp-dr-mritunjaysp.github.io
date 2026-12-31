@@ -48,8 +48,8 @@ import {
 } from "react-icons/si";
 import { FaLinkedinIn } from "react-icons/fa6";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ListenButton } from "./ListenButton";
 import { SeaBanner, SeaCanvas, SeaFooter, SeaPhotoCredits } from "./Sea";
+import { startListening, stopListening } from "./sound-level";
 import {
   CitationGrowth,
   CitationRate,
@@ -2099,6 +2099,12 @@ function DataStructuresCoursePage() {
 
 /** The photo inside the turning globe of light, on Home and on the CV page. */
 function Portrait({ listens = false }: { listens?: boolean }) {
+  // On Home the browser asks for the microphone at once; after a yes the globe moves with the sound in the room.
+  useEffect(() => {
+    if (!listens) return;
+    void startListening();
+    return stopListening;
+  }, [listens]);
   return (
     <div className="home-portrait" data-portrait="">
       <div className="home-globe">
@@ -2112,7 +2118,6 @@ function Portrait({ listens = false }: { listens?: boolean }) {
           height={240}
         />
       </div>
-      {listens && <ListenButton />}
     </div>
   );
 }

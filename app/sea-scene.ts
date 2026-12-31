@@ -71,13 +71,16 @@ const FOOTER: Creature[] = [
   { photo: "coral-hammer", move: "plant", size: 0.3, x: 0.33, y: 0, foot: 0.09, beat: 5.6, glow: TEAL, mirror: true },
 ];
 
-/** The opening of Home. On phones only the jellyfish by the portrait stay. */
+/** The opening of Home. A ray and a few small fish pass at every size; on phones two of the jellyfish stay by the portrait. */
 const HERO: Creature[] = [
-  { photo: "manta", move: "ray", size: 0.42, x: 0.3, y: 0.24, speed: 0.03, beat: 6, far: 0.72, glow: CYAN, wide: true },
+  { photo: "manta", move: "ray", size: 0.42, x: 0.3, y: 0.24, speed: 0.03, beat: 6, far: 0.5, glow: CYAN },
   { photo: "jelly-moon", move: "jelly", size: 0.17, x: 0.53, y: 0.17, beat: 5, far: 0.5, glow: CYAN, alpha: 0.8, wide: true },
   { photo: "jelly-ribbon", move: "jelly", size: 0.24, x: 0.93, y: 0.74, beat: 5.4, far: 0.25, glow: CYAN, wide: true },
   { photo: "jelly-tendril", move: "jelly", size: 0.27, x: 0.945, y: 0.42, beat: 4.6, glow: CYAN },
   { photo: "jelly-violet", move: "jelly", size: 0.36, x: 0.665, y: 0.27, beat: 4.4, glow: VIOLET },
+  { photo: "tang", move: "fish", size: 0.12, x: 1.3, y: 0.15, speed: -0.05, beat: 1.1, glow: GOLD },
+  { photo: "tang", move: "fish", size: 0.1, x: 1.35, y: 0.19, speed: -0.05, beat: 1, far: 0.1, glow: GOLD },
+  { photo: "tang", move: "fish", size: 0.09, x: 1.34, y: 0.125, speed: -0.05, beat: 1.2, far: 0.15, glow: GOLD },
 ];
 
 const VERTEX = `#version 300 es
@@ -255,7 +258,7 @@ export function startSea(
     }
     gl.viewport(0, 0, width, height);
     const wide = width / height;
-    const narrow = wide < 1.5;
+    const narrow = wide < (kind === "hero" ? 1.05 : 1.5);
 
     gl.disable(gl.BLEND);
     gl.useProgram(water.result);
@@ -282,7 +285,7 @@ export function startSea(
       let y = narrow && kind === "hero" ? creature.y * 0.7 : creature.y;
       if (speed) {
         // Swim across, leave the scene, and come back in from the other side.
-        const loop = Math.max(wide, 2.4) + size * 1.4;
+        const loop = (kind === "hero" ? wide : Math.max(wide, 2.4)) + size * 1.4;
         x = ((((creature.x * loop + clock * speed) % loop) + loop) % loop) - size * 0.7;
         y += 0.025 * Math.sin(clock * 0.45 + index * 2);
       } else if (creature.move === "jelly") {
