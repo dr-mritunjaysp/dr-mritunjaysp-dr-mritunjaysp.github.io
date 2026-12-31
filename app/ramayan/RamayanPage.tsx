@@ -121,7 +121,7 @@ export function RamayanPage() {
   const resumeAt = useRef(0);
   const aura = useRef<HTMLCanvasElement>(null);
   const rings = useRef<HTMLCanvasElement>(null);
-  const bolt = useRef<HTMLCanvasElement>(null);
+  const songLine = useRef<HTMLCanvasElement>(null);
   const beats = useRef<BeatHandle | null>(null);
 
   const episode = episodes[index] as Episode | undefined;
@@ -258,11 +258,12 @@ export function RamayanPage() {
     [total],
   );
 
-  // Lightning and light that follow the beat of the music.
+  // The song's own line as the progress bar, and light that follows the beat of the music.
   useEffect(() => {
-    if (!shell.current || !aura.current || !rings.current || !bolt.current || !audio.current) return;
-    const handle = startBeats({ shell: shell.current, aura: aura.current, rings: rings.current, bolt: bolt.current }, audio.current);
+    if (!shell.current || !aura.current || !rings.current || !songLine.current || !audio.current) return;
+    const handle = startBeats({ shell: shell.current, aura: aura.current, rings: rings.current, line: songLine.current }, audio.current);
     beats.current = handle;
+    if (handle) shell.current.dataset.line = "true";
     return () => {
       handle?.stop();
       beats.current = null;
@@ -271,7 +272,9 @@ export function RamayanPage() {
 
   useEffect(() => beats.current?.playing(playing), [playing]);
 
-  const beatFor = playing ? (episode?.n ?? 0) : 0;
+  useEffect(() => beats.current?.refresh(), [time, total, buffered, playing]);
+
+  const beatFor = episode?.n ?? 0;
   const beatLoaded = useRef(0);
   useEffect(() => {
     if (!beatFor || beatLoaded.current === beatFor) return;
@@ -445,7 +448,7 @@ export function RamayanPage() {
               style={{ "--done": `${total ? (time / total) * 100 : 0}%`, "--ready": `${total ? (buffered / total) * 100 : 0}%` } as CSSProperties}
               disabled={!episode}
             />
-            <canvas ref={bolt} className="rm-bolt" aria-hidden="true" />
+            <canvas ref={songLine} className="rm-line-canvas" aria-hidden="true" />
             </span>
             <span>{clock(total)}</span>
           </div>

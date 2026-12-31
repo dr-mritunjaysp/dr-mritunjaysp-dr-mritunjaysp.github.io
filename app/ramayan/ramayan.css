@@ -34,6 +34,7 @@
   overflow: hidden;
   border-radius: 18px;
   outline: none;
+  --glow-line: linear-gradient(100deg, #8b98ff, #4cc3ff 55%, #7dffe0);
   background: #0b2438;
   box-shadow: 0 26px 60px rgba(8, 40, 70, 0.28);
   color: #f4f8fc;
@@ -183,14 +184,21 @@
 
 .rm-controls {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   gap: 8px;
   padding: 16px 24px 18px;
 }
 
+.rm-now,
+.rm-caption,
+.rm-big {
+  z-index: 2;
+}
+
 .rm-rings {
   position: absolute;
+  z-index: 1;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -206,13 +214,37 @@
   display: block;
 }
 
-/* Lightning over the part already heard */
-.rm-bolt {
+/* The song's own line, drawn from its loudness, in place of the plain bar */
+.rm-line-canvas {
   position: absolute;
-  inset: -13px 0;
+  inset: 0;
   width: 100%;
-  height: calc(100% + 26px);
+  height: 100%;
   pointer-events: none;
+}
+
+.rm-player[data-line="true"] .rm-track,
+.rm-player[data-line="true"] .rm-track input {
+  height: 56px;
+}
+
+.rm-player[data-line="true"] .rm-track input::-webkit-slider-runnable-track {
+  height: 56px;
+  background: none;
+}
+
+.rm-player[data-line="true"] .rm-track input::-webkit-slider-thumb {
+  height: 56px;
+  margin: 0;
+  opacity: 0;
+}
+
+.rm-player[data-line="true"] .rm-track input::-moz-range-track {
+  background: none;
+}
+
+.rm-player[data-line="true"] .rm-track input::-moz-range-thumb {
+  opacity: 0;
 }
 
 .rm-title {
@@ -345,14 +377,15 @@
   width: 58px;
   height: 58px;
   margin: 0 6px;
-  background: var(--saffron);
+  background: var(--glow-line);
   scale: calc(1 + var(--beat, 0) * 0.13);
-  box-shadow: 0 0 calc(var(--beat, 0) * 34px) rgba(255, 178, 62, 0.85);
+  box-shadow: 0 0 calc(var(--beat, 0) * 34px) rgba(76, 195, 255, 0.85);
   color: #1c1206;
 }
 
 .rm-buttons .rm-play:hover {
-  background: #ffb04d;
+  background: var(--glow-line);
+  filter: brightness(1.12);
 }
 
 .rm-buttons .rm-play svg {
@@ -365,7 +398,7 @@
   position: absolute;
   inset: -5px;
   border: 3px solid transparent;
-  border-top-color: var(--saffron);
+  border-top-color: #7dffe0;
   border-radius: 50%;
   content: "";
   animation: rm-turn 0.9s linear infinite;
@@ -375,6 +408,14 @@
   to {
     transform: rotate(1turn);
   }
+}
+
+.rm-player input.rm-volume::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, transparent var(--done), #33475a var(--done)), var(--glow-line);
+}
+
+.rm-player input.rm-volume::-moz-range-track {
+  background: linear-gradient(90deg, transparent var(--done), #33475a var(--done)), var(--glow-line);
 }
 
 .rm-player .rm-volume {
