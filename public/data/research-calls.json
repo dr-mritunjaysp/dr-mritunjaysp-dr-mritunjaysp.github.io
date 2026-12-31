@@ -1,6 +1,22 @@
 {
- "updated": "2026-12-31T18:14:34.744Z",
+ "updated": "2026-12-31T22:52:03.477Z",
  "checks": [
+  {
+   "at": "2026-12-31T22:52:04.073Z",
+   "run": "53051123288",
+   "read": [
+    "IEEE Computer Society",
+    "IEEE Communications Society",
+    "CCF Deadlines (conference dates and CORE ranks)",
+    "AcademicJobsOnline",
+    "Nature Careers",
+    "Grants.gov"
+   ],
+   "failed": [
+    "IndiaBioscience"
+   ],
+   "added": 1
+  },
   {
    "at": "2026-12-31T18:14:39.413Z",
    "read": [
@@ -116,15 +132,6 @@
    ],
    "failed": [],
    "added": 2
-  },
-  {
-   "at": "2026-12-31T15:01:56.831Z",
-   "read": [
-    "CCF Deadlines (conference dates and CORE ranks)",
-    "AcademicJobsOnline"
-   ],
-   "failed": [],
-   "added": 1
   }
  ],
  "sources": [
@@ -133,15 +140,15 @@
    "name": "IEEE Computer Society",
    "url": "https://www.computer.org/publications/author-resources/calls-for-papers",
    "ok": true,
-   "checked": "2026-12-31T18:11:32.234Z",
-   "count": 41
+   "checked": "2026-12-31T22:51:08.003Z",
+   "count": 40
   },
   {
    "id": "comsoc",
    "name": "IEEE Communications Society",
    "url": "https://www.comsoc.org/publications/journals",
    "ok": true,
-   "checked": "2026-12-31T18:11:32.234Z",
+   "checked": "2026-12-31T22:51:08.003Z",
    "count": 41
   },
   {
@@ -157,15 +164,15 @@
    "name": "CCF Deadlines (conference dates and CORE ranks)",
    "url": "https://github.com/ccfddl/ccf-deadlines",
    "ok": true,
-   "checked": "2026-12-31T18:11:32.234Z",
-   "count": 199
+   "checked": "2026-12-31T22:51:57.657Z",
+   "count": 200
   },
   {
    "id": "ajo",
    "name": "AcademicJobsOnline",
    "url": "https://academicjobsonline.org/ajo/cs",
    "ok": true,
-   "checked": "2026-12-31T18:11:32.234Z",
+   "checked": "2026-12-31T22:51:58.506Z",
    "count": 84
   },
   {
@@ -173,14 +180,14 @@
    "name": "Nature Careers",
    "url": "https://www.nature.com/naturecareers/jobs/computing/",
    "ok": true,
-   "checked": "2026-12-31T18:11:32.234Z",
+   "checked": "2026-12-31T22:51:58.506Z",
    "count": 46
   },
   {
    "id": "ibs",
    "name": "IndiaBioscience",
    "url": "https://indiabioscience.org/jobs",
-   "ok": true,
+   "ok": false,
    "checked": "2026-12-31T18:14:34.744Z",
    "count": 8
   },
@@ -189,7 +196,7 @@
    "name": "Grants.gov",
    "url": "https://www.grants.gov/",
    "ok": true,
-   "checked": "2026-12-31T15:49:44.816Z",
+   "checked": "2026-12-31T22:52:03.477Z",
    "count": 23
   },
   {
@@ -3902,6 +3909,31 @@
     ]
    ],
    "url": "https://iwqos2027.ieee-iwqos.org/",
+   "source": "ccf"
+  },
+  {
+   "id": "ccf-jcc2027",
+   "kind": "conferences",
+   "groups": [
+    "more"
+   ],
+   "title": "JCC 2027",
+   "org": "International Conference on JointCloud Computing",
+   "place": "Oxford Brookes University, Oxford, UK",
+   "when": "June 8-11, 2027",
+   "date": "2027-02-01",
+   "ends": "2027-02-02T11:59:59.000Z",
+   "dates": [
+    [
+     "Abstract (Regular research papers)",
+     "2027-01-25"
+    ],
+    [
+     "Paper (Regular research papers)",
+     "2027-02-01"
+    ]
+   ],
+   "url": "https://ieee-cisose-congress.org/2027/jcc/",
    "source": "ccf"
   },
   {
@@ -8067,22 +8099,6 @@
    "org": "IEEE Computer Society",
    "when": "2 - 4 August 2027",
    "place": "College Park, Maryland, USA",
-   "source": "ieee-cs"
-  },
-  {
-   "id": "ieee-cs-cfp-ieee-jcc",
-   "publisher": "IEEE",
-   "date": "2027-01-25",
-   "ends": "2027-01-26T11:59:59.000Z",
-   "url": "https://www.computer.org/conferences/cfp-ieee-jcc",
-   "kind": "conferences",
-   "groups": [
-    "more"
-   ],
-   "title": "IEEE JCC",
-   "org": "IEEE Computer Society",
-   "when": "8-11 June 2027",
-   "place": "Oxford Brookes University, Oxford, United Kingdom",
    "source": "ieee-cs"
   },
   {
