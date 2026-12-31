@@ -1165,7 +1165,7 @@ function readAt(time: string) {
 }
 
 function SiteFooter({ krishna, ramayan }: { krishna: boolean; ramayan: boolean }) {
-  const [visitorTotal, setVisitorTotal] = useState<number>(14850);
+  const [visitorTotal, setVisitorTotal] = useState<number>(35510);
   const scholar = useScholar();
 
   useEffect(
