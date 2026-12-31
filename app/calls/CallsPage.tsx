@@ -167,8 +167,12 @@ export function CallsPage() {
     };
   }, []);
 
-  const refresh = useCallback((check: number) => {
-    readCalls(check).then((calls) => { setNow(Date.now()); setData(calls); }, () => undefined);
+  /** Loads the newest saved list and gives back when it was made. */
+  const refresh = useCallback(async (check: number) => {
+    const calls = await readCalls(check);
+    setNow(Date.now());
+    setData(calls);
+    return calls.updated;
   }, []);
   const ready = data && data !== "failed" ? data : undefined;
   const section = sections.find((item) => item.kind === place[0]);

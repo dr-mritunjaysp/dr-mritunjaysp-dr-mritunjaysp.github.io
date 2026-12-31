@@ -820,6 +820,11 @@ function Header({
             </button>
             {moreOpen && (
               <div className="more-menu" role="menu">
+                <svg className="menu-ink" aria-hidden="true">
+                  <linearGradient id="menu-ink" gradientUnits="userSpaceOnUse" x1="2" x2="22" y1="4" y2="20">
+                    <stop /><stop offset=".5" /><stop offset="1" />
+                  </linearGradient>
+                </svg>
                 {moreMenuGroups.map((group) => (
                   <div className="more-group" role="group" aria-label={group.title} key={group.title}>
                     <p aria-hidden="true">{group.logo && <NovaLogo size={22} />}{group.title}</p>

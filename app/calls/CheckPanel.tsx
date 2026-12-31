@@ -1,7 +1,7 @@
 "use client";
 
-import { CalendarDays, Check, GraduationCap, HandCoins, History, Newspaper, PackageOpen, Play, Save, TriangleAlert } from "lucide-react";
-import { useEffect, useState } from "react";
+import { CalendarDays, Check, GraduationCap, HandCoins, History, Newspaper, PackageOpen, RefreshCw, Save, TriangleAlert } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
 import { percentOf, stages, useCheck, type Running } from "./check";
 import { indiaTime, nextCheck, type Calls } from "./model";
 
@@ -73,7 +73,7 @@ function OwnerKey({ keep, owner }: { keep: (value: string) => void; owner: boole
         setValue("");
       }}
     >
-      <p><strong>Owner only.</strong> {owner ? "This browser has a key, so the Check now button is on." : "Save a GitHub key here once to turn on the Check now button in this browser."}</p>
+      <p><strong>Owner only.</strong> {owner ? "This browser has a key, so the Refresh button also starts a real check." : "Save a GitHub key here once and the Refresh button in this browser will also start a real check."}</p>
       {owner ? (
         <button type="button" onClick={() => keep("")}>Remove the key</button>
       ) : (
@@ -94,8 +94,20 @@ function OwnerKey({ keep, owner }: { keep: (value: string) => void; owner: boole
 }
 
 /** When the last check was made and the next one is due, and a live view while one is running. */
-export function CheckPanel({ data, now, setUp, onNew }: { data?: Calls; now: number; setUp: boolean; onNew: (run: number) => void }) {
-  const { phase, running, owner, start, keep, problem } = useCheck(onNew);
+export function CheckPanel({ data, now, setUp, onNew }: { data?: Calls; now: number; setUp: boolean; onNew: (run: number) => Promise<string> }) {
+  const ended = useCallback((run: number) => { onNew(run).catch(() => undefined); }, [onNew]);
+  const { phase, running, owner, start, keep, problem } = useCheck(ended);
+  const [loading, setLoading] = useState<"" | "busy" | "same" | "newer" | "failed">("");
+  const reload = async () => {
+    setLoading("busy");
+    try {
+      // The short wait lets the turning arrow be seen when the answer is instant.
+      const [made] = await Promise.all([onNew(Date.now()), new Promise((done) => window.setTimeout(done, 700))]);
+      setLoading(made === data?.updated ? "same" : "newer");
+    } catch {
+      setLoading("failed");
+    }
+  };
   const [open, setOpen] = useState(false);
   const checks = data?.checks ?? [];
   const live = phase === "running" || phase === "asked";
@@ -112,7 +124,7 @@ export function CheckPanel({ data, now, setUp, onNew }: { data?: Calls; now: num
           </Dial>
           <div>
             <p className="rc-check-title" role="status">
-              {!data ? "Loading the list" : phase === "done" ? `Check complete. ${news}` : phase === "failed" ? "The check did not finish" : `Last checked ${indiaTime(data.updated)}`}
+              {!data ? "Loading the list" : loading === "busy" ? "Loading the newest list" : loading === "failed" ? "The newest list could not be loaded. Try again in a minute" : phase === "done" ? `Check complete. ${news}` : phase === "failed" ? "The check did not finish" : `${loading === "same" ? "You have the newest list. " : loading === "newer" ? "A newer list is loaded. " : ""}Last checked ${indiaTime(data.updated)}`}
             </p>
             {data && (
               <p className="rc-next">
@@ -122,7 +134,9 @@ export function CheckPanel({ data, now, setUp, onNew }: { data?: Calls; now: num
             )}
           </div>
           <div className="rc-check-buttons">
-            {owner && <button type="button" className="is-main" onClick={start}><Play size={16} aria-hidden="true" /> Check now</button>}
+            <button type="button" className={loading === "busy" ? "is-main is-busy" : "is-main"} disabled={!data || loading === "busy"} onClick={owner ? start : reload}>
+              <RefreshCw size={16} aria-hidden="true" /> {owner ? "Refresh and check" : "Refresh"}
+            </button>
             {checks.length > 0 && (
               <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}><History size={16} aria-hidden="true" /> Record of checks</button>
             )}

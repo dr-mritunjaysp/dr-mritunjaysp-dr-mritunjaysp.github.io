@@ -1692,17 +1692,17 @@
   max-width: none;
 }
 
-/* ---------- More menu: one still colour, icons, short columns ---------- */
+/* ---------- More menu: a gradient that flows sideways, lightning between the groups, glowing icons ---------- */
 :root:root .more-menu {
   --menu-mark: #8fe3ff;
   border-color: rgba(200, 220, 255, 0.22);
-  background: #131f4d;
+  background: linear-gradient(90deg, #0b3f86, #2f2696, #5e1f8c, #841f63, #4a2590, #0a4f73, #0b3f86) 0 0 / 1400px 100% repeat-x;
   box-shadow: 0 24px 60px rgba(6, 14, 50, 0.42);
-  animation: none;
+  animation: menu-flow 24s linear infinite;
 }
 
 :root[data-theme="dark"]:root .more-menu {
-  background: #0e1735;
+  background-image: linear-gradient(90deg, #082c5e, #211a6b, #431663, #5d1646, #341a66, #073851, #082c5e);
 }
 
 :root:root .more-menu .more-group p {
@@ -1712,8 +1712,9 @@
   gap: 8px;
   padding: 2px 12px 8px;
   margin-bottom: 6px;
-  border-bottom: 1px solid rgba(200, 220, 255, 0.2);
-  color: var(--menu-mark);
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, #6fe6ff, #c9a2ff, #ff9ad0, rgba(255, 214, 110, 0)) 1;
+  color: #ffffff;
   font-size: 1rem;
 }
 
@@ -1729,7 +1730,63 @@
 
 :root:root .more-menu a svg {
   flex: none;
-  color: var(--menu-mark);
+  filter: drop-shadow(0 0 5px rgba(110, 170, 255, 0.6));
+  stroke: url("#menu-ink");
+  transition: filter 0.2s, transform 0.2s;
+}
+
+:root:root .more-menu a:is(:hover, :focus-visible) svg {
+  filter: drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 9px rgba(143, 227, 255, 0.95));
+  transform: scale(1.12);
+}
+
+/* The colours of the icons, for the gradient drawn in PortfolioApp.tsx */
+.menu-ink { position: absolute; width: 0; height: 0; }
+.menu-ink stop { stop-color: #2fdcff; animation: menu-ink 9s linear infinite; }
+.menu-ink stop:nth-child(2) { stop-color: #ff86dc; animation-delay: -3s; }
+.menu-ink stop:nth-child(3) { stop-color: #ffc533; animation-delay: -6s; }
+
+@keyframes menu-ink {
+  0%, 100% { stop-color: #2fdcff; }
+  33% { stop-color: #ffc533; }
+  66% { stop-color: #ff86dc; }
+}
+
+/* A bolt of lightning between two groups: upright on wide screens, lying down in the list on phones. */
+:root:root .more-group { position: relative; }
+
+.more-group + .more-group::before {
+  position: absolute;
+  background: linear-gradient(90deg, #35dcff 15%, #ffffff 50%, #ff8be0 85%);
+  content: "";
+  filter: brightness(1.05);
+  mask: var(--bolt) 0 0 / 100% 100% no-repeat;
+}
+
+/* The glow sits on the group's edge, because a mask would cut off a shadow of the bolt itself. */
+.more-group + .more-group::after {
+  position: absolute;
+  background: radial-gradient(closest-side, rgba(120, 220, 255, 0.75), rgba(190, 120, 255, 0));
+  content: "";
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .more-group + .more-group::before { animation: bolt 5s linear infinite; }
+  .more-group + .more-group::after { animation: bolt-glow 5s linear infinite; }
+  .more-group:last-child::before, .more-group:last-child::after { animation-delay: -2.2s !important; }
+}
+
+@keyframes bolt {
+  0%, 60%, 68%, 100% { opacity: 0.72; }
+  62%, 66% { opacity: 1; }
+  64% { opacity: 0.35; }
+}
+
+@keyframes bolt-glow {
+  0%, 60%, 80%, 100% { opacity: 0.35; }
+  62%, 67% { opacity: 1; }
+  64% { opacity: 0.3; }
 }
 
 :root:root .more-menu .more-group a:is(:hover, :focus-visible) {
@@ -1744,7 +1801,8 @@
 }
 
 :root:root .more-menu .more-group a.active svg {
-  color: #0b1436;
+  filter: none;
+  stroke: #0b1436;
 }
 
 :root:root .more-menu a:focus-visible {
@@ -1762,10 +1820,25 @@
     top: 72px;
     right: max(16px, calc(50vw - 560px));
     left: auto;
-    width: min(860px, 100vw - 32px);
-    grid-template-columns: 1.12fr 0.86fr 2fr;
-    gap: 0 18px;
+    width: min(900px, 100vw - 32px);
+    grid-template-columns: 1.12fr 0.92fr 2fr;
+    gap: 0 34px;
     padding: 18px;
+  }
+
+  .more-group + .more-group::before {
+    --bolt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 300' preserveAspectRatio='none'%3E%3Cpath d='M8 0L11 48L6 62L12 118L4 134L11 190L6 204L10 252L8 300L5 254L2 206L7 188L1 136L8 116L3 64L8 46Z'/%3E%3C/svg%3E");
+    top: 0;
+    bottom: 0;
+    left: -25px;
+    width: 16px;
+  }
+
+  .more-group + .more-group::after {
+    top: -4px;
+    bottom: -4px;
+    left: -35px;
+    width: 36px;
   }
 
   :root:root .more-menu .more-group:last-child {
@@ -1835,10 +1908,48 @@
     -webkit-text-fill-color: #ffffff;
   }
 
+  :root:root .more-wrap .more-menu {
+    column-gap: 16px;
+  }
+
+  .more-group + .more-group::before {
+    --bolt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 300' preserveAspectRatio='none'%3E%3Cpath d='M8 0L11 48L6 62L12 118L4 134L11 190L6 204L10 252L8 300L5 254L2 206L7 188L1 136L8 116L3 64L8 46Z'/%3E%3C/svg%3E");
+    top: 0;
+    bottom: 8px;
+    left: -14px;
+    width: 12px;
+  }
+
+  .more-group + .more-group::after {
+    top: 0;
+    bottom: 8px;
+    left: -22px;
+    width: 28px;
+  }
+
+  .more-group + .more-group:last-child::before {
+    --bolt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none'%3E%3Cpath d='M0 8L48 11L62 6L118 12L134 4L190 11L204 6L252 10L300 8L254 5L206 2L188 7L136 1L116 8L64 3L46 8Z'/%3E%3C/svg%3E");
+    top: 6px;
+    right: 8px;
+    left: 8px;
+    bottom: auto;
+    width: auto;
+    height: 14px;
+  }
+
+  .more-group + .more-group:last-child::after {
+    top: -4px;
+    right: 0;
+    left: 0;
+    bottom: auto;
+    width: auto;
+    height: 34px;
+  }
+
   /* The sub menu lies on the same gradient as the list around it. */
   :root:root .more-wrap .more-menu {
     border: 1px solid rgba(220, 235, 255, 0.2);
-    background: #131f4d;
+    background: rgba(5, 11, 44, 0.42);
     box-shadow: none;
     animation: none;
   }
@@ -1848,7 +1959,7 @@
     grid-column: 1 / -1;
     grid-template-columns: 1fr 1fr;
     gap: 0 4px;
-    padding-top: 10px;
+    padding-top: 26px;
   }
 
   :root:root .more-menu .more-group:last-child p {
@@ -1861,6 +1972,13 @@
     background: none;
     color: LinkText;
     -webkit-text-fill-color: currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:root .more-menu,
+  .menu-ink stop {
+    animation: none;
   }
 }
 
