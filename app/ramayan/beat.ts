@@ -47,7 +47,7 @@ export function startBeats({ shell, aura, rings, line: curve }: Views, audio: HT
   let inside: Floater[] = [];
   let outside: Floater[] = [];
   let smoke: Smoke[] = [];
-  let puff = 0;
+  let place = 0.2;
   const bands = new Float32Array(6);
   const size = { w: 0, h: 0, side: 0, cw: 0, ch: 0, bw: 0, bh: 0, px: 0, py: 0, stage: 0, scale: 1 };
   // Phones move the clock of the sound in jumps: count on from the last jump.
@@ -358,18 +358,17 @@ export function startBeats({ shell, aura, rings, line: curve }: Views, audio: HT
     out.globalAlpha = 1;
   };
 
-  /** One breath of राम राम over the picture; the page around the player has its own. */
+  /** One breath of राम over the picture; the page around the player has its own. */
   const breathe = (power: number, now: number) => {
     beat.power = power;
     beat.at = now;
-    if (now - puff < 0.42) return;
-    puff = now;
+    // The single word, never two side by side: the next comes on the first beat after the last one has gone
+    if (smoke.length) return;
     const phase = Math.random() * TAU;
-    const wide = Math.max(92, Math.min(190, size.cw * 0.17)) * (0.85 + power * 0.3);
-    // It starts above the captions, so they stay easy to read. Spread over the width without landing on the one before
-    const last = smoke.length ? smoke[smoke.length - 1].x / size.cw : 0.2;
-    const place = (last + 0.28 + Math.random() * 0.3) % 1;
-    smoke.push({ x: size.cw * (0.1 + place * 0.8), y: size.stage * 0.68, rise: size.stage * 0.13, phase, age: 0, life: 5.2, wide });
+    const wide = Math.max(66, Math.min(128, size.cw * 0.115)) * (0.85 + power * 0.3);
+    // It starts above the captions, so they stay easy to read. Each in another place than the one before
+    place = (place + 0.28 + Math.random() * 0.3) % 1;
+    smoke.push({ x: size.cw * (0.1 + place * 0.8), y: size.stage * 0.68, rise: size.stage * 0.19, phase, age: 0, life: 3.4, wide });
   };
 
   const release = (power: number) => {

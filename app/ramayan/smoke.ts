@@ -1,12 +1,12 @@
-/** राम राम that rises and dissolves like smoke, for the player and for the whole page. */
+/** राम that rises and dissolves like smoke, for the player and for the whole page. */
 export type Smoke = { x: number; y: number; rise: number; phase: number; age: number; life: number; wide: number };
 export type SmokeKind = "pale" | "deep";
 
 /** The last beat of the music, set by the player; the names on the page follow it. */
 export const beat = { power: 0, at: 0 };
 
-/** राम राम turning into smoke, in steps. Each step is worked out once, when it is first needed, and then reused. */
-const plume = { w: 420, h: 250, steps: 18 };
+/** राम turning into smoke, in steps. Each step is worked out once, when it is first needed, and then reused. */
+const plume = { w: 260, h: 250, steps: 18 };
 const steps = new Map<string, HTMLCanvasElement>();
 let letters: Float32Array | null = null;
 const spread = (source: Float32Array, radius: number) => {
@@ -42,7 +42,7 @@ export const smokeStep = (kind: SmokeKind, step: number) => {
     pen.font = '78px "Tiro Devanagari Hindi", "Noto Serif Devanagari", "Nirmala UI", "Kohinoor Devanagari", serif';
     pen.textAlign = "center";
     pen.textBaseline = "middle";
-    pen.fillText("राम राम", w / 2, h * 0.62);
+    pen.fillText("राम", w / 2, h * 0.62);
     const drawn = pen.getImageData(0, 0, w, h).data;
     letters = Float32Array.from({ length: w * h }, (_, i) => drawn[i * 4 + 3]);
     pen.clearRect(0, 0, w, h);

@@ -4,11 +4,11 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { beat, drawName, type SmokeKind } from "./smoke";
 
-type Name = { x: number; y: number; pace: number; wide: number; phase: number; age: number };
+type Name = { x: number; y: number; wide: number; phase: number; age: number };
 
 const never = () => () => undefined;
 
-/** राम राम over the whole Ramayan page: the names leave the footer end of the screen and rise to the header, dissolving on the way. */
+/** राम over the whole Ramayan page: the names leave the footer end of the screen and rise to the header, dissolving on the way. */
 export function RamNames() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const ready = useSyncExternalStore(never, () => true, () => false);
@@ -21,7 +21,6 @@ export function RamNames() {
     let names: Name[] = [];
     let frame = 0;
     let last = 0;
-    let sent = 0;
     let width = 0;
     let height = 0;
     let scroll = window.scrollY;
@@ -44,8 +43,8 @@ export function RamNames() {
     const add = (y: number, power: number) => {
       // Steps of the golden ratio spread the names evenly over the width
       lane = (lane + 0.618 + Math.random() * 0.06) % 1;
-      const wide = Math.max(130, Math.min(250, width * 0.2)) * (0.75 + Math.random() * 0.45 + power * 0.15);
-      names.push({ x: width * (0.06 + lane * 0.88), y, pace: 0.85 + Math.random() * 0.35, wide, phase: Math.random() * Math.PI * 2, age: 0 });
+      const wide = Math.max(84, Math.min(158, width * 0.125)) * (0.75 + Math.random() * 0.45 + power * 0.15);
+      names.push({ x: width * (0.06 + lane * 0.88), y, wide, phase: Math.random() * Math.PI * 2, age: 0 });
     };
     const box = (selector: string) => document.querySelector(selector)?.getBoundingClientRect();
 
@@ -59,10 +58,10 @@ export function RamNames() {
       const moved = window.scrollY - scroll;
       scroll = window.scrollY;
       const playing = now - beat.at < 1.2;
-      const wait = width < 700 ? 1.15 : 0.75;
+      // Far enough apart that two never read as one line
+      const gap = height * 0.17;
       // On a beat while the music plays, otherwise slowly by itself
-      if (names.length < (width < 700 ? 11 : 18) && now - sent > (playing ? wait : wait * 1.5) && (!playing || now - beat.at < 0.12)) {
-        sent = now;
+      if (names.length < 8 && names.every((name) => name.y < height + 26 - gap) && (!playing || now - beat.at < 0.12)) {
         add(height + 26, playing ? beat.power : 0);
       }
       context.clearRect(0, 0, width, height);
@@ -73,9 +72,12 @@ export function RamNames() {
         // The page takes them along a little when it is scrolled; those carried off one end come back at the other
         if (moved) {
           const span = height - 4;
-          name.y = 30 + ((((name.y - 30 - moved * 0.4) % span) + span) % span);
+          const to = name.y - moved * 0.4;
+          name.y = 30 + ((((to - 30) % span) + span) % span);
+          // One that would come back beside another stays away
+          if (Math.abs(name.y - to) > 1 && names.some((other) => other !== name && Math.abs(other.y - name.y) < gap)) return false;
         }
-        name.y -= speed * name.pace * dt;
+        name.y -= speed * dt;
         return name.y > 30;
       });
 
@@ -124,7 +126,7 @@ export function RamNames() {
       cancelAnimationFrame(frame);
       fit();
       if (calm.matches) return;
-      if (!names.length) for (let i = 0; i < 5; i += 1) add(height * (0.4 + i * 0.13), 0);
+      if (!names.length) for (let i = 0; i < 4; i += 1) add(height * (0.35 + i * 0.2), 0);
       frame = requestAnimationFrame(draw);
     };
     start();
