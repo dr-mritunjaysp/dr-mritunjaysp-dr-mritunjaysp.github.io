@@ -29,6 +29,12 @@ export function generateMetadata({ params }: { params: Promise<{ section: string
         description: "Learn blockchain by using it: hashing, signatures, mining, consensus, smart contracts, zero-knowledge proofs and quantum safety, with live demos and animated figures.",
       };
     }
+    if (section === "research-calls") {
+      return {
+        title: "Research calls: special issues, conferences and openings",
+        description: "Open journal special issues with impact factors, conferences in India and worldwide with CORE ranks, and PhD, postdoc and faculty openings, updated every day.",
+      };
+    }
     if (section === "posture-coach") {
       return {
         title: "Posture Coach · Private AI Exercise Form Tracking",
@@ -68,6 +74,7 @@ export function generateStaticParams() {
     "ramayan",
     "quantum-computation",
     "blockchain",
+    "research-calls",
     "poems",
     "motivations",
     "repositories",

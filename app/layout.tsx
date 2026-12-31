@@ -11,6 +11,7 @@ import "./publications.css";
 import "./live.css";
 import "./ramayan/ramayan.css";
 import "./blockchain/blockchain.css";
+import "./calls/calls.css";
 import { sitePublicPath } from "./site-public-path";
 
 const geistMono = Geist_Mono({

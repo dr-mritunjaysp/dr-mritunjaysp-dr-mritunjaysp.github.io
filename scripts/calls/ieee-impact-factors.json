@@ -1,0 +1,10 @@
+{
+ "note": "Impact factors that IEEE prints on its own pages: innovate.ieee.org (Journal Citation Reports 2025) and comsoc.org journal pages.",
+ "factors": {
+  "IEEE Journal on Selected Areas in Communications": 16.8,
+  "IEEE Wireless Communications": 13.4,
+  "IEEE Transactions on Affective Computing": 11.3,
+  "IEEE Transactions on Network Science and Engineering": 7.9,
+  "IEEE Open Journal of the Communications Society": 6.1
+ }
+}

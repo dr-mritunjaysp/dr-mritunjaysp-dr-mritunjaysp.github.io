@@ -1,0 +1,916 @@
+{
+ "checked": "2026-12-31",
+ "items": [
+  {
+   "id": "elsevier-340374",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Special Issue of the 27th IEEE International Symposium on a World of Wireless, Mobile and Multimedia Networks 2026",
+   "org": "Pervasive and Mobile Computing",
+   "publisher": "Elsevier",
+   "impactFactor": 3.9,
+   "citeScore": 8.8,
+   "date": "2027-06-30",
+   "url": "https://www.sciencedirect.com/special-issue/340374"
+  },
+  {
+   "id": "elsevier-340365",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Distributed Ledger Technology: Analysis and Applications",
+   "org": "Blockchain: Research and Applications",
+   "publisher": "Elsevier",
+   "impactFactor": 6.5,
+   "citeScore": 15.7,
+   "date": "2027-03-15",
+   "url": "https://www.sciencedirect.com/special-issue/340365"
+  },
+  {
+   "id": "elsevier-340353",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Performance Evaluation of Wireless and Ubiquitous Networks",
+   "org": "Ad Hoc Networks",
+   "publisher": "Elsevier",
+   "impactFactor": 5.4,
+   "citeScore": 9.9,
+   "date": "2027-03-15",
+   "url": "https://www.sciencedirect.com/special-issue/340353"
+  },
+  {
+   "id": "elsevier-340305",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "NLP for Cybersecurity and Privacy: Advances, Challenges, and Emerging Research Directions",
+   "org": "Neurocomputing",
+   "publisher": "Elsevier",
+   "impactFactor": 6.7,
+   "citeScore": 10.8,
+   "date": "2027-06-30",
+   "url": "https://www.sciencedirect.com/special-issue/340305"
+  },
+  {
+   "id": "elsevier-340218",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Research Software Engineering: Advancing Science in the Age of AI",
+   "org": "Future Generation Computer Systems",
+   "publisher": "Elsevier",
+   "impactFactor": 5.9,
+   "citeScore": 17.0,
+   "date": "2027-02-26",
+   "url": "https://www.sciencedirect.com/special-issue/340218"
+  },
+  {
+   "id": "elsevier-340219",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Advances in Algorithms, Models, Hardware, Software, and AI for the Future of High-Performance Computing",
+   "org": "Future Generation Computer Systems",
+   "publisher": "Elsevier",
+   "impactFactor": 5.9,
+   "citeScore": 17.0,
+   "date": "2027-02-15",
+   "url": "https://www.sciencedirect.com/special-issue/340219"
+  },
+  {
+   "id": "elsevier-339867",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "AI-Augmented Cyber Ranges, Testbeds, and Digital Twins for Security Evaluation and Resilience",
+   "org": "Journal of Information Security and Applications",
+   "publisher": "Elsevier",
+   "impactFactor": 4.4,
+   "citeScore": 8.7,
+   "date": "2027-05-01",
+   "url": "https://www.sciencedirect.com/special-issue/339867"
+  },
+  {
+   "id": "elsevier-339650",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Architectures and Systems for Intelligent Edge Computing",
+   "org": "Journal of Systems Architecture",
+   "publisher": "Elsevier",
+   "impactFactor": 5.3,
+   "citeScore": 9.1,
+   "date": "2027-02-01",
+   "url": "https://www.sciencedirect.com/special-issue/339650"
+  },
+  {
+   "id": "elsevier-339462",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Generative AI for Vulnerable and Underserved Populations",
+   "org": "Information Processing & Management",
+   "publisher": "Elsevier",
+   "impactFactor": 8.1,
+   "citeScore": 16.8,
+   "date": "2027-06-30",
+   "url": "https://www.sciencedirect.com/special-issue/339462"
+  },
+  {
+   "id": "elsevier-339083",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Advanced Networked Computing and Applications",
+   "org": "Future Generation Computer Systems",
+   "publisher": "Elsevier",
+   "impactFactor": 5.9,
+   "citeScore": 17.0,
+   "date": "2027-05-17",
+   "url": "https://www.sciencedirect.com/special-issue/339083"
+  },
+  {
+   "id": "elsevier-338859",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "AI-enabled Digital Twins for Sustainable Energy Systems: Batteries, Electric Vehicles, Renewable Energy, and Smart Grids",
+   "org": "Engineering Applications of Artificial Intelligence",
+   "publisher": "Elsevier",
+   "impactFactor": 9.0,
+   "citeScore": 11.7,
+   "date": "2027-06-30",
+   "url": "https://www.sciencedirect.com/special-issue/338859"
+  },
+  {
+   "id": "elsevier-338538",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Self-Evolving and Adaptive Foundation Models: Towards Dynamic and Autonomous Information Fusion",
+   "org": "Information Fusion",
+   "publisher": "Elsevier",
+   "impactFactor": 17.4,
+   "citeScore": 26.7,
+   "date": "2027-05-01",
+   "url": "https://www.sciencedirect.com/special-issue/338538"
+  },
+  {
+   "id": "elsevier-338546",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Carbon-Conscious Optimization and Advanced Control Strategies in Sustainable Computing Systems",
+   "org": "Sustainable Computing: Informatics and Systems",
+   "publisher": "Elsevier",
+   "impactFactor": 6.2,
+   "citeScore": 13.2,
+   "date": "2027-02-15",
+   "url": "https://www.sciencedirect.com/special-issue/338546"
+  },
+  {
+   "id": "elsevier-338150",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Innovations, Applications, and Future Perspectives in Blockchain and Distributed Ledger Technology",
+   "org": "Blockchain: Research and Applications",
+   "publisher": "Elsevier",
+   "impactFactor": 6.5,
+   "citeScore": 15.7,
+   "date": "2026-11-15",
+   "url": "https://www.sciencedirect.com/special-issue/338150"
+  },
+  {
+   "id": "elsevier-337966",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Agentic Federated Learning for the Edge Intelligence",
+   "org": "Future Generation Computer Systems",
+   "publisher": "Elsevier",
+   "impactFactor": 5.9,
+   "citeScore": 17.0,
+   "date": "2027-01-31",
+   "url": "https://www.sciencedirect.com/special-issue/337966"
+  },
+  {
+   "id": "elsevier-337512",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "IoT in Disaster Management",
+   "org": "Engineering Applications of Artificial Intelligence",
+   "publisher": "Elsevier",
+   "impactFactor": 9.0,
+   "citeScore": 11.7,
+   "date": "2027-06-15",
+   "url": "https://www.sciencedirect.com/special-issue/337512"
+  },
+  {
+   "id": "elsevier-337439",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Generative and Explainable AI for Security in Modern Networks",
+   "org": "Computer Networks",
+   "publisher": "Elsevier",
+   "impactFactor": 4.7,
+   "citeScore": 8.9,
+   "date": "2027-02-28",
+   "url": "https://www.sciencedirect.com/special-issue/337439"
+  },
+  {
+   "id": "elsevier-337409",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Trustworthy Content Governance and Safe Generative AI in the Age of Large Language Models",
+   "org": "Information Processing & Management",
+   "publisher": "Elsevier",
+   "impactFactor": 8.1,
+   "citeScore": 16.8,
+   "date": "2026-12-31",
+   "url": "https://www.sciencedirect.com/special-issue/337409"
+  },
+  {
+   "id": "elsevier-336879",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Agentic AI Networking (AgenNet)",
+   "org": "Computer Networks",
+   "publisher": "Elsevier",
+   "impactFactor": 4.7,
+   "citeScore": 8.9,
+   "date": "2027-01-17",
+   "url": "https://www.sciencedirect.com/special-issue/336879"
+  },
+  {
+   "id": "elsevier-336704",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "World Modeling for Dynamic Video Understanding",
+   "org": "Pattern Recognition",
+   "publisher": "Elsevier",
+   "impactFactor": 9.1,
+   "citeScore": 17.3,
+   "date": "2027-03-31",
+   "url": "https://www.sciencedirect.com/special-issue/336704"
+  },
+  {
+   "id": "elsevier-336385",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Intelligent Systems and Control for Applied Robotic Cases",
+   "org": "Engineering Applications of Artificial Intelligence",
+   "publisher": "Elsevier",
+   "impactFactor": 9.0,
+   "citeScore": 11.7,
+   "date": "2027-01-31",
+   "url": "https://www.sciencedirect.com/special-issue/336385"
+  },
+  {
+   "id": "elsevier-335890",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Human-Centered and Trustworthy AI for Cybersecurity in Cyber-Physical Systems",
+   "org": "Engineering Applications of Artificial Intelligence",
+   "publisher": "Elsevier",
+   "impactFactor": 9.0,
+   "citeScore": 11.7,
+   "date": "2027-01-31",
+   "url": "https://www.sciencedirect.com/special-issue/335890"
+  },
+  {
+   "id": "elsevier-335693",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Recent Advancements in Foundation Models: Reviews and Surveys",
+   "org": "Neurocomputing",
+   "publisher": "Elsevier",
+   "impactFactor": 6.7,
+   "citeScore": 10.8,
+   "date": "2026-12-01",
+   "url": "https://www.sciencedirect.com/special-issue/335693"
+  },
+  {
+   "id": "elsevier-335680",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Reliable Software Technologies (AEiC2027)",
+   "org": "Journal of Systems Architecture",
+   "publisher": "Elsevier",
+   "impactFactor": 5.3,
+   "citeScore": 9.1,
+   "date": "2027-01-25",
+   "url": "https://www.sciencedirect.com/special-issue/335680"
+  },
+  {
+   "id": "elsevier-335527",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Secure, Agentic, Intelligent and Quantum-Ready Internet of Things for Civil Protection, Public Safety and Cloud-to-Thing Continuum Systems",
+   "org": "Internet of Things",
+   "publisher": "Elsevier",
+   "impactFactor": 7.1,
+   "citeScore": 16.3,
+   "date": "2027-03-30",
+   "url": "https://www.sciencedirect.com/special-issue/335527"
+  },
+  {
+   "id": "elsevier-334993",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Advances in Quantum Computing: Methods, Algorithms, and Systems. Vol. IV",
+   "org": "Future Generation Computer Systems",
+   "publisher": "Elsevier",
+   "impactFactor": 5.9,
+   "citeScore": 17.0,
+   "date": "2027-04-30",
+   "url": "https://www.sciencedirect.com/special-issue/334993"
+  },
+  {
+   "id": "elsevier-334923",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Wireless beyond limits: AI, 6G, Quantum, and new horizons",
+   "org": "Computer Networks",
+   "publisher": "Elsevier",
+   "impactFactor": 4.7,
+   "citeScore": 8.9,
+   "date": "2027-01-31",
+   "url": "https://www.sciencedirect.com/special-issue/334923"
+  },
+  {
+   "id": "elsevier-334718",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Future Generation Information Technology for Social Good",
+   "org": "Future Generation Computer Systems",
+   "publisher": "Elsevier",
+   "impactFactor": 5.9,
+   "citeScore": 17.0,
+   "date": "2027-02-28",
+   "url": "https://www.sciencedirect.com/special-issue/334718"
+  },
+  {
+   "id": "elsevier-334709",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Energy-aware Artificial Intelligence: Theory, Algorithms, and Systems",
+   "org": "Sustainable Computing: Informatics and Systems",
+   "publisher": "Elsevier",
+   "impactFactor": 6.2,
+   "citeScore": 13.2,
+   "date": "2027-02-15",
+   "url": "https://www.sciencedirect.com/special-issue/334709"
+  },
+  {
+   "id": "elsevier-334598",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Special Issue of IFIP Networking 2026",
+   "org": "Computer Communications",
+   "publisher": "Elsevier",
+   "impactFactor": 4.2,
+   "citeScore": 12.1,
+   "date": "2027-01-29",
+   "url": "https://www.sciencedirect.com/special-issue/334598"
+  },
+  {
+   "id": "elsevier-334600",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Novel Paradigms and Scalable Computational Frameworks for Data-Intensive Research in Computational Biology and Medical Informatics",
+   "org": "Future Generation Computer Systems",
+   "publisher": "Elsevier",
+   "impactFactor": 5.9,
+   "citeScore": 17.0,
+   "date": "2027-02-01",
+   "url": "https://www.sciencedirect.com/special-issue/334600"
+  },
+  {
+   "id": "elsevier-334009",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Agentic AI for Pattern Recognition",
+   "org": "Pattern Recognition",
+   "publisher": "Elsevier",
+   "impactFactor": 9.1,
+   "citeScore": 17.3,
+   "date": "2027-03-31",
+   "url": "https://www.sciencedirect.com/special-issue/334009"
+  },
+  {
+   "id": "elsevier-333393",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Multilingual and Multimodal Solutions for Low Resource, Indigenous, Endangered Languages and Dialects",
+   "org": "Information Processing & Management",
+   "publisher": "Elsevier",
+   "impactFactor": 8.1,
+   "citeScore": 16.8,
+   "date": "2027-08-31",
+   "url": "https://www.sciencedirect.com/special-issue/333393"
+  },
+  {
+   "id": "elsevier-332578",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Multimodal Representation Learning Based on Vision Foundation Models",
+   "org": "Pattern Recognition",
+   "publisher": "Elsevier",
+   "impactFactor": 9.1,
+   "citeScore": 17.3,
+   "date": "2027-03-31",
+   "url": "https://www.sciencedirect.com/special-issue/332578"
+  },
+  {
+   "id": "elsevier-332020",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Explainable AI and Network Science for Social Systems and Collective Intelligence",
+   "org": "Information Processing & Management",
+   "publisher": "Elsevier",
+   "impactFactor": 8.1,
+   "citeScore": 16.8,
+   "date": "2027-03-31",
+   "url": "https://www.sciencedirect.com/special-issue/332020"
+  },
+  {
+   "id": "elsevier-331774",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Novel Multimodal Foundation Models in Applied Computing and Intelligence",
+   "org": "Applied Soft Computing",
+   "publisher": "Elsevier",
+   "impactFactor": 7.8,
+   "citeScore": 13.1,
+   "date": "2027-01-15",
+   "url": "https://www.sciencedirect.com/special-issue/331774"
+  },
+  {
+   "id": "elsevier-331752",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Software Architecture in a Digital Society",
+   "org": "Journal of Systems and Software",
+   "publisher": "Elsevier",
+   "impactFactor": 3.8,
+   "citeScore": 10.1,
+   "date": "2027-01-31",
+   "url": "https://www.sciencedirect.com/special-issue/331752"
+  },
+  {
+   "id": "elsevier-331512",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "AI-Native Federated Testbeds and Datasets for Next-Generation Communication and Networking Systems",
+   "org": "Computer Networks",
+   "publisher": "Elsevier",
+   "impactFactor": 4.7,
+   "citeScore": 8.9,
+   "date": "2027-03-15",
+   "url": "https://www.sciencedirect.com/special-issue/331512"
+  },
+  {
+   "id": "elsevier-332318",
+   "kind": "issues",
+   "groups": [
+    "elsevier"
+   ],
+   "title": "Explainable AI in Agriculture: Bridging Technology and Trust",
+   "org": "Computers and Electronics in Agriculture",
+   "publisher": "Elsevier",
+   "impactFactor": 10.3,
+   "citeScore": 17.3,
+   "date": "2027-01-31",
+   "url": "https://www.sciencedirect.com/special-issue/332318"
+  },
+  {
+   "id": "india-cvmi27",
+   "kind": "conferences",
+   "groups": [
+    "india"
+   ],
+   "title": "CVMI 2027",
+   "org": "IEEE International Conference on Computer Vision and Machine Intelligence",
+   "place": "IIITDM Kancheepuram, Chennai",
+   "when": "17-19 June 2027",
+   "date": "2027-02-25",
+   "url": "https://cvmi2027.iiitdm.ac.in/",
+   "note": "IEEE Xplore, second round"
+  },
+  {
+   "id": "india-cvr27",
+   "kind": "conferences",
+   "groups": [
+    "india"
+   ],
+   "title": "CVR 2027",
+   "org": "International Conference on Computer Vision and Robotics",
+   "place": "NIT Goa",
+   "when": "24-25 April 2027",
+   "date": "2027-02-13",
+   "url": "https://www.scrs.in/conference/cvr2027",
+   "note": "Springer LNNS"
+  },
+  {
+   "id": "india-aic27",
+   "kind": "conferences",
+   "groups": [
+    "india"
+   ],
+   "title": "AIC 2027",
+   "org": "IEEE World Conference on Applied Intelligence and Computing",
+   "place": "Gwalior",
+   "when": "28-29 August 2027",
+   "date": "2027-06-10",
+   "url": "https://www.scrs.in/conference/aic2027",
+   "note": "IEEE Xplore"
+  },
+  {
+   "id": "india-coepcon27",
+   "kind": "conferences",
+   "groups": [
+    "india"
+   ],
+   "title": "COEP CON 2027",
+   "org": "IEEE conference on innovations in multidisciplinary engineering",
+   "place": "COEP Tech University, Pune",
+   "when": "4-6 June 2027",
+   "date": "2027-03-31",
+   "url": "https://ieeecoepcon.coeptech.ac.in/",
+   "note": "IEEE"
+  },
+  {
+   "id": "india-icdse27",
+   "kind": "conferences",
+   "groups": [
+    "india"
+   ],
+   "title": "ICDSE 2027",
+   "org": "International Conference on Data Science and Engineering",
+   "place": "CUSAT, Kochi",
+   "when": "22-24 July 2027",
+   "date": "2027-03-31",
+   "url": "https://icdse.cusat.ac.in/",
+   "note": "IEEE Kerala Section"
+  },
+  {
+   "id": "india-iccubea27",
+   "kind": "conferences",
+   "groups": [
+    "india"
+   ],
+   "title": "ICCUBEA 2027",
+   "org": "International Conference on Computing, Communication, Control and Automation",
+   "place": "PCCOE, Pune",
+   "when": "20-21 August 2027",
+   "date": "2027-02-28",
+   "url": "https://iccubea.pccoepune.com/",
+   "note": "IEEE Xplore"
+  },
+  {
+   "id": "india-iccca27",
+   "kind": "conferences",
+   "groups": [
+    "india"
+   ],
+   "title": "ICCCA 2027",
+   "org": "IEEE International Conference on Computing, Communication, and Automation",
+   "place": "Galgotias University, Greater Noida",
+   "when": "10-12 April 2027",
+   "date": "2027-02-15",
+   "url": "https://www.iccca.co.in/",
+   "note": "IEEE UP Section"
+  },
+  {
+   "id": "india-icicdse27",
+   "kind": "conferences",
+   "groups": [
+    "india"
+   ],
+   "title": "ICICDSE 2027",
+   "org": "International Conference on Intelligent Computing, Data Science and Engineering",
+   "place": "MAIT, Rohini, Delhi",
+   "when": "15-17 December 2027",
+   "url": "https://icicdse.mait.ac.in/",
+   "note": "IEEE Delhi Section"
+  },
+  {
+   "id": "india-giest27",
+   "kind": "conferences",
+   "groups": [
+    "india"
+   ],
+   "title": "GIEST 2027",
+   "org": "IEEE International Conference on Green Industrial Electronics and Sustainable Technologies",
+   "place": "NIT Rourkela",
+   "when": "27-29 May 2027",
+   "date": "2027-01-31",
+   "url": "https://giest27.org/",
+   "note": "IEEE Xplore"
+  },
+  {
+   "id": "india-icseams27",
+   "kind": "conferences",
+   "groups": [
+    "india"
+   ],
+   "title": "ICSEAMS 2027",
+   "org": "International Conference on Sustainable Energy, Automation, Mechatronics, and Storage",
+   "place": "Amrita Vishwa Vidyapeetham, Bengaluru",
+   "when": "17-19 June 2027",
+   "date": "2027-01-31",
+   "url": "https://www.amrita.edu/events/icseams-2027/",
+   "note": "IEEE Xplore"
+  },
+  {
+   "id": "india-sapec27",
+   "kind": "conferences",
+   "groups": [
+    "india"
+   ],
+   "title": "SAPEC 2027",
+   "org": "South Asia Power Electronics Conference",
+   "place": "IIT Bombay, Mumbai",
+   "when": "3-5 June 2027",
+   "date": "2027-01-31",
+   "url": "https://www.sapec.org/",
+   "note": "IEEE PELS"
+  },
+  {
+   "id": "india-bhtc27",
+   "kind": "conferences",
+   "groups": [
+    "india"
+   ],
+   "title": "IEEE B-HTC 2027",
+   "org": "Engineering Climate Resilience and Adaptation, IEEE Bangalore Section",
+   "place": "Bengaluru",
+   "when": "23-24 April 2027",
+   "date": "2027-02-14",
+   "url": "https://bhtc-2027.ieeebangalore.org/",
+   "note": "IEEE Bangalore Section"
+  },
+  {
+   "id": "india-icmoce27",
+   "kind": "conferences",
+   "groups": [
+    "india"
+   ],
+   "title": "ICMOCE 2027",
+   "org": "International Conference on Microwave, Optical and Communication Engineering",
+   "place": "IIT Bhubaneswar",
+   "when": "21-23 May 2027",
+   "url": "https://conference.iitbbs.ac.in/icmoce/",
+   "note": "IEEE Bhubaneswar Section"
+  },
+  {
+   "id": "india-sankalp27",
+   "kind": "conferences",
+   "groups": [
+    "india"
+   ],
+   "title": "SANKALP 2027",
+   "org": "IEEE International Conference on Sustainable AI, Networks, Knowledge and Learning Paradigms",
+   "place": "ABV-IIITM Gwalior",
+   "when": "9-11 April 2027",
+   "date": "2026-12-31",
+   "url": "https://sankalp.iiitm.ac.in/",
+   "note": "IEEE Xplore"
+  },
+  {
+   "id": "india-icdc27",
+   "kind": "conferences",
+   "groups": [
+    "india"
+   ],
+   "title": "IEM-ICDC 2027",
+   "org": "International Conference on Computational Intelligence, Data Science and Cloud Computing",
+   "place": "Kolkata",
+   "when": "17-19 March 2027",
+   "date": "2026-12-31",
+   "url": "https://www.iemicdc.org/"
+  },
+  {
+   "id": "india-indiacom27",
+   "kind": "conferences",
+   "groups": [
+    "india"
+   ],
+   "title": "INDIACom 2027",
+   "org": "International Conference on Computing for Sustainable Global Development",
+   "place": "Bharati Vidyapeeth, New Delhi",
+   "when": "7-9 April 2027",
+   "date": "2026-12-14",
+   "url": "https://indiacom.org/",
+   "note": "IEEE Delhi Section"
+  },
+  {
+   "id": "india-icrcicn27",
+   "kind": "conferences",
+   "groups": [
+    "india"
+   ],
+   "title": "IEEE ICRCICN 2027",
+   "org": "IEEE International Conference on Research in Computational Intelligence and Communication Networks",
+   "place": "Kalyani, West Bengal",
+   "when": "27-28 February 2027",
+   "date": "2026-12-07",
+   "url": "https://icrcicn.in/",
+   "note": "IEEE Xplore"
+  },
+  {
+   "id": "india-sces27",
+   "kind": "conferences",
+   "groups": [
+    "india"
+   ],
+   "title": "SCES 2027",
+   "org": "Students' Conference on Engineering and Systems",
+   "place": "MNNIT Allahabad, Prayagraj",
+   "when": "12-14 March 2027",
+   "date": "2026-11-30",
+   "url": "https://mnnit.ac.in/sces2027/"
+  },
+  {
+   "id": "india-iiitr-phd",
+   "kind": "openings",
+   "groups": [
+    "india",
+    "phd"
+   ],
+   "title": "PhD admission, January 2027: Computer Science, Mathematics and Computing",
+   "org": "IIIT Raichur",
+   "place": "Raichur, Karnataka, India",
+   "date": "2026-12-31",
+   "url": "https://iiitr.ac.in/admission/phd"
+  },
+  {
+   "id": "india-iiitg-phd",
+   "kind": "openings",
+   "groups": [
+    "india",
+    "phd"
+   ],
+   "title": "PhD admission: CSE, ECE, Science and Mathematics",
+   "org": "IIIT Guwahati",
+   "place": "Guwahati, Assam, India",
+   "url": "https://iiitg.ac.in/phd-1.html",
+   "note": "Applications accepted all year"
+  },
+  {
+   "id": "india-uqiitd-phd",
+   "kind": "openings",
+   "groups": [
+    "india",
+    "phd"
+   ],
+   "title": "Joint PhD programme, July 2027 intake",
+   "org": "IIT Delhi and University of Queensland",
+   "place": "New Delhi, India",
+   "url": "https://uqiitd.org/study",
+   "note": "Annual round opens in January"
+  },
+  {
+   "id": "india-nitt-phd",
+   "kind": "openings",
+   "groups": [
+    "india",
+    "phd"
+   ],
+   "title": "PhD admission, January 2027 session",
+   "org": "NIT Tiruchirappalli",
+   "place": "Tiruchirappalli, Tamil Nadu, India",
+   "date": "2026-11-20",
+   "url": "https://www.nitt.edu/home/admissions/phd/"
+  },
+  {
+   "id": "india-iith-phd",
+   "kind": "openings",
+   "groups": [
+    "india",
+    "phd"
+   ],
+   "title": "PhD admission, January 2027, all departments",
+   "org": "IIT Hyderabad",
+   "place": "Hyderabad, Telangana, India",
+   "date": "2026-11-10",
+   "url": "https://iith.ac.in/phdadmissions/"
+  },
+  {
+   "id": "india-iitg-ipdf",
+   "kind": "openings",
+   "groups": [
+    "india",
+    "postdoc"
+   ],
+   "title": "Institute Post Doctoral Fellowship",
+   "org": "IIT Guwahati",
+   "place": "Guwahati, Assam, India",
+   "date": "2027-01-10",
+   "url": "https://online.iitg.ac.in/ipdf/"
+  },
+  {
+   "id": "india-iiitl-faculty",
+   "kind": "openings",
+   "groups": [
+    "india",
+    "jobs"
+   ],
+   "title": "Faculty recruitment, 36 posts: Computer Science, IT, Mathematics, Management",
+   "org": "IIIT Lucknow",
+   "place": "Lucknow, Uttar Pradesh, India",
+   "date": "2027-01-31",
+   "url": "https://iiitl.ac.in/wp-content/uploads/2026/12/Faculty-Advertisement_1.pdf"
+  },
+  {
+   "id": "india-nitj-faculty",
+   "kind": "openings",
+   "groups": [
+    "india",
+    "jobs"
+   ],
+   "title": "Faculty recruitment: Professor, Associate and Assistant Professor",
+   "org": "NIT Jalandhar",
+   "place": "Jalandhar, Punjab, India",
+   "date": "2027-01-22",
+   "url": "https://nitj.ac.in/files/1797665495233-Faculty_Advt_Final_December_2026.pdf"
+  },
+  {
+   "id": "india-iiti-jrf",
+   "kind": "openings",
+   "groups": [
+    "india",
+    "jobs"
+   ],
+   "title": "Junior Research Fellow, project PRIME-RISE, Electrical Engineering",
+   "org": "IIT Indore",
+   "place": "Indore, Madhya Pradesh, India",
+   "date": "2027-01-17",
+   "url": "https://www.iiti.ac.in/uploads/career/2026/Dec/94b5eab9bc3faad04c7217fce05b2e43.pdf"
+  }
+ ]
+}

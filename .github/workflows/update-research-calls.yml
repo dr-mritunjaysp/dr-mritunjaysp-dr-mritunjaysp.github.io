@@ -1,0 +1,42 @@
+name: Update research calls
+
+on:
+  schedule:
+    # Every day at 06:07 in India.
+    - cron: "37 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-calls
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+
+      - name: Read the calls
+        run: node scripts/update-research-calls.mjs
+
+      # The page reads this file from GitHub, so the website is not rebuilt for it.
+      - name: Save the list
+        run: |
+          git add public/data/research-calls.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update research calls"
+          git pull --rebase origin main
+          git push

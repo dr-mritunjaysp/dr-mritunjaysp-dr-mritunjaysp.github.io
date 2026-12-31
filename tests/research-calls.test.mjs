@@ -1,0 +1,102 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { forRow, sections, sortCalls, stateOf } from "../app/calls/model.ts";
+import { moment, readSeries } from "../scripts/calls/ccf.mjs";
+import { readComputerSociety, readComSoc } from "../scripts/calls/ieee.mjs";
+import { readAcademicJobs, sortOf } from "../scripts/calls/openings.mjs";
+import { day, inIndia } from "../scripts/calls/shared.mjs";
+import { readCollections, readJournal } from "../scripts/calls/springer.mjs";
+import { collect, tidy } from "../scripts/update-research-calls.mjs";
+
+const now = Date.parse("2027-01-10T12:00:00Z");
+
+test("a call is green until its last moment and red after it", () => {
+  const call = { kind: "issues", ends: "2027-01-12T12:00:00Z" };
+  assert.deepEqual(stateOf(call, now), { state: "open", label: "Open, 2 days left" });
+  assert.equal(stateOf(call, Date.parse("2027-01-12T11:00:00Z")).label, "Open, last day");
+  assert.equal(stateOf(call, Date.parse("2027-01-12T12:00:01Z")).state, "closed");
+  assert.equal(stateOf({ kind: "issues" }, now).state, "unknown");
+});
+
+test("open calls come first, nearest date on top, and a row keeps some closed ones", () => {
+  const calls = ["2027-03-01", "2027-01-01", "2027-02-01", "2026-12-01"].map((date) => ({ kind: "issues", title: date, ends: `${date}T00:00:00Z` }));
+  assert.deepEqual(sortCalls(calls, now).map((call) => call.title), ["2027-02-01", "2027-03-01", "2027-01-01", "2026-12-01"]);
+  const many = Array.from({ length: 40 }, () => calls[0]).concat(calls[1]);
+  assert.equal(forRow(many, now).length, 18);
+  assert.equal(forRow(many, now)[4].title, "2027-01-01");
+  const shown = forRow(calls, now).map((call) => call.title);
+  assert.equal(new Set(shown).size, 4);
+});
+
+test("dates and time zones are read", () => {
+  assert.equal(day("31 January 2027"), "2027-01-31");
+  assert.equal(day("Feb 5th, 2027"), "2027-02-05");
+  assert.equal(day("Ongoing"), undefined);
+  assert.equal(moment("2027-01-31 23:59:59", "AoE"), "2027-02-01T11:59:59.000Z");
+  assert.equal(moment("2027-01-31 23:59", "UTC+5:30"), "2027-01-31T18:29:00.000Z");
+  assert.equal(moment("TBD", "AoE"), undefined);
+});
+
+test("India is not found in Indiana or Indianapolis", () => {
+  assert.ok(inIndia("Goa, India"));
+  assert.ok(!inIndia("Indianapolis, USA"));
+  assert.ok(!inIndia("Bloomington, Indiana, USA"));
+});
+
+test("a conference uses its next deadline and its CORE rank", () => {
+  const series = { title: "TEST", description: "Test Conference", rank: { core: "A*" }, confs: [{ id: "test27", year: 2027, link: "https://example.org", timezone: "AoE", place: "Goa, India", date: "June 2027", timeline: [{ deadline: "2026-12-01 23:59:59" }, { deadline: "2027-02-01 23:59:59" }] }] };
+  const [call] = readSeries(series, now);
+  assert.equal(call.date, "2027-02-01");
+  assert.deepEqual(call.groups, ["india", "astar"]);
+});
+
+test("publisher pages are read", () => {
+  const [issue, meeting] = readComputerSociety(
+    '<div aria-label="Call For Paper Card"><p>Magazine - IEEE Micro </p><a href="/digital-library/x/cfp-a">CFP: Special Issue on Chips &amp; AI</a><p>Submissions Due: 3 June 2027</p></div>' +
+    '<div aria-label="Call For Paper Card"><p>Conference</p><a href="/conferences/cfp-b">Call for Submissions: IEEE ABC</a><p>Conference dates: 8-11 June 2027 | Goa, India</p><p>Submissions Due: 25 January 2027</p></div>' +
+    '<div aria-label="Call For Paper Card"><p>Journal - X</p><a href="/c">General</a><p>Submissions Due: Ongoing</p></div>');
+  assert.deepEqual([issue.title, issue.org, issue.date], ["Chips & AI", "IEEE Micro", "2027-06-03"]);
+  assert.deepEqual([meeting.title, meeting.place, meeting.groups[0]], ["IEEE ABC", "Goa, India", "india"]);
+  const row = (date) => `<tr class="table__row"><td><a href="/publications/magazines/ieee-network/cfp/x" hreflang="en">V2X</a></td><td class="views-field-field-manuscript-submission-date-1">${date}</td></tr>`;
+  assert.equal(readComSoc(row('<time datetime="2027-05-15T12:00:00Z">15 May 2027</time>'))[0].org, "IEEE Network");
+  assert.equal(readComSoc(row("Closed")).length, 0);
+  const [collection] = readCollections('<article class="app-card-collection"><a class="app-card-collection__heading-link" href="/collections/abc" >Edge AI</a><dl><dt>Submission deadline</dt> <dd>26 February 2027</dd></dl></article>');
+  assert.deepEqual([collection.title, collection.date], ["Edge AI", "2027-02-26"]);
+  assert.deepEqual(readJournal('<title>Home | Cluster Computing | Springer</title><dd data-test="impact-factor-value"><b>5.5 (2025)</b></dd>'), { org: "Cluster Computing", impactFactor: 5.5, impactYear: 2025 });
+  const [job] = readAcademicJobs('<h3 class="x1"><a>Some University</a></h3><ol><li>[<a href="/ajo/jobs/12">P</a>] <span id="j12">Postdoctoral Fellow</span> (deadline 2027/02/01 11:59PM)</li></ol>');
+  assert.deepEqual([job.groups[0], job.date], ["postdoc", "2027-02-01"]);
+  assert.equal(sortOf("PhD admission 2027"), "phd");
+  assert.equal(sortOf("Assistant Professor (PhD required)"), "jobs");
+});
+
+test("a source that fails or comes back empty keeps its earlier entries", async () => {
+  const known = Array.from({ length: 6 }, (_, number) => ({ id: `x${number}`, source: "x" }));
+  const earlier = { items: known, sources: [{ id: "x", checked: "2027-01-01T00:00:00.000Z" }] };
+  for (const read of [async () => { throw new Error("HTTP 403"); }, async () => []]) {
+    const { items, report } = await collect(earlier, now, [{ id: "x", name: "X", url: "", read }]);
+    assert.equal(items.length, 6);
+    assert.deepEqual([report[0].ok, report[0].checked], [false, "2027-01-01T00:00:00.000Z"]);
+  }
+});
+
+test("old calls leave the list and a conference is listed once", () => {
+  const kept = tidy([
+    { id: "a", kind: "conferences", title: "IEEE ICME 2027", source: "ieee-cs", ends: "2027-01-11T00:00:00Z" },
+    { id: "b", kind: "conferences", title: "ICME 2027", rank: "A", source: "ccf", ends: "2027-01-11T00:00:00Z" },
+    { id: "c", kind: "issues", title: "Old", source: "ccf", ends: "2026-10-01T00:00:00Z" },
+  ], now);
+  assert.deepEqual(kept.map((call) => call.id), ["b"]);
+});
+
+test("the saved list fits the page", () => {
+  const { items, sources } = JSON.parse(readFileSync(new URL("../public/data/research-calls.json", import.meta.url), "utf8"));
+  assert.ok(items.length > 200 && sources.length > 5);
+  assert.equal(new Set(items.map((call) => call.id)).size, items.length);
+  for (const call of items) {
+    const rows = sections.find((section) => section.kind === call.kind)?.rows.map((row) => row.id);
+    assert.ok(call.groups.length && call.groups.every((group) => rows?.includes(group)), call.id);
+    assert.match(call.url, /^https?:\/\//);
+    assert.ok(call.title, call.id);
+  }
+});
