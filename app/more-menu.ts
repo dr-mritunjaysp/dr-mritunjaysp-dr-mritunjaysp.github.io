@@ -35,11 +35,11 @@ export const moreMenuGroups: { title: string; logo?: boolean; items: Item[] }[] 
     title: SECTION_NAME,
     logo: true,
     items: [
-      { label: "Special Issues", href: "/research-calls#issues", key: "calls-issues", icon: Newspaper },
-      { label: "Conferences", href: "/research-calls#conferences", key: "calls-conferences", icon: CalendarDays },
-      { label: "PhD, Postdoc and Jobs", href: "/research-calls#openings", key: "calls-openings", icon: BriefcaseBusiness },
-      { label: "Funding", href: "/research-calls#funding", key: "calls-funding", icon: HandCoins },
-      { label: "Saved", href: "/research-calls#saved", key: "calls-saved", icon: Bookmark },
+      { label: "Special Issues", href: "/scholarnova#issues", key: "calls-issues", icon: Newspaper },
+      { label: "Conferences", href: "/scholarnova#conferences", key: "calls-conferences", icon: CalendarDays },
+      { label: "PhD, Postdoc and Jobs", href: "/scholarnova#openings", key: "calls-openings", icon: BriefcaseBusiness },
+      { label: "Funding", href: "/scholarnova#funding", key: "calls-funding", icon: HandCoins },
+      { label: "Saved", href: "/scholarnova#saved", key: "calls-saved", icon: Bookmark },
     ],
   },
   {

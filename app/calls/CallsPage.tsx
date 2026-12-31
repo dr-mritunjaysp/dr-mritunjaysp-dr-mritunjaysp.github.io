@@ -2,6 +2,7 @@
 
 import { Bookmark, CalendarPlus, CheckCheck, ChevronLeft, ChevronRight, ExternalLink, EyeOff, Mail, MailOpen, Search, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { SeaBanner } from "../Sea";
 import { sitePublicPath } from "../site-public-path";
 import { CheckPanel } from "./CheckPanel";
 import { icons } from "./icons";
@@ -268,6 +269,8 @@ export function CallsPage() {
   const rows = found.slice(start, start + size);
   const shown = place.shown ? sorted.find((call) => call.id === place.shown) : undefined;
   const at = shown ? found.findIndex((call) => call.id === shown.id) : -1;
+  // In a list, the graph below lights only the stars of that list.
+  const lit = view === "home" ? undefined : new Set(found.map((call) => call.id));
   const total = (id: Kind) => current.filter((call) => call.kind === id).length;
   const address = [section?.kind ?? (view === "search" ? "discover" : place.folder), group].filter(Boolean).join("/");
   const open = (call: Call) => {
@@ -360,9 +363,17 @@ export function CallsPage() {
 
   return (
     <section className="page-section rc-page sn" ref={page}>
+      {!shown && (
+        <div className="sn-galaxy">
+          <SeaBanner />
+          <NovaEmblem />
+          <div>
+            <h1><a href="#discover" onClick={() => setWords("")}>{SECTION_NAME}</a><SourceNote sources={ready?.sources ?? []} /></h1>
+            <p>Find your next call, conference, position or grant in computing.</p>
+          </div>
+        </div>
+      )}
       <header className="sn-top">
-        <NovaEmblem />
-        <h1><a href="#discover" onClick={() => setWords("")}>{SECTION_NAME}</a><SourceNote sources={ready?.sources ?? []} /></h1>
         <label className="sn-search">
           <Search size={20} aria-hidden="true" />
           <input type="search" placeholder="Search by topic, journal, conference or place" aria-label="Search all calls" value={words} onChange={(event) => { setWords(event.target.value); setFirst(0); setPicked([]); if (shown) back(); }} />
@@ -398,13 +409,6 @@ export function CallsPage() {
               <ul>{sortCalls(sections.flatMap((item) => front(visible, item.kind, now).slice(0, 2)), now).map((call) => <Row key={call.id} {...mail(call)} kind="mixed" />)}</ul>
             </div>
           )}
-          <section className="sn-graph" aria-label="All open calls by closing date">
-            <header>
-              <h2>All open calls by closing date</h2>
-              <p>Each star is one call. <span>Point at it to see it.</span><span>Tap one to see it.</span></p>
-            </header>
-            {ready && <Sky calls={visible} now={now} onOpen={open} />}
-          </section>
         </>
       )}
 
@@ -469,6 +473,16 @@ export function CallsPage() {
           )}
           {found.length > size && pager}
         </div>
+      )}
+
+      {!shown && (
+        <section className="sn-graph" aria-label="All open calls by closing date">
+        <header>
+          <h2>All open calls by closing date</h2>
+          <p>Each star is one call. <span>Point at it to see it.</span><span>Tap one to see it.</span></p>
+        </header>
+        {ready && <Sky calls={visible} lit={lit} now={now} onOpen={open} />}
+      </section>
       )}
 
       {shown && (

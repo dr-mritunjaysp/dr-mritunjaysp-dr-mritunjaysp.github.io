@@ -119,6 +119,7 @@ type SectionKey =
   | "ramayan"
   | "quantum-computation"
   | "blockchain"
+  | "scholarnova"
   | "research-calls"
   | "poems"
   | "motivations"
@@ -169,7 +170,7 @@ const moreNav = [
     key: "quantum-computation",
   },
   { label: "Blockchain", href: "/blockchain", key: "blockchain" },
-  { label: SECTION_NAME, href: "/research-calls", key: "research-calls" },
+  { label: SECTION_NAME, href: "/scholarnova", key: "scholarnova" },
   { label: "Poems", href: "/poems", key: "poems" },
   { label: "Motivations", href: "/motivations", key: "motivations" },
 ] as const;
@@ -4269,6 +4270,8 @@ export function PortfolioApp({ section = "home" }: { section?: string }) {
     case "blockchain":
       content = <BlockchainPage papers={publications.filter((paper) => /block-?chain/i.test(paper.title))} />;
       break;
+    case "scholarnova":
+    // The first address of the page; dr-mritunjaysp.com sends it on to the new one.
     case "research-calls":
       content = <CallsPage />;
       break;

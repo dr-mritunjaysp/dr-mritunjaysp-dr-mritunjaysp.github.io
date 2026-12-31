@@ -43,6 +43,7 @@ async function prerender() {
     "/ramayan",
     "/quantum-computation",
     "/blockchain",
+    "/scholarnova",
     "/research-calls",
     "/poems",
     "/motivations",

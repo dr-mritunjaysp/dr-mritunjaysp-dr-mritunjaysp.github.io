@@ -85,8 +85,8 @@ export function SeaFooter({ children, krishna = false, ramayan = false }: { chil
       </div>
       <div className="sea-credit">
         <p>
-          © Copyright 2026 <strong>Dr. Mritunjay Shall Peelam</strong>
-          <span>Last updated: December 29, 2026</span>
+          © Copyright 2027 <strong>Dr. Mritunjay Shall Peelam</strong>
+          <span>Last updated: January 1, 2027</span>
         </p>
         <a className="back-to-top" href="#top" aria-label="Back to top" title="Back to top">
           <svg viewBox="0 0 24 24" aria-hidden="true">

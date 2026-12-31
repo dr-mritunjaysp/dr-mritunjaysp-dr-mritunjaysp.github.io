@@ -30,7 +30,7 @@ export function generateMetadata({ params }: { params: Promise<{ section: string
         description: "Learn blockchain by using it: hashing, signatures, mining, consensus, smart contracts, zero-knowledge proofs and quantum safety, with live demos and animated figures.",
       };
     }
-    if (section === "research-calls") {
+    if (section === "scholarnova" || section === "research-calls") {
       return {
         title: `${SECTION_NAME}: special issues, conferences, jobs and funding`,
         description: "Open journal special issues with impact factors, conferences in India and worldwide with CORE ranks, PhD, postdoc and faculty openings, and research funding, updated twice a day.",
@@ -75,6 +75,7 @@ export function generateStaticParams() {
     "ramayan",
     "quantum-computation",
     "blockchain",
+    "scholarnova",
     "research-calls",
     "poems",
     "motivations",

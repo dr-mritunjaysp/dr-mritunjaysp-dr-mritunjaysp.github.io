@@ -1,5 +1,5 @@
 /**
- * Writes public/data/research-details.json: what the official page of each call says, for the opened call on /research-calls.
+ * Writes public/data/research-details.json: what the official page of each call says, for the opened call on /scholarnova.
  * A page is read once, when its call is new. node scripts/research-details.mjs [most pages for each source] [minutes]
  */
 import { readFileSync, writeFileSync } from "node:fs";
