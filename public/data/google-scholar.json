@@ -1,11 +1,11 @@
 {
-  "total_citations": 774,
+  "total_citations": 775,
   "h_index": 16,
   "i10_index": 17,
   "papers": [
     {
       "title": "Metaverse for education: Developments, challenges, and future direction",
-      "citations": 94,
+      "citations": 96,
       "year": "2025",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:kNdYIx-mwKoC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=6379278039350305310"
@@ -89,7 +89,7 @@
     },
     {
       "title": "Blockchain-enabled intrusion detection systems for real-time vehicle monitoring",
-      "citations": 22,
+      "citations": 21,
       "year": "2025",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:4TOpqqG69KYC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=3672807562139699312"
@@ -173,21 +173,21 @@
     },
     {
       "year": 2025,
-      "citations": 292
+      "citations": 291
     },
     {
       "year": 2026,
-      "citations": 396
+      "citations": 398
     }
   ],
   "since": {
     "year": 2021,
-    "total_citations": 771,
+    "total_citations": 772,
     "h_index": 16,
     "i10_index": 17
   },
   "profile_url": "https://scholar.google.com/citations?user=MdGRPEIAAAAJ&hl=en",
-  "fetched_at": "2026-12-29T23:37:35.881Z",
+  "fetched_at": "2026-12-31T10:53:50.452Z",
   "source": "google-scholar",
   "history": [
     {
@@ -388,6 +388,11 @@
     {
       "date": "2026-12-29",
       "citations": 774,
+      "h_index": 16
+    },
+    {
+      "date": "2026-12-31",
+      "citations": 775,
       "h_index": 16
     }
   ]
