@@ -157,3 +157,10 @@ export const indiaTime = (time: string | number) =>
     ...(String(time).endsWith("T00:00:00.000Z") ? {} : { timeStyle: "short" }),
     timeZone: "Asia/Kolkata",
   });
+
+/** 0 for an unranked call up to 1 for a leading one. */
+export function weight(call: Call) {
+  if (call.impactFactor !== undefined) return Math.min(1, call.impactFactor / 15);
+  if (call.rank) return { "A*": 1, A: 0.7, B: 0.4 }[call.rank] ?? 0.2;
+  return call.kind === "funding" ? 0.45 : 0.25;
+}

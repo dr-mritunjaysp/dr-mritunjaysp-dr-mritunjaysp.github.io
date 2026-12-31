@@ -6,13 +6,12 @@ import { SeaBanner } from "../Sea";
 import { sitePublicPath } from "../site-public-path";
 import { CheckPanel } from "./CheckPanel";
 import { icons } from "./icons";
-import { leafDay, meritOf, sections, sortCalls, stateOf, timeLeft, type Call, type Calls, type Details, type Kind } from "./model";
+import { leafDay, meritOf, sections, sortCalls, stateOf, timeLeft, type Call, type Calls, type Details, type Kind, weight } from "./model";
 import { SECTION_NAME } from "./name";
 import { NovaEmblem } from "./NovaLogo";
 import { nameOf, Reader, toCalendar } from "./Reader";
 import { hiddenCalls, readCallIds, savedCalls } from "./saved";
-import { weight } from "./sky";
-import { Sky } from "./SkyView";
+import { Graphs } from "./graphs/Graphs";
 import { SourceNote } from "./SourceNote";
 
 /** The twice-daily job saves here first, so the page is fresh without rebuilding the website. */
@@ -270,8 +269,6 @@ export function CallsPage() {
   const rows = found.slice(start, start + size);
   const shown = place.shown ? sorted.find((call) => call.id === place.shown) : undefined;
   const at = shown ? found.findIndex((call) => call.id === shown.id) : -1;
-  // In a list, the graph below lights only the stars of that list.
-  const lit = view === "home" ? undefined : new Set(found.map((call) => call.id));
   const total = (id: Kind) => current.filter((call) => call.kind === id).length;
   const address = [section?.kind ?? (view === "search" ? "discover" : place.folder), group].filter(Boolean).join("/");
   const open = (call: Call) => {
@@ -476,15 +473,7 @@ export function CallsPage() {
         </div>
       )}
 
-      {!shown && (
-        <section className="sn-graph" aria-label="All open calls by closing date">
-        <header>
-          <h2>All open calls by closing date</h2>
-          <p>Each star is one call. <span>Point at it to see it.</span><span>Tap one to see it.</span></p>
-        </header>
-        {ready && <Sky calls={visible} lit={lit} now={now} onOpen={open} />}
-      </section>
-      )}
+      {!shown && ready && <Graphs calls={view === "home" ? visible : found} now={now} onOpen={open} />}
 
       {shown && (
         <Reader

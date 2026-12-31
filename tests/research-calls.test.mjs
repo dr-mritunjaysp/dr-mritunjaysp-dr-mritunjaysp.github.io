@@ -165,20 +165,20 @@ test("Grants.gov answers are read", () => {
   assert.deepEqual([call.date, call.title, call.url], ["2027-02-03", "Cyber Infrastructure & Security", "https://www.grants.gov/search-results-detail/7"]);
 });
 
-test("the sky holds every open call of the coming year inside its lane, and nothing closed", async () => {
-  const { chart } = await import("../app/calls/sky.ts");
-  const now = Date.parse("2027-01-01T00:00:00Z");
-  const call = (id, kind, days) => ({ id, kind, groups: [], title: id, url: "", source: "", ends: new Date(now + days * 86_400_000).toISOString() });
-  const calls = [call("near", "issues", 2), call("far", "issues", 200), call("gone", "issues", -1), call("later", "funding", 500), call("grant", "funding", 30)];
-  for (const width of [350, 900]) {
-    const field = chart(calls, ["issues", "funding"], now, width, 380);
-    assert.deepEqual(field.stars.map((star) => star.call.id), ["near", "far", "grant"]);
-    assert.ok(field.stars[0].x < field.stars[1].x);
-    for (const star of field.stars) {
-      const lane = field.lanes.find((item) => item.kind === star.call.kind);
-      assert.ok(star.y >= lane.top && star.y <= lane.top + lane.height && star.x >= field.left && star.x <= field.right);
-    }
-  }
+test("the graphs put open calls in their country, month and topic", async () => {
+  const { byCountry, byMonth, byTopic } = await import("../app/calls/graphs/data.ts");
+  const { countries } = JSON.parse(readFileSync(new URL("../app/calls/graphs/world.json", import.meta.url), "utf8"));
+  const start = Date.parse("2027-01-01T00:00:00Z");
+  const call = (id, kind, days, place, groups = []) => ({ id, kind, groups, place, title: `${id} for secure networks`, url: "", source: "", ends: new Date(start + days * 86_400_000).toISOString() });
+  const calls = [
+    call("a", "conferences", 2, "Hanoi, Vietnam"), call("b", "openings", 40, "Beijing (CN)"), call("c", "conferences", 3, "Kochi", ["india"]), call("d", "conferences", 9, "Atlanta, Georgia, USA"),
+    call("e", "issues", 400), call("f", "issues", -1), call("g", "funding", 5, "Paris, France"), call("h", "conferences", 5, "Lagos, Nigeria"), call("i", "conferences", 5, "Singapore"), call("j", "conferences", 5, "Online"),
+  ].filter((item) => stateOf(item, start).state !== "closed");
+  assert.deepEqual(byCountry(calls, countries).map((group) => group.name), ["China", "India", "Nigeria", "Singapore", "USA", "Vietnam"]);
+  const months = byMonth(calls, start);
+  assert.equal(months.length, 12);
+  assert.deepEqual([months[0].name, months[0].calls.length, months[1].calls.map((item) => item.id)], ["January 2027", 7, ["b"]]);
+  assert.equal(byTopic(calls).find((group) => group.id === "Security").calls.length, 9);
 });
 
 test("a visitor's list becomes a calendar file with whole days", async () => {
