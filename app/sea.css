@@ -206,7 +206,7 @@
   position: relative;
   margin-inline: calc(50% - 50vw);
   overflow: hidden;
-  background: var(--space);
+  background: var(--sea);
   color: var(--sea-text);
 }
 

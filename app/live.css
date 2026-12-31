@@ -1607,7 +1607,7 @@
   flex: none;
 }
 
-/* Journey to the galaxy behind every page heading. The still picture stays below it where WebGL is missing. */
+/* Journey to the galaxy behind every page heading except Home, which keeps the sea. The still picture stays below it where WebGL is missing. */
 :root:root
   :is(.page-intro, .teaching-hero, .cv-hero, .header-bar, .daily-mantra-hero, .coming-soon, .course-detail-hero, .filter-verse-header, .fc-hero) {
   position: relative;
