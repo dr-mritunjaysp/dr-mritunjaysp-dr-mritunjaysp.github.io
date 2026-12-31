@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { conferences } from "./calls/ccf.mjs";
 import { comSoc, computerSociety } from "./calls/ieee.mjs";
+import { grantsGov } from "./calls/grants-gov.mjs";
 import { academicJobs, indiaBioscience, natureCareers } from "./calls/openings.mjs";
 import { DAY, endOf } from "./calls/shared.mjs";
 import { springer } from "./calls/springer.mjs";
@@ -21,6 +22,7 @@ const readers = [
   { id: "ajo", name: "AcademicJobsOnline", url: "https://academicjobsonline.org/ajo/cs", read: academicJobs },
   { id: "nature", name: "Nature Careers", url: "https://www.nature.com/naturecareers/jobs/computing/", read: natureCareers },
   { id: "ibs", name: "IndiaBioscience", url: "https://indiabioscience.org/jobs", read: indiaBioscience },
+  { id: "grants-gov", name: "Grants.gov", url: "https://www.grants.gov/", read: grantsGov },
 ];
 
 const acronym = (title) => title.toLowerCase().replace(/\b(?:ieee|acm|cvf|20\d\d)\b|[^a-z0-9]/g, "");
@@ -94,7 +96,7 @@ async function main(wanted) {
     .map((call) => (factors[call.org] ? { ...call, impactFactor: factors[call.org] } : call));
   report.push(
     { id: "elsevier", name: "Elsevier", url: "https://www.sciencedirect.com/browse/calls-for-papers?subject=computer-science", ok: true, checked: `${hand.checked.elsevier}T00:00:00.000Z` },
-    { id: "hand", name: "official pages of Indian conferences and institutes", url: "https://dr-mritunjaysp.com/research-calls/#conferences/india", ok: true, checked: `${hand.checked.india}T00:00:00.000Z` },
+    { id: "hand", name: "official pages of conferences, institutes and funding agencies", url: "https://dr-mritunjaysp.com/research-calls/#conferences/india", ok: true, checked: `${hand.checked.india}T00:00:00.000Z` },
   );
   const order = [...readers.map((reader) => reader.id), "elsevier", "hand"];
   const sources = report

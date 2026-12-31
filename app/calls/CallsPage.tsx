@@ -1,11 +1,17 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, CalendarDays, ExternalLink, GraduationCap, Newspaper, Pause, Play, Search } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  ArrowLeft, ArrowRight, Award, Banknote, BookOpen, BriefcaseBusiness, CalendarDays, ExternalLink, Globe, GraduationCap, HandCoins, Info,
+  Landmark, Layers, Library, MapPin, Medal, Microscope, Newspaper, Pause, Plane, Play, School, Search, TrendingUp, Trophy, UserRoundCheck, X,
+} from "lucide-react";
+import { SiElsevier, SiIeee } from "react-icons/si";
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { SeaHeading } from "../Sea";
 import { sitePublicPath } from "../site-public-path";
 import { CheckPanel } from "./CheckPanel";
-import { forRow, indiaTime, sections, sortCalls, stateOf, type Call, type Calls } from "./model";
+import { NovaLogo } from "./NovaLogo";
+import { SECTION_NAME } from "./name";
+import { forRow, indiaTime, sections, sortCalls, stateOf, type Call, type Calls, type Kind } from "./model";
 
 const FILE = "/data/research-calls.json";
 /** The twice-daily job saves here first, so the page is fresh without rebuilding the website. */
@@ -28,7 +34,24 @@ async function readCalls(check?: number): Promise<Calls> {
   return good.sort((a, b) => b.updated.localeCompare(a.updated))[0];
 }
 
-const icons = { issues: Newspaper, conferences: CalendarDays, openings: GraduationCap };
+type Mark = ComponentType<{ size?: number; "aria-hidden"?: boolean | "true" }>;
+const icons: Record<Kind, Mark> = { issues: Newspaper, conferences: CalendarDays, openings: GraduationCap, funding: HandCoins };
+const rowIcons: Record<string, Mark> = {
+  "issues/ieee": SiIeee, "issues/elsevier": SiElsevier, "issues/springer": BookOpen, "issues/other": Library,
+  "conferences/india": MapPin, "conferences/astar": Trophy, "conferences/a": Medal, "conferences/b": Award, "conferences/more": Layers,
+  "openings/india": MapPin, "openings/phd": GraduationCap, "openings/postdoc": Microscope, "openings/jobs": BriefcaseBusiness,
+  "funding/india": MapPin, "funding/fellowships": UserRoundCheck, "funding/travel": Plane, "funding/world": Globe, "funding/us": Landmark,
+};
+
+const WEEK = 7 * 86_400_000;
+const quick = [
+  { id: "open", name: "Open now", fits: (call: Call, now: number) => stateOf(call, now).state === "open" },
+  { id: "week", name: "Closing in 7 days", fits: (call: Call, now: number) => stateOf(call, now).state === "open" && Date.parse(call.ends!) - now < WEEK },
+  { id: "india", name: "In India", fits: (call: Call) => call.groups.includes("india") },
+  { id: "factor", name: "With impact factor", fits: (call: Call) => call.impactFactor !== undefined },
+  { id: "top", name: "Rank A* and A", fits: (call: Call) => call.rank === "A*" || call.rank === "A" },
+  { id: "closed", name: "Closed", fits: (call: Call, now: number) => stateOf(call, now).state === "closed" },
+];
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -45,10 +68,11 @@ function Leaf({ date }: { date?: string }) {
 
 function Card({ call, now, copy, checked }: { call: Call; now: number; copy?: boolean; checked?: string }) {
   const { state, label } = stateOf(call, now);
+  const Org = call.kind === "issues" ? BookOpen : call.kind === "conferences" ? undefined : call.kind === "funding" ? Landmark : School;
   const facts = [call.when, call.place].filter(Boolean).join(", ");
   return (
     <a
-      className={`rc-card is-${state}`}
+      className={`rc-card is-${state} of-${call.kind}`}
       href={call.url}
       target="_blank"
       rel="noopener noreferrer"
@@ -58,14 +82,15 @@ function Card({ call, now, copy, checked }: { call: Call; now: number; copy?: bo
       <span className="rc-words">
         <span className="rc-state">{label}</span>
         <strong>{call.title}</strong>
-        {call.org && <span className="rc-org">{call.org}</span>}
-        {facts && <span className="rc-facts">{facts}</span>}
+        {call.org && <span className="rc-line rc-org">{Org && <Org size={15} aria-hidden="true" />}<span>{call.org}</span></span>}
+        {facts && <span className="rc-line rc-facts"><MapPin size={15} aria-hidden="true" /><span>{facts}</span></span>}
+        {call.amount && <span className="rc-line rc-amount"><Banknote size={15} aria-hidden="true" /><span>{call.amount}</span></span>}
         <span className="rc-tags">
-          {call.publisher && <em>{call.publisher}</em>}
-          {call.rank && <em>CORE {call.rank}</em>}
-          {call.impactFactor !== undefined && <em>Impact factor {call.impactFactor}</em>}
+          {call.impactFactor !== undefined && <em className="is-strong"><TrendingUp size={13} aria-hidden="true" />Impact factor {call.impactFactor}</em>}
+          {call.rank && <em className="is-strong"><Trophy size={13} aria-hidden="true" />CORE {call.rank}</em>}
           {call.citeScore !== undefined && <em>CiteScore {call.citeScore}</em>}
-          {call.note && <em>{call.note}</em>}
+          {call.publisher && <em>{call.publisher}</em>}
+          {call.note && <em><Info size={13} aria-hidden="true" />{call.note}</em>}
         </span>
         {checked && <span className="rc-checked">Checked {indiaTime(checked)}</span>}
       </span>
@@ -74,7 +99,7 @@ function Card({ call, now, copy, checked }: { call: Call; now: number; copy?: bo
   );
 }
 
-function Row({ name, href, calls, now, back }: { name: string; href: string; calls: Call[]; now: number; back: boolean }) {
+function Row({ name, icon: Icon, href, calls, now, back }: { name: string; icon: Mark; href: string; calls: Call[]; now: number; back: boolean }) {
   const cards = forRow(calls, now);
   const open = calls.filter((call) => stateOf(call, now).state === "open").length;
   // A short row is repeated so that the loop has no gap on wide screens.
@@ -82,6 +107,7 @@ function Row({ name, href, calls, now, back }: { name: string; href: string; cal
   return (
     <section className="rc-row">
       <header>
+        <span className="rc-badge"><Icon size={20} aria-hidden="true" /></span>
         <h3>{name}</h3>
         <p>{open} open now</p>
         <a className="rc-all" href={href}>
@@ -105,66 +131,40 @@ function Row({ name, href, calls, now, back }: { name: string; href: string; cal
   );
 }
 
-function FullList({ calls, now, name, back, checked }: { calls: Call[]; now: number; name: string; back: string; checked: Map<string, string> }) {
-  const [words, setWords] = useState("");
-  const [show, setShow] = useState<"all" | "open" | "closed">("all");
+/** Everything that fits the search, the quick choices and the open list. */
+function Results({ calls, now, name, back, checked, clear }: { calls: Call[]; now: number; name: string; back?: string; checked: Map<string, string>; clear?: () => void }) {
   const [most, setMost] = useState(PAGE);
-  const found = useMemo(() => {
-    const wanted = words.toLowerCase().split(/\s+/).filter(Boolean);
-    return calls.filter((call) => {
-      if (show !== "all" && stateOf(call, now).state !== show) return false;
-      const text = [call.title, call.org, call.publisher, call.place, call.note, call.when].join(" ").toLowerCase();
-      return wanted.every((word) => text.includes(word));
-    });
-  }, [calls, now, show, words]);
   return (
     <section className="rc-full">
-      <a className="rc-back" href={back}>
-        <ArrowLeft size={16} aria-hidden="true" /> Back to all rows
-      </a>
+      {back && (
+        <a className="rc-back" href={back}>
+          <ArrowLeft size={16} aria-hidden="true" /> Back to all rows
+        </a>
+      )}
       <h2>{name}</h2>
-      <div className="rc-tools">
-        <label>
-          <Search size={17} aria-hidden="true" />
-          <input
-            type="search"
-            placeholder="Search by topic, name or place"
-            aria-label={`Search in ${name}`}
-            value={words}
-            onChange={(event) => {
-              setWords(event.target.value);
-              setMost(PAGE);
-            }}
-          />
-        </label>
-        <div role="group" aria-label="Which calls to show">
-          {(["all", "open", "closed"] as const).map((value) => (
-            <button key={value} type="button" aria-pressed={show === value} onClick={() => { setShow(value); setMost(PAGE); }}>
-              {{ all: "All", open: "Open", closed: "Closed" }[value]}
-            </button>
-          ))}
-        </div>
-      </div>
-      <p className="rc-count" role="status">{found.length} of {calls.length}, nearest date first</p>
+      <p className="rc-count" role="status">{calls.length} {calls.length === 1 ? "entry" : "entries"}, nearest date first</p>
       <ul className="rc-grid">
-        {found.slice(0, most).map((call) => (
+        {calls.slice(0, most).map((call) => (
           <li key={call.id}><Card call={call} now={now} checked={checked.get(call.source)} /></li>
         ))}
       </ul>
-      {found.length === 0 && <p className="rc-empty">Nothing matches. Try fewer words, or choose All.</p>}
-      {found.length > most && (
-        <button className="rc-more" type="button" onClick={() => setMost(most + PAGE)}>Show {Math.min(PAGE, found.length - most)} more</button>
+      {calls.length === 0 && <p className="rc-empty">Nothing matches. Try fewer words or fewer choices.</p>}
+      {calls.length > most && (
+        <button className="rc-more" type="button" onClick={() => setMost(most + PAGE)}>Show {Math.min(PAGE, calls.length - most)} more</button>
       )}
+      {clear && <button className="rc-more" type="button" onClick={clear}><X size={16} aria-hidden="true" /> Clear the search</button>}
     </section>
   );
 }
 
-/** Special issues, conferences and openings. The address after the # sign names the tab and the open list. */
+/** Special issues, conferences, openings and funding. The address after the # sign names the tab and the open list. */
 export function CallsPage() {
   const [data, setData] = useState<Calls | "failed">();
   const [now, setNow] = useState(0);
   const [place, setPlace] = useState<string[]>([]);
   const [still, setStill] = useState(false);
+  const [words, setWords] = useState("");
+  const [chosen, setChosen] = useState<string[]>([]);
   const top = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -190,67 +190,129 @@ export function CallsPage() {
   }, []);
 
   const refresh = useCallback((check: number) => {
-    readCalls(check).then((calls) => setData(calls), () => undefined);
+    readCalls(check).then((calls) => { setNow(Date.now()); setData(calls); }, () => undefined);
   }, []);
   const ready = data && data !== "failed" ? data : undefined;
-  const openIn = (kind: string) => ready?.items.filter((call) => call.kind === kind && stateOf(call, now).state === "open").length;
-  const section = sections.find((item) => item.kind === place[0]) ?? sections[0];
-  const row = section.rows.find((item) => item.id === place[1]);
-  const calls = data && data !== "failed" ? sortCalls(data.items.filter((call) => call.kind === section.kind), now) : [];
-  const inRow = (id: string) => calls.filter((call) => call.groups.includes(id));
+  const section = sections.find((item) => item.kind === place[0]);
+  const shown = section ?? sections[0];
+  const row = section?.rows.find((item) => item.id === place[1]);
+  const looking = Boolean(words.trim()) || chosen.length > 0;
+
+  const sorted = useMemo(() => sortCalls(ready?.items ?? [], now), [ready, now]);
+  const found = useMemo(() => {
+    const wanted = words.toLowerCase().split(/\s+/).filter(Boolean);
+    const rules = quick.filter((item) => chosen.includes(item.id));
+    return sorted.filter((call) => {
+      if (!rules.every((rule) => rule.fits(call, now))) return false;
+      const text = [call.title, call.org, call.publisher, call.place, call.note, call.when, call.rank && `core ${call.rank}`].join(" ").toLowerCase();
+      return wanted.every((word) => text.includes(word));
+    });
+  }, [sorted, words, chosen, now]);
+  // A search covers every kind of call; an open list keeps it inside that list.
+  const pool = looking ? found : sorted;
+  const inRow = (id: string) => pool.filter((call) => call.kind === shown.kind && call.groups.includes(id));
+  const [onlyKind, setOnlyKind] = useState<Kind>();
+  const results = onlyKind ? found.filter((call) => call.kind === onlyKind) : found;
+  const count = (kind: Kind) => (looking && !row ? found : sorted).filter((call) => call.kind === kind && (looking || stateOf(call, now).state === "open")).length;
+  const checked = new Map(ready?.sources.map((source) => [source.id, source.checked]));
+  const clear = () => { setWords(""); setChosen([]); setOnlyKind(undefined); };
 
   return (
     <section className="page-section rc-page">
-      <SeaHeading eyebrow="Updated twice a day" title="Research calls">
-        Journal special issues, conferences, and PhD, postdoc and faculty openings in computing. Every card links to the call itself.<a className="rc-to-star" href="#sources" aria-label="Where the information comes from" onClick={(event) => { event.preventDefault(); document.querySelector(".rc-star")?.scrollIntoView({ block: "center" }); }}>*</a>
+      <SeaHeading eyebrow="Updated twice a day" title={<span className="nova-name"><NovaLogo size={58} />{SECTION_NAME}</span>}>
+        Special issues, conferences, PhD and postdoc places, jobs and research funding in computing. Every card links to the call itself.<a className="rc-to-star" href="#sources" aria-label="Where the information comes from" onClick={(event) => { event.preventDefault(); document.querySelector(".rc-star")?.scrollIntoView({ block: "center" }); }}>*</a>
       </SeaHeading>
-      {data !== "failed" && <CheckPanel data={ready} now={now} onNew={refresh} />}
-      <div className="rc-bar" ref={top}>
-        <nav aria-label="Kinds of calls">
-          {sections.map((item) => {
-            const Icon = icons[item.kind];
-            return (
-              <a key={item.kind} href={`#${item.kind}`} aria-current={item === section ? "true" : undefined}>
-                <Icon size={24} aria-hidden="true" />
-                <span>
-                  <strong>{item.name}</strong>
-                  <small>{ready ? `${openIn(item.kind)} open now` : "Loading"}</small>
-                </span>
-              </a>
-            );
-          })}
-        </nav>
-        <p className="rc-key">
-          <span className="is-open">Open</span>
-          <span className="is-closed">Closed</span>
-          {!row && (
-            <button type="button" onClick={() => setStill(!still)}>
-              {still ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
-              {still ? "Move rows" : "Stop rows"}
+      <div className="rc-find">
+        <label>
+          <Search size={22} aria-hidden="true" />
+          <input
+            type="search"
+            placeholder={ready ? `Search ${ready.items.length} entries by topic, name or place` : "Search by topic, name or place"}
+            aria-label="Search all entries"
+            value={words}
+            onChange={(event) => setWords(event.target.value)}
+          />
+          {looking && <button type="button" onClick={clear} aria-label="Clear the search"><X size={18} aria-hidden="true" /></button>}
+        </label>
+        <div role="group" aria-label="Quick choices">
+          {quick.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={item.id === "closed" ? "is-closed" : item.id === "open" ? "is-open" : undefined}
+              aria-pressed={chosen.includes(item.id)}
+              onClick={() => setChosen(chosen.includes(item.id) ? chosen.filter((id) => id !== item.id) : [...chosen, item.id])}
+            >
+              {item.name}
             </button>
-          )}
-        </p>
+          ))}
+        </div>
       </div>
+      <nav className="rc-kinds" aria-label="Kinds of calls" ref={top}>
+        {sections.map((item) => {
+          const Icon = icons[item.kind];
+          const on = looking && !row ? item.kind === onlyKind : item === shown;
+          return (
+            <a
+              key={item.kind}
+              className={`of-${item.kind}`}
+              href={`#${item.kind}`}
+              aria-current={on ? "true" : undefined}
+              onClick={(event) => {
+                if (!looking || row) return;
+                event.preventDefault();
+                setOnlyKind(on ? undefined : item.kind);
+              }}
+            >
+              <span className="rc-badge"><Icon size={26} aria-hidden="true" /></span>
+              <span>
+                <strong>{item.name}</strong>
+                <small>{!ready ? "Loading" : looking && !row ? `${count(item.kind)} found` : `${count(item.kind)} open now`}</small>
+              </span>
+            </a>
+          );
+        })}
+      </nav>
+      {data !== "failed" && <CheckPanel data={ready} now={now} setUp={place[0] === "owner"} onNew={refresh} />}
       {data === "failed" && <p className="rc-empty" role="alert">The list could not be loaded. Check your connection and reload the page.</p>}
-      {data && data !== "failed" && (
+      {!data && (
+        <div className="rc-ghosts" aria-hidden="true">{Array.from({ length: 6 }, (_, item) => <i key={item} />)}</div>
+      )}
+      {ready && (
         <>
-          {row ? (
-            <FullList key={`${section.kind}/${row.id}`} calls={inRow(row.id)} now={now} name={`${section.name}: ${row.name}`} back={`#${section.kind}`} checked={new Map(data.sources.map((source) => [source.id, source.checked]))} />
+          {row || looking ? (
+            <Results
+              key={`${place.join("/")} ${words} ${chosen.join()} ${onlyKind}`}
+              calls={row ? inRow(row.id) : results}
+              now={now}
+              name={row ? `${shown.name}: ${row.name}` : "Search results"}
+              back={row && `#${shown.kind}`}
+              checked={checked}
+              clear={looking ? clear : undefined}
+            />
           ) : (
-            <div className={still ? "rc-rows is-still" : "rc-rows"} key={section.kind}>
-              {section.rows.map((item, number) => {
-                const found = inRow(item.id);
-                return found.length > 0 && (
-                  <Row key={item.id} name={item.name} href={`#${section.kind}/${item.id}`} calls={found} now={now} back={number % 2 === 1} />
+            <div className={`rc-rows of-${shown.kind}${still ? " is-still" : ""}`} key={shown.kind}>
+              <p className="rc-key">
+                <span className="is-open">Open</span>
+                <span className="is-closed">Closed</span>
+                <button type="button" onClick={() => setStill(!still)}>
+                  {still ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
+                  {still ? "Move rows" : "Stop rows"}
+                </button>
+              </p>
+              {shown.rows.map((item, number) => {
+                const calls = inRow(item.id);
+                return calls.length > 0 && (
+                  <Row key={item.id} name={item.name} icon={rowIcons[`${shown.kind}/${item.id}`] ?? Layers} href={`#${shown.kind}/${item.id}`} calls={calls} now={now} back={number % 2 === 1} />
                 );
               })}
             </div>
           )}
           <p className="rc-star">
             <b aria-hidden="true">*</b> The information on this page is collected from{" "}
-            {data.sources.map((source, place) => (
+            {ready.sources.map((source, number) => (
               <span key={source.id}>
-                {place > 0 && (place === data.sources.length - 1 ? " and " : ", ")}
+                {number > 0 && (number === ready.sources.length - 1 ? " and " : ", ")}
                 {source.id === "hand" ? `the ${source.name}` : <a href={source.url} target="_blank" rel="noopener noreferrer">{source.name}</a>}
               </span>
             ))}

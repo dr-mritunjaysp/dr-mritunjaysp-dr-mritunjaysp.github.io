@@ -1,3 +1,4 @@
+import { SECTION_NAME } from "../calls/name";
 import { PortfolioApp } from "../PortfolioApp";
 
 export function generateMetadata({ params }: { params: Promise<{ section: string }> }) {
@@ -31,8 +32,8 @@ export function generateMetadata({ params }: { params: Promise<{ section: string
     }
     if (section === "research-calls") {
       return {
-        title: "Research calls: special issues, conferences and openings",
-        description: "Open journal special issues with impact factors, conferences in India and worldwide with CORE ranks, and PhD, postdoc and faculty openings, updated twice a day.",
+        title: `${SECTION_NAME}: special issues, conferences, jobs and funding`,
+        description: "Open journal special issues with impact factors, conferences in India and worldwide with CORE ranks, PhD, postdoc and faculty openings, and research funding, updated twice a day.",
       };
     }
     if (section === "posture-coach") {

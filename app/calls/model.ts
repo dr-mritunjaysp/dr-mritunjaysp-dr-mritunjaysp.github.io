@@ -1,5 +1,5 @@
 /** The daily list of calls, conferences and openings, as scripts/update-research-calls.mjs writes it. */
-export type Kind = "issues" | "conferences" | "openings";
+export type Kind = "issues" | "conferences" | "openings" | "funding";
 
 export type Call = {
   id: string;
@@ -21,6 +21,10 @@ export type Call = {
   date?: string;
   /** The moment after which the call is closed. */
   ends?: string;
+  /** Money offered, as printed. */
+  amount?: string;
+  /** The day applications start, YYYY-MM-DD, when that is still to come. */
+  opens?: string;
   note?: string;
   url: string;
   source: string;
@@ -63,14 +67,28 @@ export const sections: { kind: Kind; name: string; rows: { id: string; name: str
       { id: "jobs", name: "Faculty and research jobs" },
     ],
   },
+  {
+    kind: "funding",
+    name: "Funding",
+    rows: [
+      { id: "india", name: "Grants in India" },
+      { id: "fellowships", name: "Fellowships" },
+      { id: "travel", name: "Travel grants" },
+      { id: "world", name: "International grants" },
+      { id: "us", name: "United States agencies" },
+    ],
+  },
 ];
 
 const DAY = 86_400_000;
 
+const leafDay = (date: string) => new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
 export type State = { state: "open" | "closed" | "unknown"; label: string };
 
-export function stateOf(call: Pick<Call, "ends" | "kind">, now: number): State {
-  if (!call.ends) return { state: "unknown", label: call.kind === "openings" ? "No last date given" : "Date not announced" };
+export function stateOf(call: Pick<Call, "ends" | "kind" | "opens">, now: number): State {
+  if (call.opens && Date.parse(call.opens) > now) return { state: "unknown", label: `Opens ${leafDay(call.opens)}` };
+  if (!call.ends) return { state: "unknown", label: call.kind === "openings" || call.kind === "funding" ? "No last date given" : "Date not announced" };
   const left = Date.parse(call.ends) - now;
   if (left < 0) return { state: "closed", label: "Closed" };
   const days = Math.floor(left / DAY);
@@ -85,7 +103,7 @@ export function sortCalls(calls: Call[], now: number): Call[] {
     const one = stateOf(a, now).state;
     const two = stateOf(b, now).state;
     if (one !== two) return order[one] - order[two];
-    const gap = Date.parse(a.ends ?? "") - Date.parse(b.ends ?? "");
+    const gap = Date.parse(a.ends ?? "9999-01-01") - Date.parse(b.ends ?? "9999-01-01");
     return (one === "closed" ? -gap : gap) || a.title.localeCompare(b.title);
   });
 }

@@ -1706,6 +1706,10 @@
 }
 
 :root:root .more-menu .more-group p {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 8px;
   padding: 2px 12px 8px;
   margin-bottom: 6px;
   border-bottom: 1px solid rgba(200, 220, 255, 0.2);

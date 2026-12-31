@@ -38,6 +38,9 @@ jobs:
       - name: Reading PhD, postdoc and job openings
         run: node scripts/update-research-calls.mjs ajo nature ibs
 
+      - name: Reading research funding
+        run: node scripts/update-research-calls.mjs grants-gov
+
       # The page reads this file from GitHub, so the website is not rebuilt for it.
       - name: Saving the list
         run: |

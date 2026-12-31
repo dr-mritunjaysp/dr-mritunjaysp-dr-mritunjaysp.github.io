@@ -4,6 +4,8 @@ import test from "node:test";
 import { nextCheck, forRow, sections, sortCalls, stateOf } from "../app/calls/model.ts";
 import { moment, readSeries } from "../scripts/calls/ccf.mjs";
 import { readComputerSociety, readComSoc } from "../scripts/calls/ieee.mjs";
+import { percentOf, stageOf, stages } from "../app/calls/check.ts";
+import { readGrants } from "../scripts/calls/grants-gov.mjs";
 import { readAcademicJobs, sortOf } from "../scripts/calls/openings.mjs";
 import { day, inIndia } from "../scripts/calls/shared.mjs";
 import { isChallenge, readCollections, readJournal } from "../scripts/calls/springer.mjs";
@@ -126,4 +128,34 @@ test("the next check is at 06:07 or 23:07 in India", () => {
   assert.equal(next("2026-12-31T15:00:00Z"), "2026-12-31T17:37:00.000Z");
   assert.equal(next("2026-12-31T18:00:00Z"), "2027-01-01T00:37:00.000Z");
   assert.equal(next("2026-12-31T20:00:00Z"), "2027-01-01T00:37:00.000Z");
+});
+
+test("the live view follows the steps of the GitHub workflow", () => {
+  const workflow = readFileSync(new URL("../.github/workflows/update-research-calls.yml", import.meta.url), "utf8");
+  for (const { step } of stages) if (step) assert.ok(workflow.includes(`- name: ${step}\n`), step);
+  const steps = (...states) => stages.slice(1).map(({ step }, place) => ({ name: step, status: states[place] ?? "pending" }));
+  assert.equal(stageOf([]).stage, 0);
+  assert.equal(stageOf(steps("in_progress")).stage, 1);
+  assert.equal(stageOf(steps("completed", "completed")).stage, 3);
+  let last = 0;
+  for (let stage = 0; stage < stages.length; stage += 1) {
+    for (const passed of [0, 5, 60]) {
+      const value = percentOf({ stage, since: 0, began: 0 }, passed * 1000);
+      assert.ok(value >= last && value <= 99);
+      last = value;
+    }
+  }
+});
+
+test("a call that has not started yet is neither open nor closed", () => {
+  const call = { kind: "funding", opens: "2027-03-01", ends: "2027-05-01T12:00:00.000Z" };
+  assert.deepEqual(stateOf(call, now), { state: "unknown", label: "Opens 1 Mar 2027" });
+  assert.equal(stateOf(call, Date.parse("2027-03-02T00:00:00Z")).state, "open");
+});
+
+test("Grants.gov answers are read", () => {
+  const hit = { id: 7, title: "Cyber Infrastructure &amp; Security", agencyCode: "NSF", agency: "U.S. National Science Foundation", closeDate: "02/03/2027" };
+  const [call, ...more] = readGrants({ data: { oppHits: [hit, { ...hit, title: "Soil science" }] } });
+  assert.equal(more.length, 0);
+  assert.deepEqual([call.date, call.title, call.url], ["2027-02-03", "Cyber Infrastructure & Security", "https://www.grants.gov/search-results-detail/7"]);
 });

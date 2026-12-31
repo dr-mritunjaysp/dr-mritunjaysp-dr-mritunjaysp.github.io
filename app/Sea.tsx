@@ -28,7 +28,7 @@ export function SeaBanner() {
 }
 
 /** The heading of a tool page. */
-export function SeaHeading({ eyebrow, title, children }: { eyebrow: string; title: string; children?: ReactNode }) {
+export function SeaHeading({ eyebrow, title, children }: { eyebrow: string; title: ReactNode; children?: ReactNode }) {
   return (
     <div className="page-intro tool-heading">
       <SeaBanner />

@@ -84,6 +84,8 @@ import { FlipClockPage } from "./flip-clock/FlipClockPage";
 import { RamayanPage } from "./ramayan/RamayanPage";
 import { BlockchainPage } from "./blockchain/BlockchainPage";
 import { CallsPage } from "./calls/CallsPage";
+import { NovaLogo } from "./calls/NovaLogo";
+import { SECTION_NAME } from "./calls/name";
 import { moreMenuGroups } from "./more-menu";
 import { sitePublicPath, stripSiteBasePath } from "./site-public-path";
 
@@ -167,7 +169,7 @@ const moreNav = [
     key: "quantum-computation",
   },
   { label: "Blockchain", href: "/blockchain", key: "blockchain" },
-  { label: "Research Calls", href: "/research-calls", key: "research-calls" },
+  { label: SECTION_NAME, href: "/research-calls", key: "research-calls" },
   { label: "Poems", href: "/poems", key: "poems" },
   { label: "Motivations", href: "/motivations", key: "motivations" },
 ] as const;
@@ -820,7 +822,7 @@ function Header({
               <div className="more-menu" role="menu">
                 {moreMenuGroups.map((group) => (
                   <div className="more-group" role="group" aria-label={group.title} key={group.title}>
-                    <p aria-hidden="true">{group.title}</p>
+                    <p aria-hidden="true">{group.logo && <NovaLogo size={22} />}{group.title}</p>
                     {group.items.map((item) => {
                       const MenuLink = item.newTab ? "a" : Link;
                       return (

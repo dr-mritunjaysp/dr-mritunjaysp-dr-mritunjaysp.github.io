@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-31T15:10:02.403Z",
+ "updated": "2026-12-31T15:21:21.222Z",
  "checks": [
+  {
+   "at": "2026-12-31T15:21:24.241Z",
+   "read": [
+    "IndiaBioscience"
+   ],
+   "failed": [],
+   "added": 24
+  },
   {
    "at": "2026-12-31T15:10:06.360Z",
    "run": "52987789407",
@@ -79,8 +87,8 @@
    "name": "IndiaBioscience",
    "url": "https://indiabioscience.org/jobs",
    "ok": true,
-   "checked": "2026-12-31T15:10:02.403Z",
-   "count": 7
+   "checked": "2026-12-31T15:21:21.222Z",
+   "count": 8
   },
   {
    "id": "elsevier",
@@ -92,11 +100,11 @@
   },
   {
    "id": "hand",
-   "name": "official pages of Indian conferences and institutes",
+   "name": "official pages of conferences, institutes and funding agencies",
    "url": "https://dr-mritunjaysp.com/research-calls/#conferences/india",
    "ok": true,
    "checked": "2026-12-31T00:00:00.000Z",
-   "count": 27
+   "count": 50
   }
  ],
  "items": [
@@ -5130,6 +5138,334 @@
    "source": "elsevier"
   },
   {
+   "id": "fund-acm-india",
+   "kind": "funding",
+   "groups": [
+    "india"
+   ],
+   "title": "Research Facilitation Grant for open-access and page charges",
+   "org": "ACM India",
+   "note": "Applications all year",
+   "url": "https://india.acm.org/research/research-facilitation-grant",
+   "source": "hand"
+  },
+  {
+   "id": "fund-branco",
+   "kind": "funding",
+   "groups": [
+    "fellowships"
+   ],
+   "title": "Branco Weiss Fellowship 2027",
+   "org": "Society in Science, ETH Zurich",
+   "date": "2027-01-15",
+   "amount": "Up to CHF 600,000 over five years",
+   "note": "PhD within the last five years",
+   "url": "https://brancoweissfellowship.org/who-should-apply/timelines/",
+   "ends": "2027-01-16T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "fund-csir-nasb",
+   "kind": "funding",
+   "groups": [
+    "india",
+    "world"
+   ],
+   "title": "Joint projects with Belarus 2027-29, including information and communication technologies",
+   "org": "CSIR, India and NAS, Belarus",
+   "date": "2027-02-07",
+   "amount": "Up to ₹38 lakh for the Indian side",
+   "url": "https://www.csir.res.in/sites/default/files/2026-11/2nd_csir-nasb_cal_2027-29_0.pdf",
+   "ends": "2027-02-08T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "fund-dst-cpr",
+   "kind": "funding",
+   "groups": [
+    "india"
+   ],
+   "title": "Centre for Policy Research: themes include AI and digital integration",
+   "org": "Department of Science and Technology (DST)",
+   "date": "2027-01-11",
+   "url": "https://www.dst.gov.in/static/uploads/2026/12/bbf6067e07c1e4e21239d96797647bdc.pdf",
+   "ends": "2027-01-12T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "fund-dst-snsf",
+   "kind": "funding",
+   "groups": [
+    "india",
+    "world"
+   ],
+   "title": "Indo-Swiss Research Framework: Explore grants",
+   "org": "DST, India and SNSF, Switzerland",
+   "date": "2027-02-26",
+   "amount": "Up to ₹15 lakh for the Indian side",
+   "note": "With a partner in Switzerland",
+   "url": "https://www.dst.gov.in/static/uploads/2026/11/c3d52680b4b465685f3b30f82975b502.pdf",
+   "ends": "2027-02-27T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "fund-erc-adg",
+   "kind": "funding",
+   "groups": [
+    "world"
+   ],
+   "title": "ERC Advanced Grant 2027",
+   "org": "European Research Council",
+   "date": "2027-08-26",
+   "opens": "2027-05-27",
+   "amount": "Up to €2.5 million over five years",
+   "note": "Host in Europe",
+   "url": "https://erc.europa.eu/apply-grant/advanced-grant",
+   "ends": "2027-08-27T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "fund-erc-cog",
+   "kind": "funding",
+   "groups": [
+    "world"
+   ],
+   "title": "ERC Consolidator Grant 2027",
+   "org": "European Research Council",
+   "date": "2027-01-12",
+   "amount": "Up to €2 million over five years",
+   "note": "Any nationality, host in Europe",
+   "url": "https://erc.europa.eu/apply-grant/consolidator-grant",
+   "ends": "2027-01-13T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "fund-fast",
+   "kind": "funding",
+   "groups": [
+    "travel"
+   ],
+   "title": "FAST '27 student and professional grants",
+   "org": "USENIX",
+   "date": "2027-01-19",
+   "note": "Registration and part of the travel",
+   "url": "https://www.usenix.org/conferences/grants",
+   "ends": "2027-01-20T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "fund-humboldt",
+   "kind": "funding",
+   "groups": [
+    "fellowships"
+   ],
+   "title": "Humboldt Research Fellowship, next call",
+   "org": "Alexander von Humboldt Foundation, Germany",
+   "opens": "2027-03-15",
+   "amount": "€3,000 to €3,600 a month",
+   "url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/humboldt-research-fellowship",
+   "source": "hand"
+  },
+  {
+   "id": "fund-icmr-mid",
+   "kind": "funding",
+   "groups": [
+    "india"
+   ],
+   "title": "Intermediate extramural grants 2027 (Nischayak Anveshan)",
+   "org": "Indian Council of Medical Research",
+   "date": "2027-01-20",
+   "note": "Health research",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/Call/1793962811_3_intermediatenischayakanveshangrants2027.pdf",
+   "ends": "2027-01-21T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "fund-icmr-small",
+   "kind": "funding",
+   "groups": [
+    "india"
+   ],
+   "title": "Small extramural grants 2027 (Anveshan)",
+   "org": "Indian Council of Medical Research",
+   "date": "2027-01-20",
+   "note": "Health research",
+   "url": "https://www.icmr.gov.in/icmrobject/uploads/Call/1793963029_1_smallanveshangrants2027.pdf",
+   "ends": "2027-01-21T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "fund-icssr-adbi",
+   "kind": "funding",
+   "groups": [
+    "india"
+   ],
+   "title": "Collaborative research on India's and Asia's future prosperity",
+   "org": "ICSSR and Asian Development Bank Institute",
+   "date": "2027-01-11",
+   "note": "Social science",
+   "url": "https://icssr.org/announcements/icssr-adbi-call-collaborative-research-indias-and-asias-future-prosperity-viksit",
+   "ends": "2027-01-12T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "fund-isro-respond",
+   "kind": "funding",
+   "groups": [
+    "india"
+   ],
+   "title": "RESPOND Basket 2026: sponsored research with ISRO",
+   "org": "Indian Space Research Organisation",
+   "date": "2027-01-31",
+   "url": "https://www.isro.gov.in/SupportedAreasofResearch.html",
+   "ends": "2027-02-01T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "fund-marsden",
+   "kind": "funding",
+   "groups": [
+    "travel"
+   ],
+   "title": "Gary Marsden Travel Awards, January round",
+   "org": "ACM SIGCHI",
+   "date": "2027-01-09",
+   "note": "SIGCHI members",
+   "url": "https://sigchi.submittable.com/submit/248684/gary-marsden-travel-awards",
+   "ends": "2027-01-10T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "fund-meity-cyber",
+   "kind": "funding",
+   "groups": [
+    "india"
+   ],
+   "title": "Project proposals in cyber security, with AI, cryptography and digital forensics",
+   "org": "Ministry of Electronics and Information Technology (MeitY)",
+   "date": "2027-01-31",
+   "url": "https://www.meity.gov.in/static/uploads/2024/02/ce50f9f6e539a4ebc05287706e7cdcd3.pdf",
+   "ends": "2027-02-01T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "fund-moes-eu",
+   "kind": "funding",
+   "groups": [
+    "india",
+    "world"
+   ],
+   "title": "India and EU: modelling and prediction of extreme climate events",
+   "org": "Ministry of Earth Sciences and Horizon Europe",
+   "date": "2027-03-04",
+   "amount": "₹2 crore for each project",
+   "url": "https://www.moes.gov.in/static/uploads/2026/04/f1d652381229f1518be873434fecc74f.pdf",
+   "ends": "2027-03-05T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "fund-msca-pf",
+   "kind": "funding",
+   "groups": [
+    "fellowships"
+   ],
+   "title": "MSCA Postdoctoral Fellowships 2027",
+   "org": "European Commission",
+   "date": "2027-09-08",
+   "opens": "2027-04-07",
+   "note": "Dates still to be confirmed",
+   "url": "https://marie-sklodowska-curie-actions.ec.europa.eu/funding/msca-postdoctoral-fellowships-2027",
+   "ends": "2027-09-09T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "fund-msca-se",
+   "kind": "funding",
+   "groups": [
+    "world"
+   ],
+   "title": "MSCA Staff Exchanges 2027",
+   "org": "European Commission",
+   "date": "2027-04-13",
+   "note": "Groups of institutions",
+   "url": "https://rea.ec.europa.eu/funding-and-grants/horizon-europe-marie-sklodowska-curie-actions/msca-staff-exchanges_en",
+   "ends": "2027-04-14T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "fund-newton",
+   "kind": "funding",
+   "groups": [
+    "fellowships"
+   ],
+   "title": "Newton International Fellowships 2027",
+   "org": "The Royal Society, United Kingdom",
+   "date": "2027-03-10",
+   "opens": "2027-01-13",
+   "amount": "Up to £280,000 over two years",
+   "note": "Any nationality, based outside the UK",
+   "url": "https://royalsociety.org/grants/newton-international/",
+   "ends": "2027-03-11T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "fund-percom",
+   "kind": "funding",
+   "groups": [
+    "travel"
+   ],
+   "title": "PerCom 2027 travel grants, conference in Goa",
+   "org": "IEEE PerCom",
+   "date": "2027-01-15",
+   "note": "Students",
+   "url": "https://percom.org/travel-grants/",
+   "ends": "2027-01-16T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "fund-sigcse",
+   "kind": "funding",
+   "groups": [
+    "travel"
+   ],
+   "title": "SIGCSE Technical Symposium 2027 travel grants",
+   "org": "ACM SIGCSE",
+   "date": "2026-11-15",
+   "amount": "Up to $1,000",
+   "url": "https://sigcse.org/programs/travel-grants/",
+   "ends": "2026-11-16T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "fund-srecon",
+   "kind": "funding",
+   "groups": [
+    "travel"
+   ],
+   "title": "SREcon27 Americas student and professional grants",
+   "org": "USENIX",
+   "date": "2027-02-16",
+   "note": "Registration and part of the travel",
+   "url": "https://www.usenix.org/conferences/grants",
+   "ends": "2027-02-17T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
+   "id": "fund-trust",
+   "kind": "funding",
+   "groups": [
+    "travel"
+   ],
+   "title": "TRUST 2027 student travel grants",
+   "org": "ACM EIGTRUST",
+   "date": "2027-01-15",
+   "opens": "2027-01-01",
+   "amount": "$750 to $1,000",
+   "url": "https://eigtrust.acm.org/trust2027/student-travel-grants/",
+   "ends": "2027-01-16T11:59:59.000Z",
+   "source": "hand"
+  },
+  {
    "id": "ibs-ashoka-university-jobs-post-doctoral-programme",
    "kind": "openings",
    "groups": [
@@ -5157,6 +5493,19 @@
    "date": "2026-12-31",
    "ends": "2026-12-31T18:29:59.000Z",
    "url": "https://indiabioscience.org/orgs/cdfd/jobs/faculty-positions-at-cdfd",
+   "source": "ibs"
+  },
+  {
+   "id": "ibs-grant-ramanujan-fellowship-2",
+   "kind": "funding",
+   "groups": [
+    "fellowships"
+   ],
+   "title": "Ramanujan Fellowship",
+   "org": "Listed by IndiaBioscience",
+   "date": "2026-12-31",
+   "ends": "2026-12-31T18:29:59.000Z",
+   "url": "https://indiabioscience.org/grants/ramanujan-fellowship-2",
    "source": "ibs"
   },
   {

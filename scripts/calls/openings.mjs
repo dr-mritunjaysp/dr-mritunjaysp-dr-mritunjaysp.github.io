@@ -83,4 +83,29 @@ export function readIndiaBioscience(xml, now) {
   });
 }
 
-export const indiaBioscience = async (now) => readIndiaBioscience(await (await download("https://indiabioscience.org/jobs/feed")).text(), now);
+/** Its grants feed: only what is open to engineers or computing, because most of it is for biology alone. */
+export function readIndiaBioscienceGrants(xml, now) {
+  return xml.split("<entry>").slice(1).flatMap((entry) => {
+    const title = words(/<title>([\s\S]*?)<\/title>/.exec(entry)?.[1]);
+    const url = /<link[^>]*href="([^"]+)"/.exec(entry)?.[1];
+    const type = /<dt>Type<\/dt><dd>([^<]*)/.exec(entry)?.[1] ?? "";
+    const ends = /class="red bold"[\s\S]*?datetime="([^"]+)"/.exec(entry)?.[1];
+    if (!title || !/^https:\/\/indiabioscience\.org\//.test(url ?? "") || !ends || Date.parse(ends) < now - 60 * DAY) return [];
+    if (!/\bengineer|\bcomput(?:er|ing|ational)|artificial intelligence|\bdata science/i.test(words(entry))) return [];
+    return [{
+      id: `ibs-grant-${url.split("/").at(-1)}`,
+      kind: "funding",
+      groups: [/travel/i.test(type) ? "travel" : /fellowship/i.test(type) ? "fellowships" : "india"],
+      title,
+      org: "Listed by IndiaBioscience",
+      date: ends.slice(0, 10),
+      ends: new Date(ends).toISOString(),
+      url,
+    }];
+  });
+}
+
+export const indiaBioscience = async (now) => [
+  ...readIndiaBioscience(await (await download("https://indiabioscience.org/jobs/feed")).text(), now),
+  ...readIndiaBioscienceGrants(await (await download("https://indiabioscience.org/grants/feed")).text(), now),
+];
