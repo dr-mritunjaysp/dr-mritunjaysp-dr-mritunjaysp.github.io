@@ -1607,7 +1607,7 @@
   flex: none;
 }
 
-/* Journey to the galaxy behind every page heading. The still picture stays below it where WebGL is missing. */
+/* Journey to the galaxy behind every page heading except Home, which keeps the sea. The still picture stays below it where WebGL is missing. */
 :root:root
   :is(.page-intro, .teaching-hero, .cv-hero, .header-bar, .daily-mantra-hero, .coming-soon, .course-detail-hero, .filter-verse-header, .fc-hero) {
   position: relative;
@@ -2008,4 +2008,94 @@
 
 :has(> .sea-banner) :is(a, button, input, select, textarea) {
   text-shadow: none;
+}
+
+/* Home: the button that lets the circle of light move with the sound in the room */
+.listen {
+  position: absolute;
+  z-index: 3;
+  top: 100%;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  width: max-content;
+  margin-top: clamp(11px, 1.6vw, 22px);
+  transform: translateX(-50%);
+}
+
+.listen button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 12px 4px 9px;
+  border: 1px solid rgba(190, 160, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(38, 22, 88, 0.82);
+  color: #f1eaff;
+  font: 600 0.8rem/1.2 inherit;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+/* A finger needs more room than the button shows. */
+.listen button::after {
+  position: absolute;
+  inset: -8px;
+  content: "";
+}
+
+.listen button:hover {
+  border-color: #d9c6ff;
+  background: rgba(70, 40, 150, 0.95);
+}
+
+.listen button:focus-visible {
+  outline: 2px solid #a8efff;
+  outline-offset: 3px;
+}
+
+.listen[data-state="on"] button {
+  border-color: #7de8ff;
+  color: #a8f3ff;
+}
+
+.listen p {
+  position: absolute;
+  top: calc(100% + 10px);
+  width: 214px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #1d1244;
+  box-shadow: 0 8px 24px rgba(5, 10, 32, 0.45);
+  color: #f1eaff;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+
+.listen:is([data-state="asking"], [data-state="refused"]) p,
+.listen:not([data-state="on"]) button:focus-visible + p {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .listen:not([data-state="on"]) button:hover + p {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+/* With less motion asked for, the circle is a still picture, so there is nothing to move. */
+@media (prefers-reduced-motion: reduce) {
+  .listen {
+    display: none;
+  }
 }

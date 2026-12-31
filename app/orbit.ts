@@ -3,6 +3,8 @@
  * portrait, and the co-author network in space. Both stop when off screen and
  * draw one still picture for people who ask for less motion.
  */
+import { sound } from "./sound-level";
+
 type Frame = (context: CanvasRenderingContext2D, width: number, height: number, clock: number) => void;
 
 function animate(canvas: HTMLCanvasElement, frame: Frame) {
@@ -87,20 +89,45 @@ export function startGlobe(canvas: HTMLCanvasElement) {
     lift: index % 5 ? 1 : 1 + ((index * 37) % 100) / 420,
     phase: (index * 1.7) % 6.28,
   }));
+  // With the microphone on, the sound in the room moves the globe (see sound-level.ts). At 0 it turns as always.
+  let before = 0;
+  let extra = 0;
+  let rings: { age: number; power: number }[] = [];
   return animate(canvas, (context, width, height, clock) => {
     const cx = width / 2;
     const cy = height / 2;
-    const radius = Math.min(width, height) * 0.4;
+    const { level, bands } = sound;
+    const passed = Math.max(0, clock - before);
+    before = clock;
+    extra += passed * level * 1.6;
+    const radius = Math.min(width, height) * 0.4 * (1 + level * 0.035);
+    /** How far the sound pushes the edge out at an angle; low tones at the bottom, high ones at the top. */
+    const push = (angle: number) => {
+      if (level < 0.01) return 0;
+      const at = Math.abs(Math.atan2(Math.cos(angle), Math.sin(angle)) / Math.PI) * (bands.length - 1);
+      const low = Math.floor(at);
+      const tone = bands[low] + (bands[Math.min(bands.length - 1, low + 1)] - bands[low]) * (at - low);
+      return tone * (0.11 + 0.05 * Math.sin(angle * 9 + clock * 5)) + level * 0.012 * Math.sin(angle * 5 - clock * 7);
+    };
+    const edge = (size: number) => {
+      context.beginPath();
+      if (level < 0.01) context.arc(cx, cy, size, 0, Math.PI * 2);
+      else
+        for (let step = 0; step <= 180; step++) {
+          const angle = (step / 180) * Math.PI * 2;
+          const far = size * (1 + push(angle));
+          context.lineTo(cx + Math.cos(angle) * far, cy + Math.sin(angle) * far);
+        }
+    };
 
     const air = context.createRadialGradient(cx, cy, radius * 0.92, cx, cy, radius * 1.25);
-    air.addColorStop(0, "rgba(150,90,255,0.62)");
-    air.addColorStop(0.35, "rgba(120,80,245,0.2)");
+    air.addColorStop(0, `rgba(${150 - level * 60},${90 + level * 80},255,${0.62 + level * 0.3})`);
+    air.addColorStop(0.35, `rgba(${120 - level * 40},${80 + level * 80},250,${0.2 + level * 0.32})`);
     air.addColorStop(1, "rgba(120,80,245,0)");
     context.fillStyle = air;
     context.fillRect(0, 0, width, height);
 
-    context.beginPath();
-    context.arc(cx, cy, radius, 0, Math.PI * 2);
+    edge(radius);
     const body = context.createRadialGradient(cx, cy + radius * 0.25, radius * 0.2, cx, cy, radius);
     body.addColorStop(0, "#0a0a1e");
     body.addColorStop(0.8, "#120b2e");
@@ -110,17 +137,18 @@ export function startGlobe(canvas: HTMLCanvasElement) {
 
     context.globalCompositeOperation = "lighter";
     for (const { point, lift, phase } of dust) {
-      const [x, y, z] = turn(point, clock * 0.16, 0.42);
+      const [x, y, z] = turn(point, clock * 0.16 + extra, 0.42);
       if (z < -0.12 && lift === 1) continue;
-      const edge = 1 - Math.abs(z);
-      const shine = (0.34 + 0.66 * edge * edge) * (0.6 + 0.4 * Math.sin(clock * 1.8 + phase));
-      context.fillStyle = `rgba(${edge > 0.7 ? "214,190,255" : "150,130,255"},${shine})`;
-      const size = z > 0.3 ? 1.7 : 1.35;
-      context.fillRect(cx + x * radius * lift, cy + y * radius * lift, size, size);
+      const side = 1 - Math.abs(z);
+      const shine = (0.34 + 0.66 * side * side + level * 0.4) * (0.6 + 0.4 * Math.sin(clock * 1.8 + phase));
+      context.fillStyle = `rgba(${side > 0.7 ? "214,190,255" : "150,130,255"},${shine})`;
+      const size = (z > 0.3 ? 1.7 : 1.35) * (1 + level * 0.7);
+      const far = radius * lift * (1 + level * 0.09 * (1 + Math.sin(phase * 3 + clock * 9)));
+      context.fillRect(cx + x * far, cy + y * far, size, size);
     }
 
     // The bright edge of the globe; its strongest part travels round slowly.
-    const head = -Math.PI / 2 + clock * 0.35;
+    const head = -Math.PI / 2 + clock * 0.35 + extra * 1.5;
     const rim = context.createConicGradient(head - Math.PI, cx, cy);
     rim.addColorStop(0, "rgba(150,95,255,0.35)");
     rim.addColorStop(0.3, "rgba(170,120,255,0.75)");
@@ -130,12 +158,22 @@ export function startGlobe(canvas: HTMLCanvasElement) {
     context.strokeStyle = rim;
     for (const [line, alpha] of [[16, 0.1], [8, 0.22], [4.5, 0.4], [2.2, 1]]) {
       context.globalAlpha = alpha;
-      context.lineWidth = line;
-      context.beginPath();
-      context.arc(cx, cy, radius, 0, Math.PI * 2);
+      context.lineWidth = line * (1 + level * 0.8);
+      edge(radius);
       context.stroke();
     }
     context.globalAlpha = 1;
+
+    // A loud sound sends a ring of light outwards.
+    rings = rings.filter((ring) => (ring.age += passed * 1.3) < 1);
+    if (level > 0.3 && !rings.some((ring) => ring.age < 0.3)) rings.push({ age: 0, power: level });
+    for (const { age, power } of rings) {
+      context.strokeStyle = `rgba(130,215,255,${(1 - age) * power * 0.8})`;
+      context.lineWidth = 2.4 * (1 - age) + 0.4;
+      context.beginPath();
+      context.arc(cx, cy, radius * (1 + age * 0.2), 0, Math.PI * 2);
+      context.stroke();
+    }
 
     // Messages of light that cross the globe on their own paths.
     for (let path = 0; path < 6; path++) {

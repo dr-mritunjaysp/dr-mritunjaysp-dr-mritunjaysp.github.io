@@ -48,6 +48,7 @@ import {
 } from "react-icons/si";
 import { FaLinkedinIn } from "react-icons/fa6";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ListenButton } from "./ListenButton";
 import { SeaBanner, SeaCanvas, SeaFooter, SeaPhotoCredits } from "./Sea";
 import {
   CitationGrowth,
@@ -1155,8 +1156,15 @@ const READ_AT = new Intl.DateTimeFormat("en-GB", {
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
+  second: "2-digit",
+  hourCycle: "h12",
   timeZone: "Asia/Kolkata",
 });
+
+/** For example "31 Dec 2026, 08:11:25 AM IST". */
+function readAt(time: string) {
+  return `${READ_AT.format(new Date(time)).replace(/\s*([ap])\.?m\.?$/i, (_, half: string) => ` ${half.toUpperCase()}M`)} IST`;
+}
 
 function SiteFooter({ krishna, ramayan }: { krishna: boolean; ramayan: boolean }) {
   const [visitorTotal, setVisitorTotal] = useState<number>(14850);
@@ -1367,7 +1375,7 @@ function HomePage() {
               </a>
             </div>
           </div>
-          <Portrait />
+          <Portrait listens />
         <dl className="home-metrics" aria-label="Google Scholar metrics">
           {[
             { label: "Citations", value: scholar.total_citations, since: scholar.since?.total_citations },
@@ -1392,7 +1400,7 @@ function HomePage() {
         </dl>
         <p className="metrics-read">
           <span className="firebase-live-dot" aria-hidden="true" />
-          Read from Google Scholar on {READ_AT.format(new Date(scholar.fetched_at))} IST
+          Read from Google Scholar on {readAt(scholar.fetched_at)}
         </p>
         </div>
       </section>
@@ -2090,7 +2098,7 @@ function DataStructuresCoursePage() {
 }
 
 /** The photo inside the turning globe of light, on Home and on the CV page. */
-function Portrait() {
+function Portrait({ listens = false }: { listens?: boolean }) {
   return (
     <div className="home-portrait" data-portrait="">
       <div className="home-globe">
@@ -2104,6 +2112,7 @@ function Portrait() {
           height={240}
         />
       </div>
+      {listens && <ListenButton />}
     </div>
   );
 }

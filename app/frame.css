@@ -312,7 +312,7 @@
 .home-hero::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(5, 9, 32, 0.6) 22%, rgba(5, 9, 32, 0.32) 52%, rgba(5, 9, 32, 0) 72%);
+  background: linear-gradient(90deg, rgba(12, 86, 136, 0.94) 25%, rgba(12, 86, 136, 0.55) 55%, rgba(12, 86, 136, 0) 85%);
   content: "";
   pointer-events: none;
 }
@@ -388,7 +388,7 @@
 
 @media (max-width: 860px) {
   .home-hero::after {
-    background: rgba(5, 9, 32, 0.5);
+    background: rgba(12, 86, 136, 0.66);
   }
 
   .home-hero-inner {
