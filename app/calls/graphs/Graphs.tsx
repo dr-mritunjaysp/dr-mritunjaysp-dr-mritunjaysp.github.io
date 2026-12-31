@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { GeoPermissibleObjects } from "d3-geo";
+import { sitePublicPath } from "../../site-public-path";
 import { icons } from "../icons";
 import { sections, sortCalls, stateOf, timeLeft, type Call } from "../model";
 import { byCountry, byMonth, byTopic, hues, stack, type Country, type Group } from "./data";
@@ -22,7 +23,7 @@ const plural = (count: number) => `${count} open call${count === 1 ? "" : "s"}`;
 const FEW = 5;
 
 /** The calls of the page above as a globe, as months or as topics. Any part can be opened. */
-export function Graphs({ calls, now, onOpen }: { calls: Call[]; now: number; onOpen: (call: Call) => void }) {
+export function Graphs({ calls, everything, now, onOpen }: { calls: Call[]; /** Shown where the list has nothing for a graph. */ everything: Call[]; now: number; onOpen: (call: Call) => void }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [world, setWorld] = useState<World>();
   const [wish, setWish] = useState<Tab>("where");
@@ -30,10 +31,15 @@ export function Graphs({ calls, now, onOpen }: { calls: Call[]; now: number; onO
   const [visited, setVisited] = useState<string>();
   const [count, setCount] = useState(FEW);
 
+  // A file with a steady address, so a page that stayed open through an update of the site still finds it.
   useEffect(() => {
-    let gone = false;
-    import("./world.json").then((file) => { if (!gone) setWorld((file.default ?? file) as unknown as World); }).catch(() => undefined);
-    return () => { gone = true; };
+    let [gone, again] = [false, 0];
+    const load = (go: number) => fetch(sitePublicPath("/data/world.json"))
+      .then((answer) => { if (!answer.ok) throw new Error(String(answer.status)); return answer.json(); })
+      .then((file: World) => { if (!gone) setWorld(file); })
+      .catch(() => { if (!gone && go < 5) again = window.setTimeout(() => load(go + 1), go * 2000); });
+    load(1);
+    return () => { gone = true; window.clearTimeout(again); };
   }, []);
 
   // The page passes a new list on every render; only its content matters here.
@@ -41,13 +47,14 @@ export function Graphs({ calls, now, onOpen }: { calls: Call[]; now: number; onO
   const hour = Math.floor(now / 3_600_000) * 3_600_000;
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const open = useMemo(() => calls.filter((call) => stateOf(call, now).state !== "closed"), [sign, hour]);
-  const all = useMemo(() => ({
-    where: world ? byCountry(open, world.countries) : [],
-    when: byMonth(open, hour),
-    topic: byTopic(open),
-  }), [open, world, hour]);
-  const placed = !world || all.where.length > 0;
-  const tab = wish === "where" && !placed ? "when" : wish;
+  const whole = everything.map((call) => call.id).join(" ");
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const site = useMemo(() => everything.filter((call) => stateOf(call, now).state !== "closed"), [whole, hour]);
+  const all = useMemo(() => {
+    const [own, base] = [world ? byCountry(open, world.countries) : [], open.length ? open : site];
+    return { wide: !own.length, where: own.length || !world ? own : byCountry(site, world.countries), when: byMonth(base, hour), topic: byTopic(base) };
+  }, [open, site, world, hour]);
+  const tab = wish;
   const groups: Group[] = all[tab];
   const first = tab === "where" ? undefined : groups.find((group) => group.calls.length)?.id;
   const picked = groups.some((group) => group.id === picks[tab]) ? picks[tab] : first;
@@ -70,19 +77,19 @@ export function Graphs({ calls, now, onOpen }: { calls: Call[]; now: number; onO
     return () => { redraw.current = () => undefined; show.stop(); };
   }, [tab, world]);
 
-  if (!open.length) return null;
+  if (!site.length) return null;
   const view = tabs.find((item) => item.id === tab)!;
   const kinds = stack.filter((kind) => groups.some((group) => group.calls.some((call) => call.kind === kind)));
   const listed = chosen ? sortCalls(chosen.calls, now) : [];
   const most = all.where[0]?.calls.length ?? 1;
   const inGraph = groups.reduce((sum, group) => sum + group.calls.length, 0);
-  const note = tab === "where" ? `${inGraph} conferences and positions name a country.` : tab === "when" ? `${inGraph} of ${open.length} calls are here. The others have no closing date or close later.` : "";
+  const note = tab === "where" ? `${inGraph} conferences and positions name a country.${all.wide ? " The calls of this list have no country, so the globe shows the whole page." : ""}` : tab === "when" ? `${inGraph} of ${(open.length || site.length)} calls are here. The others have no closing date or close later.` : "";
 
   return (
     <section className="sn-graph" aria-label="Graphs of the open calls">
       <header>
         <div role="group" aria-label="Choose a graph" className="sn-views">
-          {tabs.filter((item) => item.id !== "where" || placed).map((item) => (
+          {tabs.map((item) => (
             <button key={item.id} type="button" aria-pressed={item.id === tab} onClick={() => { setWish(item.id); setCount(FEW); }}>{item.name}</button>
           ))}
         </div>

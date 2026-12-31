@@ -1,6 +1,6 @@
 "use client";
 
-import { Bookmark, CalendarPlus, CheckCheck, ChevronLeft, ChevronRight, ExternalLink, EyeOff, Mail, MailOpen, Search, X } from "lucide-react";
+import { Bookmark, CalendarPlus, CheckCheck, ChevronLeft, ChevronRight, Earth, ExternalLink, EyeOff, Mail, MailOpen, Search, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SeaBanner } from "../Sea";
 import { sitePublicPath } from "../site-public-path";
@@ -359,6 +359,8 @@ export function CallsPage() {
   const mail = (call: Call): Mail => ({ call, now, isRead: seen.has(call.id), saved: saved.has(call.id), does });
   const noun = view === section?.kind ? section.noun : "calls";
 
+  const graphs = ready && <Graphs calls={view === "home" ? visible : found} everything={visible} now={now} onOpen={open} />;
+
   return (
     <section className="page-section rc-page sn" ref={page}>
       {!shown && (
@@ -368,6 +370,7 @@ export function CallsPage() {
           <div>
             <h1><a href="#discover" onClick={() => setWords("")}>{SECTION_NAME}</a><SourceNote sources={ready?.sources ?? []} /></h1>
             <p>Find your next call, conference, position or grant in computing.</p>
+            <button type="button" className="sn-toglobe" onClick={() => page.current?.querySelector(".sn-graph")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}><Earth size={18} aria-hidden="true" /> See the globe</button>
           </div>
         </div>
       )}
@@ -401,6 +404,7 @@ export function CallsPage() {
               );
             })}
           </div>
+          {graphs}
           {ready && (
             <div className="sn-soon">
               <h2 className="sn-ask">Closing soon</h2>
@@ -473,7 +477,7 @@ export function CallsPage() {
         </div>
       )}
 
-      {!shown && ready && <Graphs calls={view === "home" ? visible : found} now={now} onOpen={open} />}
+      {!shown && view !== "home" && graphs}
 
       {shown && (
         <Reader

@@ -167,7 +167,7 @@ test("Grants.gov answers are read", () => {
 
 test("the graphs put open calls in their country, month and topic", async () => {
   const { byCountry, byMonth, byTopic } = await import("../app/calls/graphs/data.ts");
-  const { countries } = JSON.parse(readFileSync(new URL("../app/calls/graphs/world.json", import.meta.url), "utf8"));
+  const { countries } = JSON.parse(readFileSync(new URL("../public/data/world.json", import.meta.url), "utf8"));
   const start = Date.parse("2027-01-01T00:00:00Z");
   const call = (id, kind, days, place, groups = []) => ({ id, kind, groups, place, title: `${id} for secure networks`, url: "", source: "", ends: new Date(start + days * 86_400_000).toISOString() });
   const calls = [
