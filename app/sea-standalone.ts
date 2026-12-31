@@ -1,5 +1,5 @@
 /**
- * The moving sea for the two apps that are not part of this Next.js site: AI Canvas and ScholarResume.
+ * The journey to the galaxy for the two apps that are not part of this Next.js site: AI Canvas and ScholarResume.
  * "npm run build" turns this file into public/sea-banner.js.
  */
 import { startSea } from "./sea-scene";
@@ -9,10 +9,10 @@ const site = new URL(".", (document.currentScript as HTMLScriptElement).src).hre
 const style = document.createElement("style");
 style.textContent = `
   .sea-host { isolation: isolate; }
-  .sea-host > .sea-banner { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #0c5688; }
+  .sea-host > .sea-banner { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #050a20; }
   .sea-host > .sea-banner canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .sea-host > .sea-banner::after { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4, 30, 62, .82) 20%, rgba(6, 50, 92, .45) 58%, transparent 85%); content: ""; }
-  @media (max-width: 860px) { .sea-host > .sea-banner::after { background: rgba(4, 34, 68, .66); } }
+  .sea-host > .sea-banner::after { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4, 8, 30, .7) 20%, rgba(5, 10, 34, .35) 58%, transparent 85%); content: ""; }
+  @media (max-width: 860px) { .sea-host > .sea-banner::after { background: rgba(4, 8, 30, .5); } }
 `;
 document.head.append(style);
 
@@ -34,7 +34,7 @@ function place() {
   banner.append(canvas);
   host.classList.add("sea-host");
   host.append(banner);
-  stop = startSea(canvas, "banner", (name) => `${site}media/sea/${name}.webp`);
+  stop = startSea(canvas, "banner", (name) => `${site}media/${name}.webp`);
 }
 
 place();

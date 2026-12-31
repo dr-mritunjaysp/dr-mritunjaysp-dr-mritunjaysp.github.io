@@ -1,6 +1,7 @@
 /* The sea: home introduction, page headings and page end. */
 :root {
   --sea: #0c5688;
+  --space: #050a20;
   --sea-text: #eef8ff;
   --sea-muted: #dcebf7;
   --sea-light: #a8efff;
@@ -120,7 +121,7 @@
   padding: 138px calc(50vw - var(--page) / 2) 54px;
   border: 0;
   border-radius: 0;
-  background: var(--sea) url("/media/sea/deep.webp") 72% 50% / cover;
+  background: var(--space) url("/media/space/milky-way.webp") 50% 50% / cover;
   box-shadow: none;
   color: var(--sea-text);
 }
@@ -205,7 +206,7 @@
   position: relative;
   margin-inline: calc(50% - 50vw);
   overflow: hidden;
-  background: var(--sea);
+  background: var(--space);
   color: var(--sea-text);
 }
 

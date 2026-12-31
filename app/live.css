@@ -1607,7 +1607,7 @@
   flex: none;
 }
 
-/* Living sea behind every page heading. The still picture stays below it where WebGL is missing. */
+/* Journey to the galaxy behind every page heading. The still picture stays below it where WebGL is missing. */
 :root:root
   :is(.page-intro, .teaching-hero, .cv-hero, .header-bar, .daily-mantra-hero, .coming-soon, .course-detail-hero, .filter-verse-header, .fc-hero) {
   position: relative;
@@ -1625,24 +1625,24 @@
 .sea-banner::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(12, 86, 136, 0.93) 22%, rgba(12, 86, 136, 0.5) 52%, rgba(12, 86, 136, 0) 74%);
+  background: linear-gradient(90deg, rgba(5, 9, 32, 0.62) 20%, rgba(5, 9, 32, 0.3) 46%, rgba(5, 9, 32, 0) 62%);
   content: "";
 }
 
 @media (max-width: 860px) {
   .sea-banner::after {
-    background: linear-gradient(90deg, rgba(12, 86, 136, 0.86) 40%, rgba(12, 86, 136, 0.42));
+    background: linear-gradient(90deg, rgba(5, 9, 32, 0.5) 40%, rgba(5, 9, 32, 0.12));
   }
 }
 
 /* Headings with centred words */
 :root:root :is(.daily-mantra-hero, .coming-soon) .sea-banner::after {
-  background: radial-gradient(ellipse 46% 90% at 50% 55%, rgba(12, 86, 136, 0.88) 35%, rgba(12, 86, 136, 0.1));
+  background: radial-gradient(ellipse 46% 90% at 50% 55%, rgba(5, 9, 32, 0.66) 35%, rgba(5, 9, 32, 0));
 }
 
 @media (max-width: 860px) {
   :root:root :is(.daily-mantra-hero, .coming-soon) .sea-banner::after {
-    background: rgba(12, 86, 136, 0.62);
+    background: rgba(5, 9, 32, 0.4);
   }
 }
 
@@ -1999,4 +1999,13 @@
   .person-card:hover .person-photo img {
     transform: none;
   }
+}
+
+/* Words over the journey to the galaxy: a dark glow keeps them clear when a planet or the Sun passes behind. */
+:has(> .sea-banner) {
+  text-shadow: 0 0 3px #050a20, 0 0 10px #050a20, 0 0 18px rgba(5, 10, 32, 0.85);
+}
+
+:has(> .sea-banner) :is(a, button, input, select, textarea) {
+  text-shadow: none;
 }

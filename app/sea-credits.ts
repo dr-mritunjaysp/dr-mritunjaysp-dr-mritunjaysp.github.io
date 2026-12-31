@@ -26,3 +26,14 @@ export const seaPhotoCredits = [
   { subject: "Branching coral", title: "Fire coral on ledge at Abu Dabab Reefs, Red Sea, Egypt #SCUBA", author: "Derek Keats", href: "https://www.flickr.com/photos/dkeats/6203500998" },
   { subject: "Coral reef", title: "Voyage de noces (13)", author: "Emeline et Maxime", href: "https://www.flickr.com/photos/100480512@N04/9566689248" },
 ];
+
+/** Pictures used in the journey to the galaxy at the top of the pages. */
+export const spacePhotoCredits = [
+  { subject: "Andromeda galaxy", author: "LEE and HG731GZ", licence: "CC BY 3.0", href: "https://creativecommons.org/licenses/by/3.0/" },
+  { subject: "Orion nebula", author: "HG731GZ", licence: "CC BY 3.0", href: "https://creativecommons.org/licenses/by/3.0/" },
+  { subject: "Milky Way", author: "Axel Mellinger, University of Potsdam", licence: "used with credit" },
+  { subject: "Mercury, Venus, Saturn, Uranus and Neptune", author: "Oleg Pluton (Helleformer)", licence: "CC BY 4.0", href: "https://creativecommons.org/licenses/by/4.0/" },
+  { subject: "Moon", author: "Ruslan Kabatsayev, from NASA LROC data", licence: "CC BY-SA 4.0", href: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { subject: "Jupiter", author: "James Hastings-Trew, from Cassini data", licence: "free to use" },
+  { subject: "Earth and Mars", author: "NASA", licence: "public domain" },
+];

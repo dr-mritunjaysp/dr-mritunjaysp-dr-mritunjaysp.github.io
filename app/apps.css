@@ -44,7 +44,7 @@
   min-height: 0;
   padding: 132px max(20px, calc(50vw - 560px)) 48px;
   border: 0;
-  background: var(--sea) url("/media/sea/deep.webp") 72% 50% / cover;
+  background: var(--space) url("/media/space/milky-way.webp") 50% 50% / cover;
   backdrop-filter: none;
   color: var(--sea-text);
 }
@@ -102,7 +102,7 @@
   padding: 148px calc(50vw - var(--page) / 2) 54px;
   border: 0;
   border-radius: 0;
-  background: var(--sea) url("/media/sea/deep.webp") 72% 50% / cover;
+  background: var(--space) url("/media/space/milky-way.webp") 50% 50% / cover;
   box-shadow: none;
   color: var(--sea-text);
 }
@@ -149,7 +149,7 @@
   margin: 0;
   padding-right: max(24px, calc(50vw - 600px));
   padding-left: max(24px, calc(50vw - 600px));
-  background: linear-gradient(90deg, rgba(4, 20, 43, 0.85), rgba(4, 20, 43, 0.35) 60%, transparent), url("/media/sea/deep.webp") 72% 50% / cover, var(--sea);
+  background: linear-gradient(90deg, rgba(4, 20, 43, 0.85), rgba(4, 20, 43, 0.35) 60%, transparent), url("/media/space/milky-way.webp") 50% 50% / cover, var(--space);
 }
 
 :root:root .fc-hero :is(h1, .fc-app-brand strong, .fc-author-credit strong) {
