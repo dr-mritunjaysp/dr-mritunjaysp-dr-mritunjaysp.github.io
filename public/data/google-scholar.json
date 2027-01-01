@@ -1,5 +1,5 @@
 {
-  "total_citations": 775,
+  "total_citations": 777,
   "h_index": 16,
   "i10_index": 17,
   "papers": [
@@ -33,14 +33,14 @@
     },
     {
       "title": "Future of connectivity: A comprehensive review of innovations and challenges in 7g smart networks",
-      "citations": 62,
+      "citations": 63,
       "year": "2025",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:KlAtU1dfN6UC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=7172045923725479815"
     },
     {
       "title": "Unlocking the potential of interconnected blockchains: A comprehensive study of cosmos blockchain interoperability",
-      "citations": 62,
+      "citations": 63,
       "year": "2024",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=MdGRPEIAAAAJ&pagesize=100&citation_for_view=MdGRPEIAAAAJ:roLk4NBRz8UC",
       "cited_by_url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=466942265117435416"
@@ -177,17 +177,17 @@
     },
     {
       "year": 2026,
-      "citations": 398
+      "citations": 401
     }
   ],
   "since": {
     "year": 2022,
-    "total_citations": 772,
+    "total_citations": 774,
     "h_index": 16,
     "i10_index": 17
   },
   "profile_url": "https://scholar.google.com/citations?user=MdGRPEIAAAAJ&hl=en",
-  "fetched_at": "2027-01-01T00:34:01.696Z",
+  "fetched_at": "2027-01-01T17:23:57.029Z",
   "source": "google-scholar",
   "history": [
     {
@@ -397,7 +397,7 @@
     },
     {
       "date": "2027-01-01",
-      "citations": 775,
+      "citations": 777,
       "h_index": 16
     }
   ]
