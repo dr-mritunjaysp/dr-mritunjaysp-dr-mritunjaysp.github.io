@@ -1,6 +1,22 @@
 {
- "updated": "2026-12-31T22:52:03.477Z",
+ "updated": "2027-01-01T07:32:57.943Z",
  "checks": [
+  {
+   "at": "2027-01-01T07:32:58.570Z",
+   "run": "53107269551",
+   "read": [
+    "IEEE Computer Society",
+    "IEEE Communications Society",
+    "CCF Deadlines (conference dates and CORE ranks)",
+    "AcademicJobsOnline",
+    "Nature Careers",
+    "Grants.gov"
+   ],
+   "failed": [
+    "IndiaBioscience"
+   ],
+   "added": 4
+  },
   {
    "at": "2026-12-31T22:52:04.073Z",
    "run": "53051123288",
@@ -118,20 +134,6 @@
    ],
    "failed": [],
    "added": 24
-  },
-  {
-   "at": "2026-12-31T15:10:06.360Z",
-   "run": "52987789407",
-   "read": [
-    "IEEE Computer Society",
-    "IEEE Communications Society",
-    "CCF Deadlines (conference dates and CORE ranks)",
-    "AcademicJobsOnline",
-    "IndiaBioscience",
-    "Nature Careers"
-   ],
-   "failed": [],
-   "added": 2
   }
  ],
  "sources": [
@@ -140,7 +142,7 @@
    "name": "IEEE Computer Society",
    "url": "https://www.computer.org/publications/author-resources/calls-for-papers",
    "ok": true,
-   "checked": "2026-12-31T22:51:08.003Z",
+   "checked": "2027-01-01T07:32:02.863Z",
    "count": 40
   },
   {
@@ -148,7 +150,7 @@
    "name": "IEEE Communications Society",
    "url": "https://www.comsoc.org/publications/journals",
    "ok": true,
-   "checked": "2026-12-31T22:51:08.003Z",
+   "checked": "2027-01-01T07:32:02.863Z",
    "count": 41
   },
   {
@@ -164,15 +166,15 @@
    "name": "CCF Deadlines (conference dates and CORE ranks)",
    "url": "https://github.com/ccfddl/ccf-deadlines",
    "ok": true,
-   "checked": "2026-12-31T22:51:57.657Z",
-   "count": 200
+   "checked": "2027-01-01T07:32:52.431Z",
+   "count": 180
   },
   {
    "id": "ajo",
    "name": "AcademicJobsOnline",
    "url": "https://academicjobsonline.org/ajo/cs",
    "ok": true,
-   "checked": "2026-12-31T22:51:58.506Z",
+   "checked": "2027-01-01T07:32:53.540Z",
    "count": 84
   },
   {
@@ -180,7 +182,7 @@
    "name": "Nature Careers",
    "url": "https://www.nature.com/naturecareers/jobs/computing/",
    "ok": true,
-   "checked": "2026-12-31T22:51:58.506Z",
+   "checked": "2027-01-01T07:32:53.540Z",
    "count": 46
   },
   {
@@ -196,7 +198,7 @@
    "name": "Grants.gov",
    "url": "https://www.grants.gov/",
    "ok": true,
-   "checked": "2026-12-31T22:52:03.477Z",
+   "checked": "2027-01-01T07:32:57.943Z",
    "count": 23
   },
   {
@@ -1281,19 +1283,6 @@
    "source": "ccf"
   },
   {
-   "id": "ccf-appt2027",
-   "kind": "conferences",
-   "groups": [
-    "more"
-   ],
-   "title": "APPT 2027",
-   "org": "International Symposium on Advanced Parallel Programming Technologies",
-   "place": "Jeju, Republic of Korea",
-   "when": "August 5-8, 2027",
-   "url": "https://www.appt-conference.com/2027",
-   "source": "ccf"
-  },
-  {
    "id": "ccf-apweb27",
    "kind": "conferences",
    "groups": [
@@ -1425,20 +1414,6 @@
     ]
    ],
    "url": "https://blocksys.info/2027/",
-   "source": "ccf"
-  },
-  {
-   "id": "ccf-bmvc27",
-   "kind": "conferences",
-   "groups": [
-    "a"
-   ],
-   "title": "BMVC 2027",
-   "org": "British Machine Vision Conference",
-   "rank": "A",
-   "place": "Bath, UK",
-   "when": "September 13-16, 2027",
-   "url": "https://bmvc2027.bmva.org/",
    "source": "ccf"
   },
   {
@@ -1718,20 +1693,6 @@
    "source": "ccf"
   },
   {
-   "id": "ccf-cikm27",
-   "kind": "conferences",
-   "groups": [
-    "a"
-   ],
-   "title": "CIKM 2027",
-   "org": "ACM International Conference on Information and Knowledge Management",
-   "rank": "A",
-   "place": "International Convention Centre Sydney, Sydney, Australia",
-   "when": "November 1-5, 2027",
-   "url": "https://cikm2027.org/",
-   "source": "ccf"
-  },
-  {
    "id": "ccf-clef27",
    "kind": "conferences",
    "groups": [
@@ -1760,20 +1721,6 @@
    "date": "2027-03-03",
    "ends": "2027-03-04T11:59:59.000Z",
    "url": "https://services.conferences.computer.org/2027/cloud-2027/",
-   "source": "ccf"
-  },
-  {
-   "id": "ccf-cluster27",
-   "kind": "conferences",
-   "groups": [
-    "more"
-   ],
-   "title": "CLUSTER 2027",
-   "org": "IEEE International Conference on Cluster Computing",
-   "rank": "C",
-   "place": "Rennes, France",
-   "when": "September 21-24, 2027",
-   "url": "https://clustercomp.org/2027/",
    "source": "ccf"
   },
   {
@@ -1850,20 +1797,6 @@
     ]
    ],
    "url": "https://cog2027.u-aizu.ac.jp/",
-   "source": "ccf"
-  },
-  {
-   "id": "ccf-cogsci27",
-   "kind": "conferences",
-   "groups": [
-    "b"
-   ],
-   "title": "CogSci 2027",
-   "org": "Annual Meeting of the Cognitive Science Society",
-   "rank": "B",
-   "place": "Euskalduna Bilbao Convention Centre, Bilbao, Spain",
-   "when": "July 28-31, 2027",
-   "url": "https://cognitivesciencesociety.org/cogsci-2027/",
    "source": "ccf"
   },
   {
@@ -1950,20 +1883,6 @@
    "source": "ccf"
   },
   {
-   "id": "ccf-concur27",
-   "kind": "conferences",
-   "groups": [
-    "b"
-   ],
-   "title": "CONCUR 2027",
-   "org": "International Conference on Concurrency Theory",
-   "rank": "B",
-   "place": "Lucca, Italy",
-   "when": "September 7-10, 2027",
-   "url": "https://www.cs.vu.nl/~wanf/profactivities.html",
-   "source": "ccf"
-  },
-  {
    "id": "ccf-conext27",
    "kind": "conferences",
    "groups": [
@@ -2026,20 +1945,6 @@
    "date": "2026-12-12",
    "ends": "2026-12-13T11:59:59.000Z",
    "url": "https://cpal.cc/",
-   "source": "ccf"
-  },
-  {
-   "id": "ccf-cscw27",
-   "kind": "conferences",
-   "groups": [
-    "a"
-   ],
-   "title": "CSCW 2027",
-   "org": "ACM Conference on Computer Supported Cooperative Work and Social Computing",
-   "rank": "A",
-   "place": "Philadelphia, USA",
-   "when": "October 16-20, 2027",
-   "url": "https://cscw.acm.org/2027/",
    "source": "ccf"
   },
   {
@@ -2373,19 +2278,6 @@
    "source": "ccf"
   },
   {
-   "id": "ccf-egsr2027",
-   "kind": "conferences",
-   "groups": [
-    "more"
-   ],
-   "title": "EGSR 2027",
-   "org": "Eurographics Symposium on Rendering",
-   "place": "Università della Svizzera italiana, Lugano, Switzerland",
-   "when": "July 5-7, 2027",
-   "url": "https://www.egsr2027.usi.ch/",
-   "source": "ccf"
-  },
-  {
    "id": "ccf-emnlp27",
    "kind": "conferences",
    "groups": [
@@ -2424,19 +2316,6 @@
     ]
    ],
    "url": "https://esweek.org/emsoft/",
-   "source": "ccf"
-  },
-  {
-   "id": "ccf-er27",
-   "kind": "conferences",
-   "groups": [
-    "more"
-   ],
-   "title": "ER 2027",
-   "org": "International Conference on Conceptual Modeling",
-   "place": "Guimarães, Portugal",
-   "when": "October 19-22, 2027",
-   "url": "https://er2027.dsi.uminho.pt/",
    "source": "ccf"
   },
   {
@@ -2531,20 +2410,6 @@
     ]
    ],
    "url": "https://www.ets2027.co.uk/",
-   "source": "ccf"
-  },
-  {
-   "id": "ccf-euro-par27",
-   "kind": "conferences",
-   "groups": [
-    "b"
-   ],
-   "title": "Euro-Par 2027",
-   "org": "European Conference on Parallel and Distributed Computing",
-   "rank": "B",
-   "place": "Groningen, Netherlands",
-   "when": "August 23-27, 2027",
-   "url": "https://2027.euro-par.org/",
    "source": "ccf"
   },
   {
@@ -2728,20 +2593,6 @@
     ]
    ],
    "url": "https://www.fccm.org/",
-   "source": "ccf"
-  },
-  {
-   "id": "ccf-fm27",
-   "kind": "conferences",
-   "groups": [
-    "a"
-   ],
-   "title": "FM 2027",
-   "org": "International Symposium on Formal Methods",
-   "rank": "A",
-   "place": "Athens, Greece",
-   "when": "October 18-22, 2027",
-   "url": "https://www.fmeurope.org/feature/upcoming_conferences/",
    "source": "ccf"
   },
   {
@@ -3323,20 +3174,6 @@
    "source": "ccf"
   },
   {
-   "id": "ccf-icpp27",
-   "kind": "conferences",
-   "groups": [
-    "b"
-   ],
-   "title": "ICPP 2027",
-   "org": "International Conference on Parallel Processing",
-   "rank": "B",
-   "place": "Sapporo, Japan",
-   "when": "September 13-17, 2027",
-   "url": "https://icpp2027.github.io/",
-   "source": "ccf"
-  },
-  {
    "id": "ccf-icpr27",
    "kind": "conferences",
    "groups": [
@@ -3806,20 +3643,6 @@
    "source": "ccf"
   },
   {
-   "id": "ccf-issre27",
-   "kind": "conferences",
-   "groups": [
-    "a"
-   ],
-   "title": "ISSRE 2027",
-   "org": "International Symposium on Software Reliability Engineering",
-   "rank": "A",
-   "place": "Taipa, Macao SAR, China",
-   "when": "October 19-22, 2027",
-   "url": "https://conf.researchr.org/home/issre-2027",
-   "source": "ccf"
-  },
-  {
    "id": "ccf-issta27",
    "kind": "conferences",
    "groups": [
@@ -3843,20 +3666,6 @@
     ]
    ],
    "url": "https://conf.researchr.org/home/issta-2027",
-   "source": "ccf"
-  },
-  {
-   "id": "ccf-iswc27",
-   "kind": "conferences",
-   "groups": [
-    "a"
-   ],
-   "title": "ISWC 2027",
-   "org": "International Semantic Web Conference",
-   "rank": "A",
-   "place": "Montevideo, Uruguay",
-   "when": "October 24-28, 2027",
-   "url": "https://iswc2027.semanticweb.org/",
    "source": "ccf"
   },
   {
@@ -4079,20 +3888,6 @@
    "source": "ccf"
   },
   {
-   "id": "ccf-mm27",
-   "kind": "conferences",
-   "groups": [
-    "astar"
-   ],
-   "title": "ACM MM 2027",
-   "org": "ACM International Conference on Multimedia",
-   "rank": "A*",
-   "place": "Hong Kong SAR, China",
-   "when": "November 8-12, 2027",
-   "url": "https://2027.acmmm.org/",
-   "source": "ccf"
-  },
-  {
    "id": "ccf-mmsys27",
    "kind": "conferences",
    "groups": [
@@ -4200,18 +3995,6 @@
     ]
    ],
    "url": "https://conf.researchr.org/home/models-2027",
-   "source": "ccf"
-  },
-  {
-   "id": "ccf-msst2027",
-   "kind": "conferences",
-   "groups": [
-    "more"
-   ],
-   "title": "MSST 2027",
-   "org": "International Conference on Massive Storage Systems and Technology",
-   "when": "May 17-21, 2027",
-   "url": "https://www.msstconference.org/",
    "source": "ccf"
   },
   {
@@ -4445,19 +4228,6 @@
     ]
    ],
    "url": "https://petsymposium.org/cfp27.php",
-   "source": "ccf"
-  },
-  {
-   "id": "ccf-pg27",
-   "kind": "conferences",
-   "groups": [
-    "more"
-   ],
-   "title": "PG 2027",
-   "org": "Pacific Graphics, The Pacific Conference on Computer Graphics and Applications",
-   "place": "Hong Kong, China",
-   "when": "October 10-13, 2027",
-   "url": "https://pacificgraphics2027.github.io/",
    "source": "ccf"
   },
   {
@@ -4841,15 +4611,18 @@
    "source": "ccf"
   },
   {
-   "id": "ccf-sec2027",
+   "id": "ccf-sec27",
    "kind": "conferences",
    "groups": [
     "more"
    ],
    "title": "SEC 2027",
-   "org": "ACM/IEEE Symposium on Edge Computing",
-   "place": "Duke University, Durham, North Carolina, USA",
-   "url": "https://www.acm-ieee-sec.org/2027/",
+   "org": "IFIP International Information Security Conference",
+   "place": "Linköping University, Linköping, Sweden",
+   "when": "June 14-16, 2027",
+   "date": "2026-12-15",
+   "ends": "2026-12-16T11:59:59.000Z",
+   "url": "https://ifipsec.org/",
    "source": "ccf"
   },
   {
@@ -4929,20 +4702,6 @@
    "source": "ccf"
   },
   {
-   "id": "ccf-sgp27",
-   "kind": "conferences",
-   "groups": [
-    "b"
-   ],
-   "title": "SGP 2027",
-   "org": "Eurographics Symposium on Geometry Processing",
-   "rank": "B",
-   "place": "Singapore",
-   "when": "June 21-25, 2027",
-   "url": "https://sgp2027.github.io/",
-   "source": "ccf"
-  },
-  {
    "id": "ccf-sigcomm27",
    "kind": "conferences",
    "groups": [
@@ -4982,20 +4741,6 @@
     ]
    ],
    "url": "https://s2027.siggraph.org/",
-   "source": "ccf"
-  },
-  {
-   "id": "ccf-siggrapha27",
-   "kind": "conferences",
-   "groups": [
-    "astar"
-   ],
-   "title": "ACM SIGGRAPH ASIA 2027",
-   "org": "ACM SIGGRAPH Annual Conference in Asia",
-   "rank": "A*",
-   "place": "Tokyo International Forum, Tokyo, Japan",
-   "when": "November 30 - December 3, 2027",
-   "url": "https://asia.siggraph.org/2026/about-the-event/siggraph-asia-2027/",
    "source": "ccf"
   },
   {
@@ -5379,19 +5124,6 @@
    "source": "ccf"
   },
   {
-   "id": "ccf-ubicomp27",
-   "kind": "conferences",
-   "groups": [
-    "more"
-   ],
-   "title": "UbiComp/ISWC 2027",
-   "org": "ACM International Joint Conference on Pervasive and Ubiquitous Computing",
-   "place": "Seoul, Republic of Korea",
-   "when": "October 3-7, 2027",
-   "url": "https://sigchi.org/events/ubicomp-2027/",
-   "source": "ccf"
-  },
-  {
    "id": "ccf-uist2027",
    "kind": "conferences",
    "groups": [
@@ -5631,17 +5363,29 @@
    "source": "ccf"
   },
   {
-   "id": "ccf-wise27",
+   "id": "ccf-wisec27",
    "kind": "conferences",
    "groups": [
     "b"
    ],
-   "title": "WISE 2027",
-   "org": "International Conference on Web Information Systems Engineering",
+   "title": "WiSec 2027",
+   "org": "ACM Conference on Security and Privacy in Wireless and Mobile Networks",
    "rank": "B",
-   "place": "Hangzhou, China",
-   "when": "November 1-5, 2027",
-   "url": "https://www.wise-conferences.org/2027/index.html",
+   "place": "Singapore",
+   "when": "June 29 - July 2, 2027",
+   "date": "2027-02-15",
+   "ends": "2027-02-16T11:59:59.000Z",
+   "dates": [
+    [
+     "Paper (Round 1)",
+     "2026-11-30"
+    ],
+    [
+     "Paper (Round 2)",
+     "2027-02-15"
+    ]
+   ],
+   "url": "https://ntu-dtc.github.io/wisec2027/",
    "source": "ccf"
   },
   {
