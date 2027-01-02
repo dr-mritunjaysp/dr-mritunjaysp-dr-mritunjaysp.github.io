@@ -1,6 +1,22 @@
 {
- "updated": "2027-01-01T22:54:32.069Z",
+ "updated": "2027-01-02T07:00:53.083Z",
  "checks": [
+  {
+   "at": "2027-01-02T07:00:53.460Z",
+   "run": "53263275285",
+   "read": [
+    "IEEE Computer Society",
+    "IEEE Communications Society",
+    "CCF Deadlines (conference dates and CORE ranks)",
+    "AcademicJobsOnline",
+    "Nature Careers",
+    "Grants.gov"
+   ],
+   "failed": [
+    "IndiaBioscience"
+   ],
+   "added": 2
+  },
   {
    "at": "2027-01-01T22:54:32.298Z",
    "run": "53212204844",
@@ -126,22 +142,6 @@
    ],
    "failed": [],
    "added": 0
-  },
-  {
-   "at": "2026-12-31T15:24:16.497Z",
-   "run": "52989912956",
-   "read": [
-    "IEEE Computer Society",
-    "IEEE Communications Society",
-    "CCF Deadlines (conference dates and CORE ranks)",
-    "AcademicJobsOnline",
-    "Nature Careers",
-    "Grants.gov"
-   ],
-   "failed": [
-    "IndiaBioscience"
-   ],
-   "added": 25
   }
  ],
  "sources": [
@@ -150,7 +150,7 @@
    "name": "IEEE Computer Society",
    "url": "https://www.computer.org/publications/author-resources/calls-for-papers",
    "ok": true,
-   "checked": "2027-01-01T22:53:46.812Z",
+   "checked": "2027-01-02T07:00:05.024Z",
    "count": 39
   },
   {
@@ -158,8 +158,8 @@
    "name": "IEEE Communications Society",
    "url": "https://www.comsoc.org/publications/journals",
    "ok": true,
-   "checked": "2027-01-01T22:53:46.812Z",
-   "count": 41
+   "checked": "2027-01-02T07:00:05.024Z",
+   "count": 38
   },
   {
    "id": "springer",
@@ -174,7 +174,7 @@
    "name": "CCF Deadlines (conference dates and CORE ranks)",
    "url": "https://github.com/ccfddl/ccf-deadlines",
    "ok": true,
-   "checked": "2027-01-01T22:54:27.006Z",
+   "checked": "2027-01-02T07:00:47.843Z",
    "count": 180
   },
   {
@@ -182,7 +182,7 @@
    "name": "AcademicJobsOnline",
    "url": "https://academicjobsonline.org/ajo/cs",
    "ok": true,
-   "checked": "2027-01-01T22:54:27.797Z",
+   "checked": "2027-01-02T07:00:48.638Z",
    "count": 82
   },
   {
@@ -190,7 +190,7 @@
    "name": "Nature Careers",
    "url": "https://www.nature.com/naturecareers/jobs/computing/",
    "ok": true,
-   "checked": "2027-01-01T22:54:27.797Z",
+   "checked": "2027-01-02T07:00:48.638Z",
    "count": 46
   },
   {
@@ -206,7 +206,7 @@
    "name": "Grants.gov",
    "url": "https://www.grants.gov/",
    "ok": true,
-   "checked": "2027-01-01T22:54:32.069Z",
+   "checked": "2027-01-02T07:00:53.083Z",
    "count": 23
   },
   {
@@ -5802,20 +5802,6 @@
    "source": "comsoc"
   },
   {
-   "id": "comsoc-ieee-lnet-cfp-security-and-privacy-emerging-communication-technologies-generative-ai-era",
-   "kind": "issues",
-   "groups": [
-    "ieee"
-   ],
-   "title": "Security and Privacy in Emerging Communication Technologies: The Generative AI Era",
-   "org": "IEEE Networking Letters",
-   "publisher": "IEEE",
-   "date": "2026-12-31",
-   "ends": "2027-01-01T11:59:59.000Z",
-   "url": "https://www.comsoc.org/publications/journals/ieee-lnet/cfp/security-and-privacy-emerging-communication-technologies-generative-ai-era",
-   "source": "comsoc"
-  },
-  {
    "id": "comsoc-ieee-network-cfp-ai-driven-robust-and-trustworthy-v2x-systems-over-6g-networks",
    "kind": "issues",
    "groups": [
@@ -5827,20 +5813,6 @@
    "date": "2027-05-15",
    "ends": "2027-05-16T11:59:59.000Z",
    "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/ai-driven-robust-and-trustworthy-v2x-systems-over-6g-networks",
-   "source": "comsoc"
-  },
-  {
-   "id": "comsoc-ieee-network-cfp-distributed-intelligence-and-collaborative-inference-foundation-models-over-wireless-edge",
-   "kind": "issues",
-   "groups": [
-    "ieee"
-   ],
-   "title": "Distributed Intelligence and Collaborative Inference for Foundation Models over Wireless Edge",
-   "org": "IEEE Network",
-   "publisher": "IEEE",
-   "date": "2026-12-31",
-   "ends": "2027-01-01T11:59:59.000Z",
-   "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/distributed-intelligence-and-collaborative-inference-foundation-models-over-wireless-edge",
    "source": "comsoc"
   },
   {
@@ -5870,21 +5842,6 @@
    "ends": "2027-03-16T11:59:59.000Z",
    "url": "https://www.comsoc.org/publications/magazines/ieee-network/cfp/trustclaw-agentic-security-and-scheduling-mechanisms-satellite-terrestrial-integrated-networks",
    "source": "comsoc"
-  },
-  {
-   "id": "comsoc-ieee-ojcoms-cfp-delay-tolerant-networking-6g-architectures-protocols-and-sustainable-connectivity",
-   "kind": "issues",
-   "groups": [
-    "ieee"
-   ],
-   "title": "Delay-Tolerant Networking for 6G: Architectures, Protocols, and Sustainable Connectivity",
-   "org": "IEEE Open Journal of the Communications Society",
-   "publisher": "IEEE",
-   "date": "2026-12-31",
-   "ends": "2027-01-01T11:59:59.000Z",
-   "url": "https://www.comsoc.org/publications/journals/ieee-ojcoms/cfp/delay-tolerant-networking-6g-architectures-protocols-and-sustainable-connectivity",
-   "source": "comsoc",
-   "impactFactor": 6.1
   },
   {
    "id": "comsoc-ieee-tmbmc-cfp-advanced-microfluidic-systems-information-transfer-and-processing",
